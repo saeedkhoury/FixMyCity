@@ -1,0 +1,102 @@
+# Architecture — FixMyCity
+
+**Status: DRAFT (Phase 0).** Nothing here is implemented. Decisions marked *Open* must be
+recorded here (and in `CHANGELOG.md`) when made.
+
+## 1. Principles
+- Keep it simple enough for two students in ~13 weeks (KISS, YAGNI).
+- UI and tests must be able to progress **without** a chosen backend (repository interfaces + fakes).
+- Immutable state, small files (<800 lines), feature-first organization.
+- AI is behind an interface; the app works without it.
+
+## 2. Proposed layout (feature-first)
+
+```
+lib/
+  main.dart
+  app/                  # app widget, routing, theme, locale wiring
+  core/                 # shared: errors, result types, utils, constants, permissions
+  l10n/                 # ARB files (en, ar, he) -> generated localizations
+  design/               # Liquid Glass tokens + reusable glass widgets
+  features/
+    reports/            # create / list / detail / status timeline
+      data/             # repository impls, DTOs, data sources
+      domain/           # entities, repository interfaces, use cases
+      presentation/     # screens, widgets, state
+    ai_assist/          # classification, description, duplicate suggestions
+    operator/           # simulated operator interface
+test/
+  unit/  widget/        # mirrors lib/
+integration_test/       # end-to-end flows (planned)
+```
+
+The exact folder names may change during Phase 1; the dependency rule should not:
+`presentation → domain ← data`. Domain depends on nothing Flutter-specific.
+
+## 3. State management — *Open*
+Candidates: Riverpod (testable, compile-safe), BLoC/Cubit, Provider. Decide in Phase 1 using
+`dart-flutter-patterns`; choose one and use it everywhere. Dependencies are **not** installed yet.
+
+## 4. Data and backend — *Open (undecided)*
+
+No backend is selected or configured. Both are possible options only:
+
+| Option | Pros | Cons / questions |
+|---|---|---|
+| Firebase (Auth, Firestore, Storage, Cloud Functions) | Mature Flutter SDK, quick start, offline cache | Vendor lock-in; Firestore security rules learning curve; billing for functions; config files contain project IDs (not secrets, but keep out of docs) |
+| Supabase (Auth, Postgres, Storage, Edge Functions) | SQL + row-level security, open source | Fewer Flutter conveniences; offline support is DIY; RLS must be designed carefully |
+| Other / local-only mock for demo | Zero setup | Not realistic; no multi-user |
+
+**Decision criteria:** course constraints (TODO/Unconfirmed), team familiarity, free-tier fit,
+auth + image storage + geo-query needs, ability to host an AI proxy function.
+
+Until decided: define `ReportRepository`, `ImageStorage`, and `AuthService` interfaces and
+build against in-memory fakes.
+
+## 5. AI boundary
+
+```
+UI → AiAssistService (interface) → [provider adapter] → backend/proxy → AI provider
+```
+
+- The app never holds AI provider keys. Calls go through a backend/proxy (so key + rate limits live server-side).
+- Interface methods (draft): `classify(image) → Suggestion{category, confidence}`, `describe(image, category) → Suggestion{text}`, `findDuplicates(report) → List<Candidate>`.
+- All results are *suggestions* with confidence; the UI requires user confirmation.
+- Timeouts, retries, and a manual fallback are mandatory. Failures never block report creation.
+- Model/service choice: *Open*. Record in `AI-USAGE-LOG.md` once chosen.
+- Duplicate detection start simple: same category + distance threshold + time window, optionally text/image similarity later.
+
+## 6. Cross-cutting concerns
+
+**Localization / RTL:** Flutter `gen-l10n` with ARB files for `en`, `ar`, `he`; `flutter_localizations`
+and `intl` (to be added in Phase 1). Use `EdgeInsetsDirectional`, `AlignmentDirectional`,
+`TextDirection`-aware icons. Test layouts in both directions.
+
+**Security & privacy:** secrets via build-time config / backend only; input validation at boundaries;
+EXIF/GPS stripped from stored images unless consented; least-privilege backend rules; no sensitive data in logs.
+
+**Error handling:** typed failures (no silent catches); user-friendly messages in UI; detailed logs only on the server side.
+
+**Testing strategy**
+
+| Level | Scope | Tooling |
+|---|---|---|
+| Unit | domain logic, repositories (with fakes), AI adapters | `flutter_test`, `mocktail` (to add) |
+| Widget | screens/components, LTR + RTL, text scale, semantics | `flutter_test` |
+| Integration | create report → track status; operator update | `integration_test` (to add) |
+| Golden (optional) | design-system components | `flutter_test` goldens |
+
+Coverage target: 80% for domain/data logic.
+
+## 7. Dependencies (planned, **not installed**)
+`flutter_localizations`, `intl`, a state-management package, `go_router` (maybe), image picker,
+geolocator/permission handling, `mocktail`, `integration_test`. Add one at a time with justification.
+
+## 8. Decision log
+
+| Date | Decision | Status |
+|---|---|---|
+| 2026-11-01 | Backend undecided; Firebase and Supabase documented as options | Open |
+| 2026-11-01 | Feature-first layout, repository interfaces | Proposed |
+| — | State management | Open |
+| — | AI provider/model | Open |
