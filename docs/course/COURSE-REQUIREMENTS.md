@@ -63,4 +63,5 @@ schedule once confirmed.
 - [ ] Obtain syllabus and assignment text; fill the tables above.
 - [ ] Get written/confirmed proposal approval from Dr. Agbaria.
 - [ ] Confirm AI-usage policy before relying on AI-assisted development in graded work.
+- [ ] Confirm the source-control / submission mechanism (e.g. GitHub Classroom) **before** creating a GitHub remote.
 - [ ] Update PRD scope after approval and any requested changes.

@@ -37,6 +37,7 @@ See [`docs/product/PRD.md`](docs/product/PRD.md).
 - Backend: **undecided** (Firebase and Supabase are under consideration; see
   [`docs/architecture/ARCHITECTURE.md`](docs/architecture/ARCHITECTURE.md))
 - Testing: Flutter unit, widget, and integration tests (planned)
+- CI: GitHub Actions — format, analyze, test; no deployment (`.github/workflows/flutter-ci.yml`)
 
 ## Getting started
 
@@ -67,6 +68,7 @@ flutter test
 | [`docs/product/PRD.md`](docs/product/PRD.md) | Draft product requirements |
 | [`docs/architecture/ARCHITECTURE.md`](docs/architecture/ARCHITECTURE.md) | Architecture and open decisions |
 | [`docs/design/DESIGN-SYSTEM.md`](docs/design/DESIGN-SYSTEM.md) | Design system |
+| [`docs/process/GIT-WORKFLOW.md`](docs/process/GIT-WORKFLOW.md) | Two-person Git workflow and CI |
 
 ## Security note
 

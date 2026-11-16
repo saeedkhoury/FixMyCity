@@ -25,6 +25,9 @@ municipal operator interface lets reports be reviewed and updated.
 | `docs/product/PRD.md` | Draft product requirements and scope (MVP / should / stretch). |
 | `docs/architecture/ARCHITECTURE.md` | Layering, state, AI boundary, backend options (undecided). |
 | `docs/design/DESIGN-SYSTEM.md` | Liquid Glass direction, motion, accessibility, RTL. |
+| `docs/process/GIT-WORKFLOW.md` | Two-person Git/GitHub workflow, CI, review rules. |
+
+`AGENTS.md` is only a pointer to this file for Codex; keep all instructions here.
 
 ## Commands
 
@@ -69,5 +72,5 @@ no hardcoded secrets, 80% test coverage target, conventional commits
 - **Simulated operator**: no real municipal system integration.
 - **Localization**: build localization-ready (English, Arabic, Hebrew + RTL) from the start; full ar/he translations are a Should-have (PRD S3); RTL must be tested. Use `EdgeInsetsDirectional`/`AlignmentDirectional`, never hardcode left/right.
 - **Accessibility**: 4.5:1 contrast, 48dp targets, screen-reader labels, Reduce Motion and Reduce Transparency respected.
-- **Git**: do not commit or push without explicit approval. Never commit `.claude/` (ECC-managed, git-ignored), credentials, or secrets.
+- **Git**: do not commit or push without explicit approval. Never commit `.claude/` or `.agents/` (ECC-managed, git-ignored), credentials, or secrets. Follow `docs/process/GIT-WORKFLOW.md`.
 - **AI disclosure**: log significant AI assistance in `docs/course/AI-USAGE-LOG.md`.
