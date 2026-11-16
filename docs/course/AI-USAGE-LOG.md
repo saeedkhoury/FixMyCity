@@ -14,6 +14,8 @@ checked (read the code, ran tests, compared against docs), not just "reviewed".
 | # | Date | Author | Tool / model | Purpose | Prompt summary | Output used (files / how) | Human verification | Notes |
 |---|---|---|---|---|---|---|---|---|
 | 1 | 2026-11-01 | Team | Claude Code (ECC workflow) | Phase 0 documentation scaffold | Create CLAUDE.md, HANDOFF.md, CHANGELOG.md, README.md, course/product/architecture/design docs from the project brief; no invented course requirements | The nine Phase 0 documents (drafts) | Pending — team to read all nine files, correct inaccuracies, confirm TODO/Unconfirmed items | Drafts only; no code or dependencies changed |
+| 2 | 2026-11-12 | Team | Claude Code (ECC workflow) | Repository preparation | Ignore generated `.agents/`; make `AGENTS.md` a pointer to `CLAUDE.md`; draft CI workflow, PR template, CODEOWNERS template, Git workflow doc | `.gitignore`, `AGENTS.md`, `.github/*`, `docs/process/GIT-WORKFLOW.md`, doc cross-links | Pending — team to review; CI not yet run on GitHub (no remote) | No app code or dependencies changed |
+| 3 | 2026-11-12 | Team | Claude Code (ECC workflow; ECC architect, security-reviewer and a11y-architect agents as read-only reviewers) | PRD assignment | Requirements interview in rounds A–G; record decisions; research public sources; draft the 15-section PRD, diagrams and wireframes; independent reviews | `DECISION-REGISTER.md`, `PRD.md` (draft v0.9), `docs/product/wireframes/` | Team answered and approved every decision and the baseline; draft and review findings still to be reviewed by both students | No interview findings, statistics or approvals were invented; sources were read directly |
 
 ## Entry template
 

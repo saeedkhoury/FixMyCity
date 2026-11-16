@@ -1,58 +1,54 @@
 # HANDOFF — FixMyCity
 
-Last updated: 2026-11-01 · Phase 0 complete (documentation + git baseline). Awaiting team review
-and professor approval before any feature work.
+Last updated: 2026-11-16 · PRD draft v0.9 written and independently reviewed; review findings
+not yet applied. Repository pushed to a private GitHub repository.
+No feature work until the proposal is approved and the PRD is finalised.
 
 ## Project status (exact)
 
 | Area | Status |
 |---|---|
-| Course proposal approval (Dr. Adnan Agbaria) | **NOT CONFIRMED** |
-| Phase 0 documentation | Nine files written (drafts), consistency-reviewed; **team review pending** |
+| Course proposal approval (Dr. Adnan Agbaria) | **NOT CONFIRMED** (pending) |
+| PRD assignment (Khalid Zoabi) | Due 28 November 2026 (time not confirmed); internal target 26 November |
+| PRD | `docs/product/PRD.md` **draft v0.9**, 15 sections, not approved. Three read-only reviews done (requirements, security/privacy, accessibility/RTL); findings **not yet applied** |
+| Decision register | `docs/product/DECISION-REGISTER.md`: Rounds A–G recorded; baseline approved with corrections on 2026-11-12 |
+| Wireframes | Nine greyscale SVGs in `docs/product/wireframes/` (WF-01 to WF-09) |
 | Application code | Unchanged default Flutter counter scaffold (`lib/main.dart`, `test/widget_test.dart`) |
 | Dependencies | None added (`pubspec.yaml` unchanged) |
-| Backend | **Undecided** (Firebase / Supabase documented as options only; nothing configured) |
-| State management / AI provider | Undecided |
-| Baseline checks | `flutter analyze`: no issues · `flutter test`: 1/1 passing (default scaffold test) |
-| Git | Two local commits on `main` (see below). **Not pushed; no remote configured.** |
-| ECC | Installed in `.claude/` (git-ignored) + user-level rules at `~/.claude/rules/ecc/` |
-
-## Git baseline
-
-| Commit | Message |
-|---|---|
-| `b999a06` | `chore: initialize Flutter project foundation` |
-| next commit (see `git log`) | `docs: establish FixMyCity Phase 0 documentation` |
-
-`.gitignore` excludes `.claude/` (ECC-managed), `.env*`, keystores/certificates,
-`google-services.json`, `GoogleService-Info.plist`, `key.properties`, `local.properties`,
-service-account JSON, coverage and build outputs. Never commit credentials or API keys.
-
-## Not done (intentionally)
-No features, no dependencies, no backend configuration, no deployment, no push.
+| Backend / AI provider / state management | **Undecided** (PRD OQ-04 to OQ-07); nothing configured |
+| Local checks (2026-11-12) | `dart format`: no changes · `flutter analyze`: no issues · `flutter test`: 1/1 passing |
+| Git / GitHub | Private repository `saeedkhoury/FixMyCity`, branch `main`, remote `origin`. No branch protection |
+| CI | `.github/workflows/flutter-ci.yml` runs on push and PR to `main`; coverage gate present but disabled |
+| ECC | `.claude/` and `.agents/` are local installs, git-ignored |
 
 ## Open decisions
-1. Professor's proposal approval and any requested changes.
-2. Official course requirements: deliverables, rubric, AI requirement, deadlines, AI-usage policy, platforms.
-3. Backend (Firebase vs Supabase vs other) and AI provider/model + budget.
-4. State management package.
-5. License.
-6. Git remote (GitHub or other) and whether the course requires a specific submission mechanism.
+
+1. Team responsibility split (PRD Section 1, OQ-01): **required before the PRD is submitted**.
+2. Drafting proposals DP-01 to DP-10 and the new requirements raised by the reviews (in-app
+   simulation/privacy notice, AI relay usage limits, account-enumeration choice).
+3. Professor's proposal approval; lecturer clarifications (interviews, course dates,
+   technology restrictions): PRD OQ-19 to OQ-22.
+4. Backend, AI provider/model and budget, libraries (PRD OQ-04 to OQ-07).
+5. Both students' GitHub usernames for CODEOWNERS (template still inactive).
+6. App identifier: still `com.example.fixmycity`; must change before any backend/store setup.
 
 ## Next steps
-1. Team reads all nine docs; correct anything wrong; fill TODO/Unconfirmed from the syllabus.
-2. Get and record proposal approval (update `COURSE-REQUIREMENTS.md` and the PRD status).
-3. Set the git author identity deliberately for both team members (current local config is a single user).
-4. **Next ECC milestone — Phase 1 plan (`/plan`), after approval:**
-   - replace the counter scaffold; move the default test accordingly;
-   - add `flutter_localizations` + `intl` + ARB files (en/ar/he) with RTL tests;
-   - choose state management; set up `test/unit`, `test/widget`, `integration_test/`;
-   - define repository interfaces with in-memory fakes (no backend needed yet);
-   - build design-system tokens (Liquid Glass with Reduce Motion/Transparency fallbacks);
-   - first vertical slice via TDD: create a report (photo + GPS + category) locally.
-5. Decide the backend using the criteria in `ARCHITECTURE.md`; record it in the decision log.
+
+1. Apply the review findings that are consistency fixes; present the ones that add
+   requirements to the team for decision.
+2. Fill in the responsibility table; confirm DP-01 to DP-10.
+3. Prepare a Hebrew exam-preparation sheet for the PRD (offered, not started).
+4. After team approval: generate and check the submission PDF; submit through Moodle (team action).
+5. Add Fadel Abu Shaen as a collaborator on GitHub.
+6. Known stale content to fix at the next documentation pass: `CLAUDE.md`, `ARCHITECTURE.md`
+   and the course docs still say "show confidence", call ar/he translations Should-have, and
+   name only Dr. Agbaria (the PRD assignment is by Khalid Zoabi).
 
 ## Notes for the next session
+
 - Follow the workflow in `CLAUDE.md`: plan → test → implement → review → verify → remember → improve.
+- `docs/product/DECISION-REGISTER.md` is the source of truth for the PRD; its "Baseline approval" section overrides earlier PROPOSED answers.
 - Append to `docs/course/AI-USAGE-LOG.md` and `CHANGELOG.md` when work is done.
-- The default `test/widget_test.dart` breaks once `main.dart` is replaced — handle it in the first implementation step.
+- The default `test/widget_test.dart` breaks once `main.dart` is replaced; handle it in the first implementation step.
+- Reinstalling ECC for Codex may regenerate `AGENTS.md`; restore the pointer version if so.
+- An ECC GateGuard hook requires stating facts before the first Bash command and the first edit of each file.

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 900" width="420" height="900" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="WF-02: low-fidelity wireframe of SCR-05 My Reports">
+<title>WF-02: low-fidelity wireframe of SCR-05 My Reports</title>
+<rect width="420" height="900" fill="#ffffff"/>
+<defs><clipPath id="phone"><rect x="30" y="78" width="360" height="800" rx="22"/></clipPath></defs>
+<text x="210.0" y="30" font-size="15" font-weight="bold" text-anchor="middle" fill="#222222">WF-02 · SCR-05 My Reports</text>
+<text x="210.0" y="52" font-size="11" text-anchor="middle" fill="#6b6b6b">Resident home: own reports, statuses and Updated markers</text>
+<rect x="30" y="78" width="360" height="800" rx="22" fill="#ffffff"/>
+<g clip-path="url(#phone)">
+<rect x="30" y="78" width="360" height="64" rx="0" fill="#f3f3f3" stroke="#222222" stroke-width="1.5"/>
+<text x="46" y="121" font-size="17" fill="#222222" text-anchor="start" font-weight="bold">My Reports</text>
+<rect x="296" y="101" width="78" height="28" rx="8" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<text x="335.0" y="118.85" font-size="11" fill="#222222" text-anchor="middle" font-weight="bold">Refresh</text>
+<rect x="46" y="158" width="328" height="84" rx="8" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<rect x="56" y="168" width="64" height="64" rx="4" fill="#f3f3f3" stroke="#222222" stroke-width="1.5"/>
+<line x1="56" y1="168" x2="120" y2="232" stroke="#222222" stroke-width="1"/>
+<line x1="120" y1="168" x2="56" y2="232" stroke="#222222" stroke-width="1"/>
+<text x="132" y="186" font-size="13" fill="#222222" text-anchor="start" font-weight="bold">Road and potholes</text>
+<text x="132" y="204" font-size="11" fill="#6b6b6b" text-anchor="start">Submitted 13 Nov 2026</text>
+<rect x="132" y="212" width="75" height="22" rx="11" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<text x="169.5" y="226.85" font-size="11" fill="#222222" text-anchor="middle">In Review</text>
+<rect x="302" y="212" width="62" height="22" rx="11" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<text x="333.0" y="226.85" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="bold">Updated</text>
+<rect x="46" y="254" width="328" height="84" rx="8" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<rect x="56" y="264" width="64" height="64" rx="4" fill="#f3f3f3" stroke="#222222" stroke-width="1.5"/>
+<line x1="56" y1="264" x2="120" y2="328" stroke="#222222" stroke-width="1"/>
+<line x1="120" y1="264" x2="56" y2="328" stroke="#222222" stroke-width="1"/>
+<text x="132" y="282" font-size="13" fill="#222222" text-anchor="start" font-weight="bold">Streetlights</text>
+<text x="132" y="300" font-size="11" fill="#6b6b6b" text-anchor="start">Submitted 9 Nov 2026</text>
+<rect x="132" y="308" width="75" height="22" rx="11" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<text x="169.5" y="322.85" font-size="11" fill="#222222" text-anchor="middle">Submitted</text>
+<rect x="46" y="350" width="328" height="84" rx="8" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<rect x="56" y="360" width="64" height="64" rx="4" fill="#f3f3f3" stroke="#222222" stroke-width="1.5"/>
+<line x1="56" y1="360" x2="120" y2="424" stroke="#222222" stroke-width="1"/>
+<line x1="120" y1="360" x2="56" y2="424" stroke="#222222" stroke-width="1"/>
+<text x="132" y="378" font-size="13" fill="#222222" text-anchor="start" font-weight="bold">Waste and illegal dumping</text>
+<text x="132" y="396" font-size="11" fill="#6b6b6b" text-anchor="start">Submitted 2 Nov 2026</text>
+<rect x="132" y="404" width="69" height="22" rx="11" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<text x="166.5" y="418.85" font-size="11" fill="#222222" text-anchor="middle">Resolved</text>
+<text x="46" y="462" font-size="10" fill="#6b6b6b" text-anchor="start" font-style="italic">Tap a report to open SCR-11; this clears its Updated marker.</text>
+<text x="46" y="480" font-size="10" fill="#6b6b6b" text-anchor="start" font-style="italic">With no reports: a short explanation and the New Report action.</text>
+<text x="46" y="498" font-size="10" fill="#6b6b6b" text-anchor="start" font-style="italic">The count on My Reports is the number of Updated reports.</text>
+<rect x="30" y="812" width="360" height="66" rx="0" fill="#f3f3f3" stroke="#222222" stroke-width="1.5"/>
+<text x="90.0" y="846.2" font-size="12" fill="#222222" text-anchor="middle" font-weight="bold">My Reports</text>
+<line x1="52.0" y1="858" x2="128.0" y2="858" stroke="#222222" stroke-width="2.5"/>
+<circle cx="134.0" cy="830" r="9" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<text x="134.0" y="834" font-size="10" fill="#ffffff" text-anchor="middle" font-weight="bold">1</text>
+<rect x="156.0" y="823" width="108.0" height="44" rx="8" fill="#dcdcdc" stroke="#222222" stroke-width="1.5"/>
+<text x="210.0" y="849.2" font-size="12" fill="#222222" text-anchor="middle" font-weight="bold">+ New Report</text>
+<text x="330.0" y="846.2" font-size="12" fill="#222222" text-anchor="middle">Settings</text>
+</g>
+<rect x="30" y="78" width="360" height="800" rx="22" fill="none" stroke="#222222" stroke-width="2.5"/>
+</svg>

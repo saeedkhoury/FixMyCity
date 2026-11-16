@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 900" width="420" height="900" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="WF-07: low-fidelity wireframe of SCR-13 Operator Report Detail">
+<title>WF-07: low-fidelity wireframe of SCR-13 Operator Report Detail</title>
+<rect width="420" height="900" fill="#ffffff"/>
+<defs><clipPath id="phone"><rect x="30" y="78" width="360" height="800" rx="22"/></clipPath></defs>
+<text x="210.0" y="30" font-size="15" font-weight="bold" text-anchor="middle" fill="#222222">WF-07 · SCR-13 Operator Report Detail</text>
+<text x="210.0" y="52" font-size="11" text-anchor="middle" fill="#6b6b6b">What an operator sees: no resident contact details</text>
+<rect x="30" y="78" width="360" height="800" rx="22" fill="#ffffff"/>
+<g clip-path="url(#phone)">
+<rect x="30" y="78" width="360" height="64" rx="0" fill="#f3f3f3" stroke="#222222" stroke-width="1.5"/>
+<polyline points="56,106 48,115 56,124" fill="none" stroke="#222222" stroke-width="2.2"/>
+<text x="72" y="121" font-size="17" fill="#222222" text-anchor="start" font-weight="bold">Report</text>
+<rect x="46" y="158" width="100" height="76" rx="4" fill="#f3f3f3" stroke="#222222" stroke-width="1.5"/>
+<line x1="46" y1="158" x2="146" y2="234" stroke="#222222" stroke-width="1"/>
+<line x1="146" y1="158" x2="46" y2="234" stroke="#222222" stroke-width="1"/>
+<rect x="158" y="158" width="100" height="76" rx="4" fill="#f3f3f3" stroke="#222222" stroke-width="1.5"/>
+<line x1="158" y1="158" x2="258" y2="234" stroke="#222222" stroke-width="1"/>
+<line x1="258" y1="158" x2="158" y2="234" stroke="#222222" stroke-width="1"/>
+<rect x="270" y="158" width="100" height="76" rx="4" fill="#f3f3f3" stroke="#222222" stroke-width="1.5"/>
+<line x1="270" y1="158" x2="370" y2="234" stroke="#222222" stroke-width="1"/>
+<line x1="370" y1="158" x2="270" y2="234" stroke="#222222" stroke-width="1"/>
+<text x="46" y="258" font-size="11" fill="#6b6b6b" text-anchor="start">Category</text>
+<text x="46" y="275" font-size="13" fill="#222222" text-anchor="start">Road and potholes</text>
+<rect x="280" y="260" width="94" height="22" rx="11" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<text x="327.0" y="274.85" font-size="11" fill="#222222" text-anchor="middle">AI Suggested</text>
+<text x="46" y="302" font-size="11" fill="#6b6b6b" text-anchor="start">Reported by</text>
+<text x="46" y="319" font-size="13" fill="#222222" text-anchor="start">Display name only</text>
+<text x="46" y="346" font-size="11" fill="#6b6b6b" text-anchor="start">Location</text>
+<text x="46" y="363" font-size="13" fill="#222222" text-anchor="start">Text, plus coordinates when available</text>
+<text x="46" y="390" font-size="11" fill="#6b6b6b" text-anchor="start">Description</text>
+<text x="46" y="407" font-size="13" fill="#222222" text-anchor="start">Deep pothole next to the bus stop.</text>
+<text x="46" y="440" font-size="11" fill="#6b6b6b" text-anchor="start">Status</text>
+<rect x="46" y="448" width="75" height="22" rx="11" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<text x="83.5" y="462.85" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="bold">Submitted</text>
+<text x="46" y="502" font-size="13" fill="#222222" text-anchor="start" font-weight="bold">History</text>
+<circle cx="52" cy="528" r="5" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<text x="68" y="532" font-size="12.5" fill="#222222" text-anchor="start" font-weight="bold">Submitted</text>
+<text x="374" y="532" font-size="11" fill="#6b6b6b" text-anchor="end">13 Nov 2026, 10:05</text>
+<rect x="46" y="562" width="328" height="48" rx="8" fill="#dcdcdc" stroke="#222222" stroke-width="1.5"/>
+<text x="210.0" y="590.9" font-size="14" fill="#222222" text-anchor="middle" font-weight="bold">Update status</text>
+<rect x="46" y="628" width="328" height="40" rx="6" fill="#ffffff" stroke="#222222" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="210.0" y="652.025" font-size="11.5" fill="#222222" text-anchor="middle">Correct category · Set priority · Link duplicate</text>
+<text x="46" y="688" font-size="10" fill="#6b6b6b" text-anchor="start" font-style="italic">Dashed actions are Should-have; available from In Review.</text>
+<text x="46" y="706" font-size="10" fill="#6b6b6b" text-anchor="start" font-style="italic">Opening this screen never changes the status.</text>
+</g>
+<rect x="30" y="78" width="360" height="800" rx="22" fill="none" stroke="#222222" stroke-width="2.5"/>
+</svg>
