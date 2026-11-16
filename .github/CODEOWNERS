@@ -1,0 +1,23 @@
+# CODEOWNERS — TEMPLATE (inactive)
+#
+# Every rule below is commented out, so this file currently has no effect.
+# Real GitHub usernames are intentionally NOT filled in.
+#
+# To activate after the repository exists and both students are collaborators
+# with write access:
+#   1. Replace the placeholders with the two real GitHub usernames (format: @username).
+#   2. Uncomment the rules you want.
+#   3. Optionally enable "Require review from Code Owners" in the main branch protection.
+#
+# Later rules take precedence over earlier ones. With two people, a reasonable default is
+# that both own everything, so any PR needs a review from the *other* student.
+#
+# Default: both students own everything
+# *                       @STUDENT_A_GITHUB_USERNAME @STUDENT_B_GITHUB_USERNAME
+#
+# Sensitive areas (keep both owners so they always get a careful review)
+# /.github/               @STUDENT_A_GITHUB_USERNAME @STUDENT_B_GITHUB_USERNAME
+# /pubspec.yaml           @STUDENT_A_GITHUB_USERNAME @STUDENT_B_GITHUB_USERNAME
+# /pubspec.lock           @STUDENT_A_GITHUB_USERNAME @STUDENT_B_GITHUB_USERNAME
+# /android/               @STUDENT_A_GITHUB_USERNAME @STUDENT_B_GITHUB_USERNAME
+# /ios/                   @STUDENT_A_GITHUB_USERNAME @STUDENT_B_GITHUB_USERNAME

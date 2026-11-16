@@ -1,0 +1,76 @@
+# Flutter CI for FixMyCity.
+# Verification only: formatting, static analysis, unit + widget tests.
+# There is intentionally NO deployment, release, or publishing step.
+
+name: Flutter CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Format, analyze, test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          # Keep in sync with the version the team develops on (see README).
+          flutter-version: 3.47.9
+          cache: true
+
+      - name: Show Flutter version
+        run: flutter --version
+
+      - name: Get dependencies (respect pubspec.lock)
+        run: flutter pub get --enforce-lockfile
+
+      - name: Verify formatting
+        run: dart format --output=none --set-exit-if-changed .
+
+      - name: Static analysis
+        run: flutter analyze
+
+      - name: Unit and widget tests
+        run: flutter test
+
+      # ------------------------------------------------------------------
+      # FUTURE: business-logic coverage gate (DISABLED).
+      # Enable only after meaningful domain/data tests exist — see
+      # docs/process/GIT-WORKFLOW.md. Until then, no coverage is reported,
+      # so no coverage numbers are claimed. To enable, replace the
+      # "Unit and widget tests" step above with these two steps:
+      #
+      # - name: Unit and widget tests with coverage
+      #   run: flutter test --coverage
+      #
+      # - name: Enforce 80% line coverage on domain/data layers
+      #   run: |
+      #     awk -v min=80 '
+      #       /^SF:/ { keep = ($0 ~ /\/(domain|data)\//) }
+      #       keep && /^LF:/ { split($0, a, ":"); lf += a[2] }
+      #       keep && /^LH:/ { split($0, a, ":"); lh += a[2] }
+      #       END {
+      #         if (lf == 0) { print "No domain/data lines found in coverage/lcov.info"; exit 1 }
+      #         pct = 100 * lh / lf
+      #         printf "Business-logic line coverage: %.1f%% (%d/%d lines)\n", pct, lh, lf
+      #         if (pct < min) { printf "Below required %d%%\n", min; exit 1 }
+      #       }' coverage/lcov.info
+      # ------------------------------------------------------------------
