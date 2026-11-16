@@ -51,8 +51,9 @@ app.*.map.json
 .AppleDouble
 .LSOverride
 
-# ECC / Claude Code managed files and local machine configuration (regenerable)
+# ECC / Claude Code / Codex managed files and local machine configuration (regenerable)
 .claude/
+.agents/
 CLAUDE.local.md
 
 # Secrets, credentials, and signing material -- never commit
