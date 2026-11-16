@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="docs/fixmycity-logo.jpg" alt="FixMyCity logo: a city skyline inside a gear with a wrench, a location pin and a check mark. Tagline: Report, Fix, Track" width="280">
+
 # FixMyCity
 
 **Report a problem in your city in one short form, and see exactly what happens next.**
