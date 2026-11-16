@@ -36,6 +36,24 @@
 - The seven **statuses** are always written: Submitted · In Review · In Progress · Resolved ·
   Rejected · Duplicate · Withdrawn.
 
+**Diagrams in this document**
+
+The assignment asks for diagrams that help explain the product, each with a title, a short
+explanation and the same names and identifiers as the text; wireframes are mandatory [S1].
+This document includes every diagram type the assignment lists.
+
+| Diagram | Type (as named in the assignment) | Where | What it shows |
+|---|---|---|---|
+| DG-01 | Use Case | Section 4 (also supports Section 8) | The two user types, the external AI service, and the Must-have use cases with their requirement IDs |
+| DG-02 | Process flowchart | Section 9.9 | Creating a report, with every decision and error branch |
+| DG-03 | Process diagram (status flow) | Section 9.9 | The seven statuses and the only allowed changes between them |
+| DG-04 | User Flow | Section 10.1 | Movement between the 16 screens for each role |
+| DG-05 | ERD | Section 11.2 | The four entities, their attributes and relationships |
+| WF-01 to WF-09 | Wireframes (mandatory) | Section 10.2 | Nine greyscale sketches of the main screens |
+
+Diagrams DG-01 to DG-05 are written in Mermaid, one of the tools the assignment names [S1].
+In the submitted PDF each one appears as a rendered image.
+
 ---
 
 ## 1. Project Details and Team Members
@@ -377,6 +395,7 @@ with real municipal systems; an Administrator role; other sign-in methods.
 
 ## 8. Functional Requirements
 
+The use case diagram DG-01 (Section 4) groups these requirements by user type.
 Each requirement states what the application allows or does, in a form that can be tested.
 No requirement names a technology, as the assignment and the course exercises require [S1][S2][S3]. "Both" means Resident and Municipal Operator. Values
 marked *provisional* are accepted for now and are confirmed later (Section 15).
