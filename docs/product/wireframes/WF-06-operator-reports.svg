@@ -41,9 +41,10 @@
 <text x="176.0" y="462.85" font-size="11" fill="#222222" text-anchor="middle">In Progress</text>
 <text x="46" y="506" font-size="10" fill="#6b6b6b" text-anchor="start" font-style="italic">Tap a report to open SCR-13. Opening it changes nothing.</text>
 <rect x="30" y="812" width="360" height="66" rx="0" fill="#f3f3f3" stroke="#222222" stroke-width="1.5"/>
-<text x="120.0" y="846.2" font-size="12" fill="#222222" text-anchor="middle" font-weight="bold">Operator Reports</text>
-<line x1="52.0" y1="858" x2="188.0" y2="858" stroke="#222222" stroke-width="2.5"/>
-<text x="300.0" y="846.2" font-size="12" fill="#222222" text-anchor="middle">Settings</text>
+<text x="90" y="846" font-size="12" fill="#222222" text-anchor="middle" font-weight="bold">Operator Reports</text>
+<line x1="44" y1="860" x2="136" y2="860" stroke="#222222" stroke-width="2.5"/>
+<text x="210" y="846" font-size="12" fill="#222222" text-anchor="middle">City Reports</text>
+<text x="330" y="846" font-size="12" fill="#222222" text-anchor="middle">Settings</text>
 </g>
 <rect x="30" y="78" width="360" height="800" rx="22" fill="none" stroke="#222222" stroke-width="2.5"/>
 </svg>

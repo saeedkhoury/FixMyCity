@@ -1,7 +1,7 @@
 # HANDOFF — FixMyCity
 
-Last updated: 2026-11-16 · PRD draft v0.9 written and independently reviewed; review findings
-not yet applied. Repository pushed to a private GitHub repository.
+Last updated: 2026-11-23 · PRD version 1.0 written and the submission PDF produced
+(`docs/product/FixMyCity-PRD-v1.0.pdf`). Not yet committed. Waiting for both students to read it.
 No feature work until the proposal is approved and the PRD is finalised.
 
 ## Project status (exact)
@@ -10,7 +10,7 @@ No feature work until the proposal is approved and the PRD is finalised.
 |---|---|
 | Course proposal approval (Dr. Adnan Agbaria) | **NOT CONFIRMED** (pending) |
 | PRD assignment (Khalid Zoabi) | Due 28 November 2026 (time not confirmed); internal target 26 November |
-| PRD | `docs/product/PRD.md` **draft v0.9**, 15 sections, not approved. Three read-only reviews done (requirements, security/privacy, accessibility/RTL); findings **not yet applied** |
+| PRD | `docs/product/PRD.md` **v1.0**: 15 sections, FR-01 to FR-72, US-01 to US-27, WF-01 to WF-11; guest access and public City Reports added; review findings applied. PDF: 62 pages, checked page by page |
 | Decision register | `docs/product/DECISION-REGISTER.md`: Rounds A–G recorded; baseline approved with corrections on 2026-11-12 |
 | Wireframes | Nine greyscale SVGs in `docs/product/wireframes/` (WF-01 to WF-09) |
 | Application code | Unchanged default Flutter counter scaffold (`lib/main.dart`, `test/widget_test.dart`) |
@@ -23,9 +23,8 @@ No feature work until the proposal is approved and the PRD is finalised.
 
 ## Open decisions
 
-1. Team responsibility split (PRD Section 1, OQ-01): **required before the PRD is submitted**.
-2. Drafting proposals DP-01 to DP-10 and the new requirements raised by the reviews (in-app
-   simulation/privacy notice, AI relay usage limits, account-enumeration choice).
+1. Submission time on 28 November (PRD OQ-02).
+2. Daily AI limit per account: the number (NFR-S9, OQ-24).
 3. Professor's proposal approval; lecturer clarifications (interviews, course dates,
    technology restrictions): PRD OQ-19 to OQ-22.
 4. Backend, AI provider/model and budget, libraries (PRD OQ-04 to OQ-07).
@@ -34,9 +33,8 @@ No feature work until the proposal is approved and the PRD is finalised.
 
 ## Next steps
 
-1. Apply the review findings that are consistency fixes; present the ones that add
-   requirements to the team for decision.
-2. Fill in the responsibility table; confirm DP-01 to DP-10.
+1. Both students read the PDF; commit and push once approved.
+2. Submit the PDF on Moodle (team action) by 28 November.
 3. Prepare a Hebrew exam-preparation sheet for the PRD (offered, not started).
 4. After team approval: generate and check the submission PDF; submit through Moodle (team action).
 5. Add Fadel Abu Shaen as a collaborator on GitHub.

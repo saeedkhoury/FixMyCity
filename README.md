@@ -27,8 +27,8 @@ timestamped status history for every report.
 ---
 
 > [!NOTE]
-> **Project status: requirements phase.** The Product Requirements Document is in draft
-> (v0.9) and the course proposal is awaiting approval. The application code is still the
+> **Project status: requirements phase.** The Product Requirements Document is final
+> (v1.0, [PDF](docs/product/FixMyCity-PRD-v1.0.pdf)) and the course proposal is awaiting approval. The application code is still the
 > default Flutter scaffold; no features are implemented yet. Everything below describes the
 > approved product design, not working software.
 
@@ -68,8 +68,11 @@ Arabic, Hebrew or English. Full sources are listed in the
 
 ## What it does
 
-Two roles share one app. What each account can do is enforced where the data is stored, not
-only hidden in the interface.
+Anyone can open the app without an account: **Home** explains how reporting works and
+**City Reports** shows what has been reported, as a limited public summary (category, status,
+date, street or area, description; never photos, exact locations or names). An account is
+needed only to report. Two signed-in roles share the app, and what each account can do is
+enforced where the data is stored, not only hidden in the interface.
 
 | Resident | Municipal Operator |
 |---|---|
@@ -79,7 +82,7 @@ only hidden in the interface.
 | Follow each report's status, with a date and time on every change | Add a note for the resident; give a reason when rejecting |
 | See an **Updated** marker when something changed | Changes are recorded in a history that cannot be edited |
 
-**Must-have scope (MVP):** 15 features covering accounts, reporting, photos, location,
+**Must-have scope (MVP):** 16 features covering guest access and City Reports, accounts, reporting, photos, location,
 tracking, the operator workflow, the AI category suggestion, the full history, and English,
 Arabic and Hebrew with right-to-left layout.
 **Should-have** (after the MVP works end to end): map pin, edit or withdraw before review,
@@ -151,7 +154,7 @@ Low-fidelity wireframes from the PRD (all nine are in [`docs/product/wireframes`
 | | |
 |---|---|
 | **Human in control** | AI output is always a suggestion; manual reporting always works. |
-| **Privacy by default** | Private photos, metadata removed, operators never see contact details, minimal data sent to AI. |
+| **Privacy by default** | Public list shows a summary only, private photos, metadata removed, operators never see contact details, minimal data sent to AI. |
 | **Accessible** | 13 testable requirements: 4.5:1 contrast, 48×48 touch targets, 200% text size, screen-reader labels, reduced motion and transparency. |
 | **Truly multilingual** | English, Arabic and Hebrew from the first version, with full right-to-left mirroring. |
 | **Honest data** | Requirements are traceable to recorded decisions; no invented research, metrics or claims. |
@@ -161,8 +164,8 @@ Low-fidelity wireframes from the PRD (all nine are in [`docs/product/wireframes`
 
 - [x] Project foundation and documentation
 - [x] Requirements discovery (7 rounds) and approved requirements baseline
-- [x] PRD draft v0.9: 15 sections, 64 functional requirements, 24 user stories, 9 wireframes
-- [ ] PRD review, finalisation and submission
+- [x] PRD v1.0: 15 sections, 72 functional requirements, 27 user stories, 11 wireframes, PDF
+- [ ] PRD submission on Moodle (team)
 - [ ] Choose backend, AI provider and libraries (recorded as decisions)
 - [ ] Accounts and role-based access
 - [ ] Report creation: photos, location, category
@@ -227,8 +230,8 @@ FixMyCity/
 
 | | |
 |---|---|
-| **Saeed Khoury** | Software Engineering student |
-| **Fadel Abu Shaen** | Software Engineering student |
+| **Saeed Khoury** | Software Engineering student · Municipal Operator side |
+| **Fadel Abu Shaen** | Software Engineering student · Resident side |
 
 Built for the course **Developing Smart Mobile Apps with AI**, Kinneret College
 (5787, Semester A), lecturer Dr. Adnan Agbaria.

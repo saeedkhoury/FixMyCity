@@ -2,8 +2,8 @@
 
 | | |
 |---|---|
-| **Document status** | **DRAFT for team review. Not approved for submission.** |
-| **Version / date** | 0.9 · 12 November 2026 |
+| **Document status** | **Final version for submission** |
+| **Version / date** | 1.0 · 23 November 2026 |
 | **Course** | Developing Smart Mobile Apps with AI · Kinneret College · academic year 5787 (תשפ״ז), Semester A |
 | **Assignment** | "Product Requirements Document (PRD)", set by Khalid Zoabi [S1] |
 | **Course lecturer** | Dr. Adnan Agbaria |
@@ -16,6 +16,7 @@
 |---|---|---|
 | 0.1 | 1 November 2026 | First outline (9 sections). Superseded. |
 | 0.9 | 12 November 2026 | Complete rewrite in the lecturer's 15-section structure, from the approved requirements baseline. |
+| 1.0 | 23 November 2026 | Team decisions of 17 November: responsibility split, guest access and the public City Reports list. Drafting proposals confirmed; findings of the independent reviews applied. Details in Section 15.4. |
 
 **How to read this document**
 
@@ -28,7 +29,7 @@
 - **Confidence labels.** *Approved* = decided by the team. *Provisional* = a target or value the
   team accepted for now and will confirm by testing. *TBD* = not decided; listed in Section 15.
 - **Terms.** *Resident*: a person who reports an issue. *Municipal Operator* (short: Operator):
-  a person who handles reports for the municipality. *Report*: one reported issue.
+  a person who handles reports for the municipality. *Guest*: a person using the application without signing in. *Report*: one reported issue. *City Reports*: the public list of reports, showing a limited summary of each.
   *Simulated municipality*: in this version the Operator role is played by the team; no real
   municipality receives anything.
 - The six **categories** are always written: Road and potholes · Streetlights · Sidewalks ·
@@ -44,12 +45,12 @@ This document includes every diagram type the assignment lists.
 
 | Diagram | Type (as named in the assignment) | Where | What it shows |
 |---|---|---|---|
-| DG-01 | Use Case | Section 4 (also supports Section 8) | The two user types, the external AI service, and the Must-have use cases with their requirement IDs |
-| DG-02 | Process flowchart | Section 9.9 | Creating a report, with every decision and error branch |
-| DG-03 | Process diagram (status flow) | Section 9.9 | The seven statuses and the only allowed changes between them |
-| DG-04 | User Flow | Section 10.1 | Movement between the 16 screens for each role |
+| DG-01 | Use Case | Section 4 (also supports Section 8) | The three user types, the external AI service, and the Must-have use cases with their requirement IDs |
+| DG-02 | Process flowchart | Section 9.10 | Creating a report, with every decision and error branch |
+| DG-03 | Process diagram (status flow) | Section 9.10 | The seven statuses and the only allowed changes between them |
+| DG-04 | User Flow | Section 10.1 | Movement between the 18 screens, starting from Home without an account |
 | DG-05 | ERD | Section 11.2 | The four entities, their attributes and relationships |
-| WF-01 to WF-09 | Wireframes (mandatory) | Section 10.2 | Nine greyscale sketches of the main screens |
+| WF-01 to WF-11 | Wireframes (mandatory) | Section 10.2 | Eleven greyscale sketches of the main screens |
 
 Diagrams DG-01 to DG-05 are written in Mermaid, one of the tools the assignment names [S1].
 In the submitted PDF each one appears as a rendered image.
@@ -62,15 +63,15 @@ In the submitted PDF each one appears as a rendered image.
 
 | Team member | Primary area of responsibility |
 |---|---|
-| Saeed Khoury | **TBD** |
-| Fadel Abu Shaen | **TBD** |
+| Fadel Abu Shaen | Resident side: sign-up and sign-in, creating a report (photos, location, category, AI suggestion), My Reports, report detail and status tracking |
+| Saeed Khoury | Municipal Operator side: the report queue, operator report detail, status updates, notes and rejection reasons, the status history |
+| Both | Testing (unit, widget and end-to-end) and translations (English, Arabic, Hebrew, right-to-left layout) |
 
-> The division of responsibility has not been decided by the team (OQ-01). It must be filled
-> in before this document is submitted; no allocation is assumed here.
+> Responsibility was divided by the team on 17 November 2026 (OQ-01, resolved).
 
 | Item | Value |
 |---|---|
-| Document version and date | 0.9 · 12 November 2026 (draft) |
+| Document version and date | 1.0 · 23 November 2026 |
 | Development technology | Flutter with the Dart language, as the assignment states for the course [S1] |
 | Target platforms | Android and iOS (Section 12) |
 | Project proposal status | Approval by the course lecturer is **pending** (OQ-19) |
@@ -85,6 +86,12 @@ confirms the location, and submits. The Resident then follows the report in the 
 every change of status appears with its date and time. A Municipal Operator sees all
 reports in one list, moves each report through its statuses, and can add a note that the
 Resident sees.
+
+**Open without an account.** Anyone can open the application and look around without
+signing in. Home explains how reporting works, and **City Reports** shows what has been
+reported in the city as a limited public summary: category, status, date, street or area and
+description, never photos, the exact location or who reported. An account is needed only to
+report: pressing New Report asks the person to sign in or create an account.
 
 **Purpose and value.**
 
@@ -111,6 +118,8 @@ delivered to any real municipality**, and the application must never suggest tha
 
 ### 3.1 Who is affected, and by what
 
+This is the team's description of the problem; Section 3.2 gives the public evidence for it.
+
 - **Residents** who notice a defect in a public space must find the right channel for their
   local authority, describe the place and the defect in words, and then have limited means to
   learn whether anything was done.
@@ -124,8 +133,8 @@ In Israel the main channel is the municipal call centre, often reached by the sh
 residents' messages, records them and passes them on, follows up the repair, and compiles
 statistics" [S4]. Some large municipalities also offer applications (Section 5).
 
-The public evidence below shows that this channel is widely used, unevenly available, and
-often gives the resident little feedback.
+The public evidence below shows that this channel is widely used and unevenly available, and
+that in the authorities audited in depth residents were rarely asked for feedback.
 
 | Evidence | Source |
 |---|---|
@@ -140,8 +149,9 @@ often gives the resident little feedback.
 
 **What this evidence does and does not show.** It shows that residents use municipal
 reporting channels at scale, that the channels are missing or weaker in many authorities,
-especially in Arab society, that handling times and feedback to residents are often not
-measured, and that feedback matters for continued reporting. It does not measure the
+especially in Arab society, that many authorities do not measure waiting times, that three of
+the four authorities audited in depth did not ask residents for feedback, and that a
+response matters for continued reporting. It does not measure the
 proposed product. The last row comes from the United Kingdom and may not transfer to Israel.
 
 **No primary research was carried out.** The team has not interviewed residents or municipal
@@ -151,7 +161,7 @@ assignment is an open question for the lecturer (OQ-20).
 
 ### 3.3 Why a solution is needed
 
-Residents need a way to send a report that is complete the first time, in their own language,
+In the team's view, residents need a way to send a report that is complete the first time, in their own language,
 and to see what happened to it without calling again. Municipal staff need reports that
 arrive with a photo, a location and a category. The evidence above suggests that today's
 channels do not reliably provide this.
@@ -167,14 +177,16 @@ this project the hypothesis is tested only against the course targets in Section
 one simulated municipality, demonstrated with sample data from one neighbourhood (city and
 neighbourhood not yet chosen, OQ-10).
 
-There are two user types. A separate Administrator role is not part of this version:
+There are three user types: Guest, Resident and Municipal Operator. A separate Administrator
+role is not part of this version:
 Operator accounts are created by the team outside the application, so no in-app
 administration is needed.
 
 | User type | Characteristics and needs | What the user may do | What the user may not do |
 |---|---|---|---|
-| **Resident** | Any person with a smartphone who notices a local issue. Reads Arabic, Hebrew or English. May use large text, a screen reader or reduced motion. Needs to complete a report within the G-1 target and to see what happened afterwards. | Create an account and sign in; create reports with photos, category, location and optional description; accept, change or ignore AI suggestions; switch AI suggestions off; view own reports and their history; change display name and language; reset password. *Should-have:* edit or withdraw a report while it is Submitted. | See any other resident's reports or details; change a report after review has started; change any status except withdrawing an own Submitted report (Should-have); obtain the Operator role; delete history. |
-| **Municipal Operator** | A person handling reports for the municipality. In this version, a team member signed in to an Operator account. Needs to see what was reported and where, and to record what was done. | Sign in; view all reports with photos, details, the AI Suggested mark and the reporter's display name; change status along the allowed transitions; add a note for the Resident with a status change; reject with a reason; change display name and language. *Should-have:* filter the list, correct a category, set a priority, link a duplicate. | See a Resident's email address or other contact details; change a report's photos or description; delete a report or a history entry; change status outside the allowed transitions; reopen a report in a final status; create reports. |
+| **Guest** | Anyone who opens the application without signing in, for example to see what has been reported before deciding to report. | Open Home and City Reports; read how reporting works and the six categories; choose the language; sign in or create a Resident account (asked when pressing New Report). | Create a report; see any photo, exact location, reporter's name, Operator note or history; see My Reports content; use AI analysis. |
+| **Resident** | Any person with a smartphone who notices a local issue. Reads Arabic, Hebrew or English. May use large text, a screen reader or reduced motion. Needs to complete a report within the G-1 target and to see what happened afterwards. | Create an account and sign in; view City Reports; create reports with photos, category, location and optional description; accept, change or ignore AI suggestions; switch AI suggestions off; view own reports and their history; change display name and language; reset password. *Should-have:* edit or withdraw a report while it is Submitted. | See any other resident's photos, exact location, name or history (only the public summary in City Reports); change a report after review has started; change any status except withdrawing an own Submitted report (Should-have); obtain the Operator role; delete history. |
+| **Municipal Operator** | A person handling reports for the municipality. In this version, a team member signed in to an Operator account. Needs to see what was reported and where, and to record what was done. | Sign in; view all reports with photos, details, the AI Suggested mark and the reporter's display name; change status along the allowed transitions; add a note for the Resident with a status change; reject with a reason; hide a report from City Reports, with a reason; change display name and language. *Should-have:* filter the list, correct a category, set a priority, link a duplicate. | See a Resident's email address or other contact details; change a report's photos or description; delete a report or a history entry; change status outside the allowed transitions; reopen a report in a final status; create reports. |
 
 **Illustrative user profiles.** These are assumptions used for design. They are not based on
 interviews (Section 3.2).
@@ -186,47 +198,58 @@ interviews (Section 3.2).
 
 **Permission matrix (Must-have actions).**
 
-| Action | Resident | Municipal Operator |
-|---|:---:|:---:|
-| Create an account through the application | Yes | No (account provided by the team) |
-| Create a report | Yes | No |
-| View a report | Own reports only | All reports |
-| See the reporter's display name | Own | Yes |
-| See the reporter's email address | Own (in the account) | No |
-| Change a report's status | No | Yes, allowed transitions only |
-| Add a note or a rejection reason | No | Yes, with a status change |
-| Edit or delete a history entry | No | No |
-| Delete a report | No | No |
-| Switch AI suggestions on or off | Yes | Not applicable |
-| Change own display name and language | Yes | Yes |
-| Change own role | No | No |
+| Action | Guest | Resident | Municipal Operator |
+|---|:---:|:---:|:---:|
+| Open Home and City Reports (public summary only) | Yes | Yes | Yes |
+| Create an account through the application | Yes (becomes a Resident) | — | No (account provided by the team) |
+| Create a report | No (asked to sign in) | Yes | No |
+| View a report's photos, exact location and history | No | Own reports only | All reports |
+| See the reporter's display name | No | Own | Yes |
+| See the reporter's email address | No | Own (in the account) | No |
+| Change a report's status | No | No | Yes, allowed transitions only |
+| Add a note or a rejection reason | No | No | Yes, with a status change |
+| Hide a report from City Reports | No | No | Yes, with a reason |
+| Edit or delete a history entry | No | No | No |
+| Delete a report | No | No | No |
+| Switch AI suggestions on or off | No | Yes | Not applicable |
+| Change display name | No | Yes | Yes |
+| Change language | Yes | Yes | Yes |
+| Change own role | No | No | No |
 
 **DG-01 — Use case diagram: who can do what**
 
-*What it shows.* The two user types, the external AI service, and the Must-have use cases
+*What it shows.* The three user types, the external AI service, and the Must-have use cases
 with the functional requirements that define them. *Why it matters.* It fixes the boundary
 between the roles that Sections 8 and 9 rely on.
 
 ```mermaid
 flowchart LR
+    G(["Guest"])
     R(["Resident"])
     O(["Municipal Operator"])
     AI(["External AI service"])
     subgraph APP["FixMyCity, first version (Must-have use cases)"]
-        UC1["UC-1 Manage account and settings<br/>FR-01 to FR-08"]
-        UC2["UC-2 Create and submit a report<br/>FR-09 to FR-20"]
+        UC0["UC-0 Browse Home and City Reports<br/>FR-65, FR-67, FR-71"]
+        UC1["UC-1 Sign in, create an account, settings<br/>FR-01 to FR-08, FR-66, FR-72"]
+        UC2["UC-2 Create and submit a report<br/>FR-09 to FR-20, FR-68, FR-69"]
         UC3["UC-3 Review an AI category suggestion<br/>FR-23 to FR-32"]
         UC4["UC-4 Follow own reports<br/>FR-34 to FR-38"]
         UC5["UC-5 View all reports<br/>FR-43 to FR-45"]
         UC6["UC-6 Change status, add a note, reject<br/>FR-46 to FR-51"]
+        UC7["UC-7 Hide a report from City Reports<br/>FR-70"]
     end
+    G --- UC0
+    G --- UC1
+    R --- UC0
     R --- UC1
     R --- UC2
     R --- UC3
     R --- UC4
+    O --- UC0
     O --- UC1
     O --- UC5
     O --- UC6
+    O --- UC7
     UC2 -. "includes" .-> UC3
     UC3 --- AI
 ```
@@ -252,7 +275,7 @@ missing.
 | Report with a photo | No | Yes [S12] | n/s | Yes [S9] | n/s | **Yes (Must)** |
 | Location captured by the device or on a map | No | n/s | n/s | Yes [S7] | Yes [S10] | **Yes (Must)** |
 | Reporter can follow status in the application | n/s | Yes [S13] | n/s | Yes, replies and updates [S7] | Yes [S10] | **Yes, with timestamped history (Must)** |
-| Other people's reports are public | No | n/s | n/s | Yes [S7] | Partly [S10] | **No, by design** |
+| Other people's reports are public | No | n/s | n/s | Yes [S7] | Partly [S10] | **A limited summary only (Must)** |
 | Possible duplicates shown before submitting | No | n/s | n/s | Yes [S9] | Yes [S11] | Should |
 | Category suggested from the photo by AI | No | n/s | n/s | n/s | n/s | **Yes (Must)** |
 | Arabic, Hebrew and English interface | n/s | n/s | n/s | n/s | n/s | **Yes (Must)** |
@@ -275,7 +298,8 @@ missing.
    version, not an addition.
 2. A category suggestion from the photo, which the Resident must accept or change, with
    manual reporting always available.
-3. Reports are private to their owner and the Operators; there is no public feed.
+3. City Reports shows what has been reported without exposing anyone: no photos, no exact
+   location and no names are public.
 4. Every status change is kept in a history with its date and time, and cannot be edited.
 
 **Honest limitation.** The existing services are connected to real authorities that repair
@@ -330,15 +354,15 @@ routing of reports by area, and integration with real municipal systems.
 
 ### 7.2 The MVP: what the first version must contain
 
-The MVP is the 15 Must-have features below. **It is complete when a Resident can create an
-account, submit a report with a photo, a category and a location (with or without an AI
+The MVP is the 16 Must-have features below. **It is complete when a Guest can browse City
+Reports without an account, a Resident can create an account, submit a report with a photo, a category and a location (with or without an AI
 suggestion), and see every status change made by an Operator, in English, Arabic and
 Hebrew, with all Must-have requirements of Sections 8 and 13 met.** No Should-have feature
 is started before this works end to end.
 
 | Feature | Capability | Requirements |
 |---|---|---|
-| C-01 | Registration, sign-in, sign-out, password reset | FR-01 to FR-05 |
+| C-01 | Registration, sign-in, sign-out, password reset, simulation notice, end of session | FR-01 to FR-05, FR-71, FR-72 |
 | C-02 | Profile: display name and language | FR-06, FR-07 |
 | C-03 | Create a report: category, photo, location, optional description | FR-09, FR-13, FR-16 to FR-20 |
 | C-04 | Take photos with the camera or choose them from the photo library | FR-10 to FR-12 |
@@ -353,12 +377,14 @@ is started before this works end to end.
 | C-24 | AI category suggestion from the photo, confirmed by the Resident, with manual fallback | FR-08, FR-23 to FR-32 |
 | C-28 | English, Arabic and Hebrew with right-to-left support | FR-07, FR-61 to FR-64 |
 | C-29 | History of status changes and Operator actions | FR-58, FR-59, FR-60 |
+| C-13 | Guest access and the public City Reports list (limited summary), with Operator hiding | FR-65 to FR-70 |
 
 ### 7.3 Should-have and Could-have (only after the MVP works)
 
 | Feature | Capability | Priority | Requirements |
 |---|---|---|---|
 | C-07 | Adjust the location with a pin on a map | Should | FR-21 |
+| C-31 | Map view of City Reports | Should | No requirement written yet |
 | C-09 | Edit or withdraw a report while it is Submitted | Should | FR-39, FR-40 |
 | C-12 | Possible-duplicate suggestions while creating a report | Should | FR-22 |
 | C-14 | Self-service account deletion. *Blocked until the privacy and retention questions are decided (OQ-15).* | Should | No requirement written yet |
@@ -383,7 +409,8 @@ with real municipal systems; an Administrator role; other sign-in methods.
 
 ### 7.5 Explicitly not included in this project version (Won't)
 
-- A public map or feed of all residents' reports (C-13), and "me too" votes on reports.
+- "Me too" votes and comments on reports (City Reports is a read-only list).
+- Verifying a Resident's email address before they can report.
 - AI-generated priority recommendations for Operators (C-27).
 - A separate web dashboard, and an Administrator role.
 - Sign-in with Google, Apple or a telephone number.
@@ -397,7 +424,7 @@ with real municipal systems; an Administrator role; other sign-in methods.
 
 The use case diagram DG-01 (Section 4) groups these requirements by user type.
 Each requirement states what the application allows or does, in a form that can be tested.
-No requirement names a technology, as the assignment and the course exercises require [S1][S2][S3]. "Both" means Resident and Municipal Operator. Values
+No requirement names a technology, as the assignment and the course exercises require [S1][S2][S3]. "Both" means Resident and Municipal Operator; "All" adds the Guest. Values
 marked *provisional* are accepted for now and are confirmed later (Section 15).
 
 ### 8.1 Accounts, roles and settings
@@ -406,11 +433,11 @@ marked *provisional* are accepted for now and are confirmed later (Section 15).
 |---|---|---|---|
 | FR-01 | A person can create a Resident account by entering a display name, an email address and a password. The display name has 2 to 40 characters and the password at least 8 characters (*provisional*, OQ-12). An email address that is not in a valid format, or that already has an account, is refused with a message next to the field to correct. | Resident | Must |
 | FR-02 | A registered user can sign in with their email address and password. A failed sign-in keeps the user on Sign In and shows a message that the email address or password is incorrect. | Both | Must |
-| FR-03 | A signed-in user can sign out. After signing out, no report data is shown until the next sign-in. | Both | Must |
+| FR-03 | A signed-in user can sign out. After signing out, the application returns to Home as a Guest, and none of the account's own reports or private data is shown until the next sign-in. | Both | Must |
 | FR-04 | A user can request a password reset for their email address and set a new password through a message sent to that address. | Both | Must |
-| FR-05 | After sign-in the application shows only the screens and actions of the account's role. Registration always creates a Resident account; a Municipal Operator account cannot be created or obtained through the application. | Both | Must |
+| FR-05 | After sign-in the application shows only the screens and actions of the account's role; a Guest sees only what FR-65 and FR-67 allow. Registration always creates a Resident account; a Municipal Operator account cannot be created or obtained through the application. | Both | Must |
 | FR-06 | A user can change their display name (2 to 40 characters, *provisional*). | Both | Must |
-| FR-07 | A user can choose English, Arabic or Hebrew on Sign In and in Settings. The first launch uses the device language when it is one of the three, and English otherwise. A change applies to every screen immediately, without signing out. | Both | Must |
+| FR-07 | A user, including a Guest, can choose English, Arabic or Hebrew on Home, on Sign In and in Settings. The first launch uses the device language when it is one of the three, and English otherwise. A change applies to every screen immediately, without signing out. | All | Must |
 | FR-08 | A Resident can switch AI suggestions off and on in Settings. While they are off, no photo is sent for AI analysis. | Resident | Must |
 
 ### 8.2 Creating a report
@@ -425,12 +452,12 @@ marked *provisional* are accepted for now and are confirmed later (Section 15).
 | FR-14 | When the Resident has allowed location access, the application obtains the device's current position, shows that a position was obtained, and attaches it to the report. If no position is obtained within 10 seconds, or access is refused, the application offers manual location entry. | Resident | Must |
 | FR-15 | The Resident can type the location, in addition to or instead of the detected position, without granting location access. The screen shows guidance to enter a street, an address, a landmark or a named public place. Text that is empty or contains only spaces is refused. Typed text is stored and displayed as text, and is never presented as coordinates or as a verified address. | Resident | Must |
 | FR-16 | The description is optional and has at most 500 characters. The form shows the limit and the current count. Characters beyond 500 are not accepted, and text is never shortened without the Resident's action. | Resident | Must |
-| FR-17 | Submission is refused while a photo, the category or the location is missing. Each missing item is named next to its field, and everything already entered stays in the form. | Resident | Must |
+| FR-17 | Submission is refused while a photo, the category, the location or the public street or area (FR-68) is missing. Each missing item is named next to its field, and everything already entered stays in the form. | Resident | Must |
 | FR-18 | On successful submission the report is stored with the status Submitted, its submission date and time, and a first history entry. The Resident sees a confirmation with a link to the new report. | Resident | Must |
 | FR-19 | One submission creates exactly one report and one first history entry, even when the Resident presses Submit more than once or retries after an error or a timeout. | Resident | Must |
 | FR-20 | If submission fails, the application states that the report was not submitted, keeps the entered data and selected photos for as long as the application stays open, and offers Retry. | Resident | Must |
 | FR-21 | The Resident can adjust the report's position on a map. The position can also be set without a dragging gesture. | Resident | Should |
-| FR-22 | Before submission, for a report that has coordinates, the application shows up to three possible duplicates: reports of the same category within 100 metres whose status is Submitted, In Review or In Progress (*values proposed*, OQ-17). For each it shows only category, status, distance and submission date. The Resident can still submit a new report. | Resident | Should |
+| FR-22 | Before submission, for a report that has coordinates, the application shows up to three possible duplicates: reports of the same category within 100 metres whose status is Submitted, In Review or In Progress (*values proposed*, OQ-17). For each it shows only category, status, street or area and submission date, the same fields as City Reports (FR-67). The Resident can still submit a new report. | Resident | Should |
 
 ### 8.3 AI category suggestion
 
@@ -456,7 +483,7 @@ marked *provisional* are accepted for now and are confirmed later (Section 15).
 | FR-35 | The Resident can open any of their reports and see its photos, category, location, description, current status and complete history, with the date and time of every entry and any Operator note or rejection reason. | Resident | Must |
 | FR-36 | A report whose status has changed since the Resident last opened it carries an "Updated" marker in My Reports, and the My Reports navigation item shows the number of such reports. Opening a report removes its marker. | Resident | Must |
 | FR-37 | Opening or refreshing My Reports or Report Detail shows the status currently stored for each report. | Resident | Must |
-| FR-38 | A Resident cannot view, change or receive any other resident's report through the application. The only exception is the limited information in FR-22. | Resident | Must |
+| FR-38 | A Resident cannot view, change or receive any other resident's report through the application, except the public summary of FR-67 and the limited information in FR-22 and FR-55. | Resident | Must |
 | FR-39 | While a report's status is Submitted, its owner can edit its photos, category, location and description. Each edit adds a history entry with its date and time, the fields changed and, for category, location and description, the previous and new values. An edit attempted after the status has changed is refused with a message, and the current report is shown. | Resident | Should |
 | FR-40 | While a report's status is Submitted, its owner can withdraw it after confirming. The status becomes Withdrawn, with a history entry. A withdrawal attempted after the status has changed is refused with a message, and the current report is shown. | Resident | Should |
 | FR-41 | A Resident who has allowed notifications receives a notification when the status of one of their reports changes. Without that permission, the in-app markers of FR-36 work unchanged. | Resident | Could |
@@ -476,7 +503,7 @@ marked *provisional* are accepted for now and are confirmed later (Section 15).
 | FR-50 | If a report has changed since the Operator opened it, the Operator's status change is refused; the Operator is told that the report has changed and is shown its current state before trying again. An earlier change is never overwritten. | Operator | Must |
 | FR-51 | An Operator cannot delete a report and cannot change a report's photos or description. | Operator | Must |
 | FR-52 | An Operator can filter the list by status and by category. | Operator | Should |
-| FR-53 | An Operator can correct the category of a report that is In Review or In Progress to another of the six values. The history records the previous and the new category; the owner sees the correction and an "Updated" marker; the category the Resident submitted stays recorded. | Operator | Should |
+| FR-53 | An Operator can correct the category of a report that is In Review or In Progress to another of the six values. The history records the previous and the new category; the owner sees the correction in the history; the category the Resident submitted stays recorded. | Operator | Should |
 | FR-54 | An Operator can set a priority of Low, Medium or High on a report that is In Review or In Progress. The priority is unset by default and is never shown to Residents. | Operator | Should |
 | FR-55 | An Operator can move a report from In Review to Duplicate by selecting the existing report it duplicates; the change is refused if no report is selected. Both reports keep their owner, content and history. The owner of the duplicate sees the linked report's current status and category, and nothing about its owner. (Which reports may be selected: OQ-17.) | Operator | Should |
 | FR-56 | An Operator can view the number of reports by status and by category. | Operator | Could |
@@ -486,18 +513,31 @@ marked *provisional* are accepted for now and are confirmed later (Section 15).
 
 | ID | Requirement | User type | Priority |
 |---|---|---|---|
-| FR-58 | Every status change, and every change made under FR-39, FR-40, FR-53 and FR-55, adds a history entry holding who made it (Resident or Operator), what changed, the previous and new values, any note or reason, and the date and time. A change and its history entry are saved together or not at all. | Both | Must |
+| FR-58 | Every status change, and every change made under FR-39, FR-40, FR-53, FR-55 and FR-70, adds a history entry holding who made it (Resident or Operator), what changed, the previous and new values, any note or reason, and the date and time. A change and its history entry are saved together or not at all. | Both | Must |
 | FR-59 | History entries cannot be edited or deleted by any user. | Both | Must |
-| FR-60 | Every request to read or change data is checked against the signed-in account's role and ownership at the place where the data is held. A request the account is not permitted to make is refused, whichever screen or tool it comes from. A user cannot change their own role. | Both | Must |
+| FR-60 | Every request to read or change data is checked at the place where the data is held: against the signed-in account's role and ownership, or, for a request without an account, against what FR-65 and FR-67 allow. A request the account is not permitted to make is refused, whichever screen or tool it comes from. A user cannot change their own role. | All | Must |
 
 ### 8.7 Languages
 
 | ID | Requirement | User type | Priority |
 |---|---|---|---|
-| FR-61 | Every interface text (labels, messages, errors, category and status names, the AI explanation) is available in English, Arabic and Hebrew. | Both | Must |
-| FR-62 | In Arabic and Hebrew the layout, alignment, navigation order and back indicators are mirrored right-to-left. Photos, maps and the application logo are not mirrored. | Both | Must |
-| FR-63 | Text entered by users is displayed as entered, in its own reading direction, and is not translated. | Both | Must |
-| FR-64 | Numbers use the digits 0 to 9 in all three languages. Dates and times follow the format of the selected language. | Both | Must |
+| FR-61 | Every interface text (labels, messages, errors, category and status names, the AI explanation) is available in English, Arabic and Hebrew. | All | Must |
+| FR-62 | In Arabic and Hebrew the layout, alignment, navigation order, back indicators and the status history are mirrored right-to-left. Photos, maps and the application logo are not mirrored. | All | Must |
+| FR-63 | Text entered by users is displayed as entered, in its own reading direction, and is not translated. Mixed text, such as Arabic or Hebrew with numbers or an English street name, keeps each part in its correct reading direction. | All | Must |
+| FR-64 | Numbers use the digits 0 to 9 in all three languages. Dates and times follow the format of the selected language. | All | Must |
+
+### 8.8 Guest access and City Reports
+
+| ID | Requirement | User type | Priority |
+|---|---|---|---|
+| FR-65 | Without signing in, a person (a Guest) can open the application and use Home, City Reports and Settings (language only). Home explains how reporting works and shows the six categories. My Reports tells a Guest that signing in is needed to see their own reports and offers Sign In and Create Account. | Guest | Must |
+| FR-66 | When a Guest presses New Report, Sign In opens and offers Create Account; no report form is shown before sign-in. After a Resident signs in or creates an account from there, New Report opens. An Operator who signs in goes to Operator Reports. | Guest | Must |
+| FR-67 | City Reports lists the reports of all Residents, most recently submitted first, showing for each only its category, current status, submission date, street or area (FR-68) and description. Photos, coordinates, the typed location, the reporter's name or contact details, Operator notes, rejection reasons, history, priority and AI data are never shown. Reports hidden by an Operator (FR-70) and withdrawn reports are not listed. When there are no reports, the screen says so. | All | Must |
+| FR-68 | Each report has a public street or area: the street name without a house number, or the neighbourhood when no street is identified. When a position was obtained, it is filled in from that position; when the location was only typed, the Resident enters it. The Resident can see and correct it before submitting, and the form asks for no house number. | Resident | Must |
+| FR-69 | Before submitting, New Report states which parts of the report will appear in City Reports (category, status, date, street or area, description) and that photos, the exact location and the Resident's name will not. The description field asks the Resident not to include names or contact details. | Resident | Must |
+| FR-70 | An Operator can hide a report from City Reports, for example because its description is offensive or names a person, by giving a reason of 1 to 500 characters, and can show it again. Hiding changes nothing else about the report. Each change is recorded in the history, and the owner sees it with the reason. | Operator | Must |
+| FR-71 | Home and Create Account state that FixMyCity is a course project with a simulated municipality: reports are not sent to any real authority, and team members acting as Operators see the reports. | All | Must |
+| FR-72 | If the sign-in session ends while the application is open, the next action that needs an account opens Sign In with a message that the user must sign in again (DP-07). A report form that was not submitted is lost, as NFR-C4 states. | Both | Must |
 
 Accessibility requirements apply to every screen and are listed as NFR-A1 to NFR-A13 in
 Section 13.
@@ -518,23 +558,24 @@ have no stories yet; they are written when a feature is scheduled.
 
 | AC | Type | Given | When | Then |
 |---|:---:|---|---|---|
-| AC-01.1 | H | A visitor is on Create Account | They enter a display name of 2 to 40 characters, a valid email address that has no account, and a password of at least 8 characters, and confirm | A Resident account is created and My Reports opens showing that there are no reports yet |
+| AC-01.1 | H | A visitor is on Create Account | They enter a display name of 2 to 40 characters, a valid email address that has no account, and a password of at least 8 characters, and confirm | A Resident account is created; New Report opens if the visitor came from New Report, otherwise My Reports opens and shows that there are no reports yet |
 | AC-01.2 | E | A visitor is on Create Account | The email address is not in a valid format, or the password has fewer than 8 characters | No account is created; a message next to each affected field says what to correct; the other fields keep their values |
 | AC-01.3 | X | An account already exists for the email address | The visitor submits the form with that address | No second account is created; the visitor is told an account cannot be created with this address and is offered Sign In and Reset Password |
 | AC-01.4 | X | An account was just created | The new user looks at the available screens | The role is Resident; no Operator screen or action is available |
 | AC-01.5 | H | A signed-in user is in Settings | They change the display name to another name of 2 to 40 characters and save | The new name is stored; Operators see it on that user's reports |
 | AC-01.6 | E | A signed-in user is in Settings | They enter a display name of one character, or only spaces | The change is refused with a message next to the field; the previous name stays |
 
-**US-02 — Sign in and reach my role's home screen** · FR-02, FR-03, FR-05 · SCR-01
+**US-02 — Sign in and reach my role's home screen** · FR-02, FR-03, FR-05, FR-72 · SCR-01, SCR-17
 *As a registered user, I want to sign in and see the screens for my role, so that I can do my own tasks and nothing else.*
 
 | AC | Type | Given | When | Then |
 |---|:---:|---|---|---|
-| AC-02.1 | H | A Resident account exists | The user signs in with the correct email address and password | My Reports (SCR-05) opens |
+| AC-02.1 | H | A Resident account exists | The user signs in with the correct email address and password | New Report (SCR-06) opens if they came from New Report, otherwise My Reports (SCR-05) |
 | AC-02.2 | H | A Municipal Operator account exists | The user signs in correctly | Operator Reports (SCR-12) opens; New Report and My Reports are not offered |
 | AC-02.3 | E | Any account | The password is wrong | The user stays on Sign In and sees that the email address or password is incorrect |
 | AC-02.4 | E | The device has no connection | The user tries to sign in | A message says sign-in needs a connection and offers Retry |
-| AC-02.5 | X | A user is signed in | They sign out and then use the device's back action | Sign In is shown; no report data is visible |
+| AC-02.5 | X | A user is signed in | They sign out and then use the device's back action | Home (SCR-17) is shown as for a Guest; none of the account's reports or private data is visible |
+| AC-02.6 | X | A user is signed in and their session ends while the application is open | They perform an action that needs an account | Sign In opens with a message that they must sign in again (FR-72) |
 
 **US-03 — Reset my password** · FR-04 · SCR-03
 *As a registered user, I want to reset a forgotten password, so that I can get back into my account.*
@@ -546,13 +587,13 @@ have no stories yet; they are written when a feature is scheduled.
 | AC-03.3 | X | A user is on Reset Password | They enter a valid address that has no account | The screen shows the same confirmation as for a registered address (DP-04) and no message is sent |
 | AC-03.4 | E | The device has no connection | They confirm | A message says the request was not sent and offers Retry |
 
-**US-04 — Use the application in my language** · FR-07, FR-61 to FR-64 · SCR-01, SCR-04, all screens
+**US-04 — Use the application in my language** · FR-07, FR-61 to FR-64 · SCR-17, SCR-04, all screens
 *As a user who reads Arabic, Hebrew or English, I want the application in my language, so that I can use every screen without guessing.*
 
 | AC | Type | Given | When | Then |
 |---|:---:|---|---|---|
-| AC-04.1 | H | The device language is Arabic and the application is opened for the first time | Sign In appears | It is in Arabic and laid out right-to-left |
-| AC-04.2 | X | The device language is not English, Arabic or Hebrew | The application is opened for the first time | Sign In appears in English |
+| AC-04.1 | H | The device language is Arabic and the application is opened for the first time | Home appears | It is in Arabic and laid out right-to-left |
+| AC-04.2 | X | The device language is not English, Arabic or Hebrew | The application is opened for the first time | Home appears in English |
 | AC-04.3 | H | A user is signed in with the interface in English | They choose Hebrew in Settings | Every screen is in Hebrew and right-to-left immediately; the user stays signed in |
 | AC-04.4 | X | A report has a description written in Arabic | It is viewed with the interface in English | The description is shown as written, right-to-left, and is not translated |
 | AC-04.5 | X | The interface is in Arabic | A submission date and a character count are shown | They use the digits 0 to 9 |
@@ -715,7 +756,7 @@ have no stories yet; they are written when a feature is scheduled.
 | AC-18.1 | X | Two Operators have the same Submitted report open, and the first saves In Review | The second saves a status change | The second change is refused; the Operator is told the report has changed and sees its current state |
 | AC-18.2 | X | A report was Resolved by one Operator while another had it open as In Progress | The other tries to save Rejected | The change is refused and the status stays Resolved |
 
-**US-19 — Keep every account within its permissions** · FR-05, FR-38, FR-51, FR-59, FR-60 · all screens
+**US-19 — Keep every account within its permissions** · FR-05, FR-38, FR-51, FR-59, FR-60, FR-67 · all screens
 *As a Resident, I want my reports and details to be available only to me and to Operators, so that I can report without exposing myself to other users.*
 
 | AC | Type | Given | When | Then |
@@ -725,10 +766,14 @@ have no stories yet; they are written when a feature is scheduled.
 | AC-19.3 | E | Any signed-in user | Their account requests a change of its own role | The request is refused |
 | AC-19.4 | E | A signed-in Operator | Their account requests deletion of a report or a history entry, or a change to a photo or description | The request is refused |
 | AC-19.5 | E | No user is signed in | A report photo is requested | The request is refused |
+| AC-19.6 | E | No user is signed in | A report's photos, exact location, history, Operator notes or reporter's name is requested, by any means | The request is refused and no data is returned |
+| AC-19.7 | E | No user is signed in | A report is created or a status is changed, by any means | The request is refused and nothing is stored |
+| AC-19.8 | X | Any user, signed in or not | The data returned for City Reports is inspected in a test | It contains only the fields listed in FR-67 |
 
 ### 9.7 Should-have stories
 
 **US-20 (Should) — Edit or withdraw before review starts** · FR-39, FR-40 · SCR-06, SCR-11
+*As a Resident, I want to correct or withdraw my report before review starts, so that a mistake does not stay on record.*
 
 | AC | Type | Given | When | Then |
 |---|:---:|---|---|---|
@@ -737,24 +782,27 @@ have no stories yet; they are written when a feature is scheduled.
 | AC-20.3 | X | An Operator moved the report to In Review while the Resident had the edit form open | The Resident saves or withdraws | The action is refused with a message and the current report is shown |
 
 **US-21 (Should) — Avoid duplicate reports** · FR-22, FR-55 · SCR-09, SCR-15
+*As a Resident, I want to see whether my issue was already reported, and as a Municipal Operator I want to link a duplicate to the original, so that the same issue is not handled twice.*
 
 | AC | Type | Given | When | Then |
 |---|:---:|---|---|---|
-| AC-21.1 | H | A matching report exists nearby and the new report has coordinates | The Resident presses Submit | Possible Duplicates (SCR-09) shows category, status, distance and date only; the Resident can still submit |
+| AC-21.1 | H | A matching report exists nearby and the new report has coordinates | The Resident presses Submit | Possible Duplicates (SCR-09) shows category, status, street or area and date only; the Resident can still submit |
 | AC-21.2 | X | The new report has only a typed location | The Resident presses Submit | No duplicate suggestions are shown |
 | AC-21.3 | H | A report is In Review | The Operator chooses Duplicate and selects an existing report | The status is Duplicate; both reports keep their content and history; the owner sees the linked report's status and category only |
 | AC-21.4 | E | The Operator chose Duplicate | No report is selected | The change is refused |
 
 **US-22 (Should) — Correct, prioritise and filter** · FR-52 to FR-54 · SCR-12, SCR-13
+*As a Municipal Operator, I want to correct a category, set a priority and filter the list, so that I can handle the most important reports first.*
 
 | AC | Type | Given | When | Then |
 |---|:---:|---|---|---|
-| AC-22.1 | H | A report is In Review | The Operator corrects its category | The history records the previous and new category; the owner sees the correction and "Updated"; the category the Resident submitted stays recorded |
+| AC-22.1 | H | A report is In Review | The Operator corrects its category | The history records the previous and new category; the owner sees the correction in the history; the category the Resident submitted stays recorded |
 | AC-22.2 | H | A report is In Progress | The Operator sets the priority to High | Operators see High; the owner sees no priority |
 | AC-22.3 | X | A report is Submitted | The Operator looks for the correction and priority actions | They are not offered, and a request for them is refused |
 | AC-22.4 | H | Reports exist in several statuses | The Operator filters by In Review | Only In Review reports are listed |
 
 **US-23 (Should) — Get a description suggestion** · FR-33 · SCR-06
+*As a Resident, I want a suggested description that I can edit, so that describing the issue takes less effort.*
 
 | AC | Type | Given | When | Then |
 |---|:---:|---|---|---|
@@ -763,7 +811,44 @@ have no stories yet; they are written when a feature is scheduled.
 | AC-23.3 | X | Two requests were made for this report | The Resident looks for the action | It is not offered |
 | AC-23.4 | X | AI suggestions are off | The Resident looks for the action | It is not offered |
 
-### 9.8 Accessibility
+### 9.8 Guest access and City Reports
+
+**US-25 — Look around before creating an account** · FR-65, FR-66, FR-71 · SCR-17, SCR-01, SCR-02, SCR-05
+*As a Guest, I want to explore the application before creating an account, so that I can decide whether to report.*
+
+| AC | Type | Given | When | Then |
+|---|:---:|---|---|---|
+| AC-25.1 | H | No one is signed in | The application is opened | Home appears with how reporting works, the six categories, the simulation notice and access to City Reports; no sign-in is requested |
+| AC-25.2 | H | A Guest is on Home | They press New Report | Sign In opens and offers Create Account; no report form is shown |
+| AC-25.3 | H | A Guest pressed New Report and is on Create Account | They create a Resident account | New Report opens, empty |
+| AC-25.4 | X | A Guest pressed New Report | They sign in with an Operator account | Operator Reports opens; New Report is not offered |
+| AC-25.5 | X | A Guest | They open My Reports | The screen says that signing in is needed to see their reports and offers Sign In and Create Account |
+| AC-25.6 | X | A Guest | They open Settings | Only the language and Sign In are offered |
+
+**US-26 — See what has been reported in the city** · FR-67, FR-68, FR-69 · SCR-18, SCR-06
+*As a Guest or a Resident, I want to see what others have reported without seeing who they are, so that I know which issues are already reported and how they are being handled.*
+
+| AC | Type | Given | When | Then |
+|---|:---:|---|---|---|
+| AC-26.1 | H | Reports from several Residents exist | Anyone opens City Reports | Each report shows category, status, submission date, street or area and description, newest first; no photo, exact location or name is shown |
+| AC-26.2 | X | An Operator hid a report | City Reports is opened | The report is not listed; its owner still sees it in My Reports |
+| AC-26.3 | H | A Resident on New Report has a detected position | They look at the location part of the form | The street or area that will be public is shown without a house number and can be corrected |
+| AC-26.4 | E | A Resident typed the location and left the street or area empty | They press Submit | Nothing is submitted; a message next to the street or area says it is required |
+| AC-26.5 | H | A Resident is on New Report | They reach Submit | The form states what will be public and what will not (FR-69) |
+| AC-26.6 | X | No reports exist | Anyone opens City Reports | The screen says that there are no reports yet |
+| AC-26.7 | E | The device has no connection | City Reports is opened or refreshed | A connection-error state with Retry is shown |
+
+**US-27 — Hide an unsuitable report from City Reports** · FR-70, FR-58 · SCR-13
+*As a Municipal Operator, I want to hide a public report whose description is offensive or names a person, so that City Reports does not harm anyone.*
+
+| AC | Type | Given | When | Then |
+|---|:---:|---|---|---|
+| AC-27.1 | H | A report is listed in City Reports | The Operator chooses Hide from City Reports, gives a reason and saves | The report is no longer listed; its status is unchanged; the history has an entry with the reason, which the owner sees |
+| AC-27.2 | E | The Operator chose Hide from City Reports | The reason is empty or contains only spaces | The change is refused with a message next to the reason field |
+| AC-27.3 | H | A report is hidden | The Operator chooses Show in City Reports and saves | The report is listed again and the history records the change |
+| AC-27.4 | E | A Resident or a Guest | They request hiding or showing a report, by any means | The request is refused (FR-60) |
+
+### 9.9 Accessibility
 
 **US-24 — Use the application with assistive settings** · NFR-A1 to NFR-A13 · all Must-have screens
 *As a Resident who uses large text, a screen reader or reduced motion, I want every screen to keep working, so that I can report like anyone else.*
@@ -776,7 +861,7 @@ have no stories yet; they are written when a feature is scheduled.
 | AC-24.4 | X | The device asks for reduced motion or reduced transparency | Any screen is shown | Non-essential animation is removed, and translucent surfaces are replaced by solid ones |
 | AC-24.5 | X | Colours cannot be distinguished | A status, warning or error is shown | It is identified by text or an icon with a label, not by colour alone |
 
-### 9.9 Main flows
+### 9.10 Main flows
 
 **DG-02 — Process flowchart: creating a report, with decisions and error states**
 
@@ -785,28 +870,38 @@ branch and every failure branch. *Why it matters.* It shows that no AI, location
 connection failure ends the flow. The order of filling the fields is free; the diagram shows
 one typical order.
 
+*Part (a): photo and category.*
+
 ```mermaid
 flowchart TD
     A(["Resident opens SCR-06 New Report"]) --> B["Add first photo"]
     B --> C{"AI suggestions on?"}
     C -->|"No"| M["Select category manually"]
-    C -->|"Yes"| D{"AI explanation already accepted?"}
+    C -->|"Yes"| D{"Explanation accepted?"}
     D -->|"No"| E["Show SCR-07 AI Explanation"]
     E -->|"Decline: AI switched off"| M
     E -->|"Accept"| F["Send first photo for analysis"]
     D -->|"Yes"| F
-    F --> G{"Permitted category returned within 10 seconds?"}
+    F --> G{"Valid category in 10 s?"}
     G -->|"Yes"| H["Show AI Suggestion"]
-    H -->|"Accept"| K["Category set"]
+    H -->|"Accept"| K(["Category set: continue in part (b)"])
     H -->|"Choose another"| M
-    G -->|"No: time limit, error, invalid answer or No Suggestion"| I["Say that no suggestion is available"]
-    I --> J{"Second analysis allowed and requested?"}
+    G -->|"No: timeout, error, invalid or No Suggestion"| I["Say that no suggestion is available"]
+    I --> J{"Second try allowed and asked?"}
     J -->|"Yes"| F
     J -->|"No"| M
     M --> K
-    K --> L["Set location: automatic, or typed if refused or not found in 10 seconds"]
-    L --> N["Optional description, up to 500 characters"]
-    N --> P{"Photo, category and location present?"}
+```
+
+*Part (b): location, checks and submission.* Required items: a photo, the category, the location
+and the public street or area (FR-17).
+
+```mermaid
+flowchart TD
+    K(["Category set, from part (a)"]) --> L["Set location: automatic, or typed if refused or not found in 10 seconds"]
+    L --> L2["Check the public street or area (FR-68)"]
+    L2 --> N["Optional description, up to 500 characters"]
+    N --> P{"All required items present?"}
     P -->|"No"| Q["Name each missing item and keep the form"]
     Q --> P
     P -->|"Yes"| R["Submit"]
@@ -845,35 +940,37 @@ stateDiagram-v2
 
 ### 10.1 Screen list
 
-Screens SCR-01 to SCR-08 and SCR-10 to SCR-14 are needed for the MVP. Parts marked
+Screens SCR-01 to SCR-08, SCR-10 to SCR-14, SCR-17 and SCR-18 are needed for the MVP. Parts marked
 *(Should)* or *(Could)* appear only when that feature is built.
 
 | Screen | Purpose | Available actions | Goes to |
 |---|---|---|---|
-| **SCR-01 Sign In** | Sign in with email address and password; choose the language | Sign in · switch language · open Create Account · open Reset Password | SCR-05 (Resident) or SCR-12 (Operator) · SCR-02 · SCR-03 |
-| **SCR-02 Create Account** | Register a Resident account | Enter display name, email address, password · create · go back | SCR-05 · SCR-01 |
+| **SCR-01 Sign In** | Sign in with email address and password; choose the language | Sign in · switch language · open Create Account · open Reset Password · go back | SCR-06 (a Resident who came from New Report), otherwise SCR-05 · SCR-12 (Operator) · SCR-02 · SCR-03 · SCR-17 |
+| **SCR-02 Create Account** | Register a Resident account; shows the simulation notice (FR-71) | Enter display name, email address, password · create · go back | SCR-06 or SCR-05 · SCR-01 |
 | **SCR-03 Reset Password** | Request a password reset | Enter email address · send · go back | SCR-01 |
-| **SCR-04 Settings** | Personal settings for both roles | Change display name · change language · switch AI suggestions on or off (Resident only) · sign out | SCR-01 after signing out |
-| **SCR-05 My Reports** | Resident home: own reports with status and "Updated" markers | Open a report · New Report · Refresh · open Settings | SCR-11 · SCR-06 · SCR-04 |
+| **SCR-04 Settings** | Personal settings | Change language (everyone) · change display name, switch AI suggestions on or off (Resident only) · sign out · Sign In (Guest) | SCR-17 after signing out · SCR-01 |
+| **SCR-05 My Reports** | A Resident's own reports with status and "Updated" markers; for a Guest, a prompt to sign in | Open a report · New Report · Refresh · Sign In or Create Account (Guest) | SCR-11 · SCR-06 · SCR-01 · SCR-02 |
 | **SCR-06 New Report** | One scrolling form for a report; also used to edit a report *(Should)* | Add, remove or replace photos · accept a suggestion or choose a category · Try again · set location · write description · Suggest Description *(Should)* · Submit · leave | SCR-07 · SCR-08 · SCR-09 *(Should)* · SCR-10 · SCR-05 |
 | **SCR-07 AI Explanation** | Explain AI analysis before first use | Accept · Decline | SCR-06 |
 | **SCR-08 Set Location** | Type the location; adjust a pin on a map *(Should)* | Enter text · confirm · cancel | SCR-06 |
 | **SCR-09 Possible Duplicates** *(Should)* | Show nearby similar reports before submitting | Submit anyway · go back | SCR-10 · SCR-06 |
 | **SCR-10 Report Submitted** | Confirm that the report was stored | View the report · Done | SCR-11 · SCR-05 |
 | **SCR-11 Report Detail** | One report: photos, details, status, history | View photos · read history · Edit *(Should)* · Withdraw *(Should)* · go back | SCR-06 for editing · SCR-05 |
-| **SCR-12 Operator Reports** | Operator home: all reports in one list | Open a report · Refresh · filter *(Should)* · open Settings · open Summary *(Could)* | SCR-13 · SCR-04 · SCR-16 |
-| **SCR-13 Operator Report Detail** | One report as an Operator sees it | View photos and history · Update status · correct category, set priority, link duplicate *(Should)* · go back | SCR-14 · SCR-15 *(Should)* · SCR-12 |
+| **SCR-12 Operator Reports** | Operator home: all reports in one list | Open a report · Refresh · filter *(Should)* · open City Reports · open Settings · open Summary *(Could)* | SCR-13 · SCR-18 · SCR-04 · SCR-16 |
+| **SCR-13 Operator Report Detail** | One report as an Operator sees it | View photos and history · Update status · hide from or show in City Reports, with a reason · correct category, set priority, link duplicate *(Should)* · go back | SCR-14 · SCR-15 *(Should)* · SCR-12 |
 | **SCR-14 Update Status** | Choose the next status, add a note, give a rejection reason | Choose status · write note · write reason · Save · Cancel | SCR-13 |
 | **SCR-15 Link Duplicate** *(Should)* | Choose the report that this one duplicates | Select a report · confirm · cancel | SCR-13 |
 | **SCR-16 Operator Summary** *(Could)* | Counts of reports by status and category | View | SCR-12 |
+| **SCR-17 Home** | The first screen for everyone not signed in as an Operator: how reporting works, the six categories, the simulation notice (FR-71) | Open City Reports · New Report · Sign In · switch language | SCR-18 · SCR-06 or SCR-01 · SCR-01 |
+| **SCR-18 City Reports** | Public list of all reports, limited summary only (FR-67) | Refresh · go back | SCR-17 or SCR-12 |
 
-**Navigation.** A bar at the bottom of the screen follows the account's role. Resident: My
-Reports, a prominent New Report action, Settings. Municipal Operator: Operator Reports,
-Settings. Hiding a screen is never the only protection: every action is also checked where
+**Navigation.** A bar at the bottom of the screen follows the account's role. Guest and
+Resident: Home, City Reports, a prominent New Report action, My Reports, Settings. Municipal
+Operator: Operator Reports, City Reports, Settings. Hiding a screen is never the only protection: every action is also checked where
 the data is held (FR-60).
 
 **States every list and detail screen has.** Loading (a progress indication), empty (FR-34,
-FR-43), connection error with Retry (NFR-C1), and content.
+FR-43, FR-67), connection error with Retry (NFR-C1), and content.
 
 **Layout rules.** Right-to-left behaviour follows FR-62 to FR-64; accessibility follows
 NFR-A1 to NFR-A13. Portrait is the orientation the screens are designed and evaluated in;
@@ -881,63 +978,85 @@ behaviour in landscape and on tablets is not decided (OQ-14).
 
 **DG-04 — User flow diagram: movement between screens**
 
-*What it shows.* How each role moves between the screens of Section 10.1 after signing in.
+*What it shows.* How a person moves between the screens of Section 10.1, starting at Home
+without an account.
 Dashed arrows lead to Should-have or Could-have screens. *Why it matters.* It checks that
-every screen can be reached and left, and that the two roles never share a path after Sign In
-except Settings.
+every screen can be reached and left, and that Residents and Operators share only City Reports and
+Settings after Sign In.
+
+*Part (a): Guest and Resident.* After signing in, a Resident returns to the screen they came
+from (New Report or My Reports); an Operator continues in part (b).
 
 ```mermaid
 flowchart TD
-    S1["SCR-01 Sign In"] -->|"no account"| S2["SCR-02 Create Account"]
+    S17(["SCR-17 Home: the application opens here"]) -->|"City Reports"| S18["SCR-18 City Reports"]
+    S17 -->|"Settings"| S4["SCR-04 Settings"]
+    S17 -->|"My Reports"| S5["SCR-05 My Reports"]
+    S17 -->|"New Report"| Q{"Signed in?"}
+    Q -->|"No"| S1["SCR-01 Sign In"]
+    Q -->|"Yes"| S6["SCR-06 New Report"]
+    S5 -->|"Guest: Sign In"| S1
+    S4 -->|"Guest: Sign In"| S1
+    S4 -->|"Sign out"| S17
+    S1 -->|"no account"| S2["SCR-02 Create Account"]
     S1 -->|"forgot password"| S3["SCR-03 Reset Password"]
     S3 --> S1
-    S2 --> S5
-    S1 -->|"Resident signs in"| S5["SCR-05 My Reports"]
-    S1 -->|"Operator signs in"| S12["SCR-12 Operator Reports"]
-    S5 -->|"New Report"| S6["SCR-06 New Report"]
-    S6 -->|"first photo, first AI use"| S7["SCR-07 AI Explanation"]
-    S7 -->|"Accept or Decline"| S6
+    S1 -->|"Resident signed in"| S6
+    S2 -->|"account created"| S6
+    S5 -->|"New Report"| S6
+    S6 -->|"first AI use"| S7["SCR-07 AI Explanation"]
+    S7 --> S6
     S6 -->|"Enter manually"| S8["SCR-08 Set Location"]
     S8 --> S6
-    S6 -.->|"Should: duplicates found"| S9["SCR-09 Possible Duplicates"]
-    S9 -.->|"Submit anyway"| S10
+    S6 -.->|"Should: duplicates"| S9["SCR-09 Possible Duplicates"]
+    S9 -.-> S10
     S6 -->|"Submit succeeds"| S10["SCR-10 Report Submitted"]
     S10 -->|"View the report"| S11["SCR-11 Report Detail"]
     S10 -->|"Done"| S5
     S5 -->|"open a report"| S11
     S11 -.->|"Should: Edit"| S6
-    S5 -->|"Settings"| S4["SCR-04 Settings"]
+```
+
+*Part (b): Municipal Operator.* Hiding or showing a report in City Reports is an action on
+SCR-13 and does not open another screen.
+
+```mermaid
+flowchart TD
+    S1["SCR-01 Sign In"] -->|"Operator signs in"| S12["SCR-12 Operator Reports"]
     S12 -->|"open a report"| S13["SCR-13 Operator Report Detail"]
     S13 -->|"Update status"| S14["SCR-14 Update Status"]
     S14 -->|"Save or Cancel"| S13
     S13 -.->|"Should: Link duplicate"| S15["SCR-15 Link Duplicate"]
     S15 -.-> S13
     S12 -.->|"Could: Summary"| S16["SCR-16 Operator Summary"]
-    S12 -->|"Settings"| S4
-    S4 -->|"Sign out"| S1
+    S12 -->|"City Reports"| S18["SCR-18 City Reports"]
+    S12 -->|"Settings"| S4["SCR-04 Settings"]
+    S4 -->|"Sign out"| S17(["SCR-17 Home"])
 ```
 
 ### 10.2 Wireframes
 
-Nine low-fidelity sketches of the main screens. They show only what is on each screen and
+Eleven low-fidelity sketches of the main screens. They show only what is on each screen and
 where: no colours, no visual style. Dashed outlines mark Should-have elements. Small italic
 text is an annotation for the reader, not interface text. Names, categories, statuses and
 screen identifiers match the rest of this document. Sample report content and dates are
-illustrative. The files are in `docs/product/wireframes/`.
+illustrative. The sketches are not drawn to scale: in the application every control is at
+least 48 by 48 logical pixels (NFR-A3), whatever its size in a sketch. The files are in
+`docs/product/wireframes/`.
 
-**WF-01 — Sign In (SCR-01).** The entry screen for both roles. The language can be switched
+**WF-01 — Sign In (SCR-01).** Opened from Home, from New Report when no one is signed in, and from Settings. The language can be switched
 before signing in (FR-07); errors appear in a dedicated message area (FR-02).
 
 <img src="wireframes/WF-01-sign-in.svg" alt="WF-01: wireframe of SCR-01 Sign In" width="340">
 
-**WF-02 — My Reports (SCR-05).** The Resident's home screen: own reports with status, the
-"Updated" marker and its count (FR-34, FR-36), and the prominent New Report action.
+**WF-02 — My Reports (SCR-05).** A Resident's own reports with status, the
+"Updated" marker and its count (FR-34, FR-36), and the prominent New Report action. The bottom bar is the Guest and Resident navigation.
 
 <img src="wireframes/WF-02-my-reports.svg" alt="WF-02: wireframe of SCR-05 My Reports" width="340">
 
 **WF-03 — New Report with an AI suggestion (SCR-06).** The single scrolling form: photos,
 the labelled AI suggestion with Accept and Choose another (FR-25, FR-26), detected location,
-optional description with its counter, Submit.
+optional description with its counter, the notice of what becomes public (FR-69), Submit.
 
 <img src="wireframes/WF-03-new-report-ai-suggestion.svg" alt="WF-03: wireframe of SCR-06 New Report with an AI suggestion" width="340">
 
@@ -949,8 +1068,9 @@ blocked.
 <img src="wireframes/WF-04-new-report-ai-unavailable.svg" alt="WF-04: wireframe of SCR-06 New Report when AI is unavailable" width="340">
 
 **WF-05 — Report Detail, Resident (SCR-11).** One report with its current status and the full
-history, each entry with date and time and any note (FR-35). Edit and Withdraw are
-Should-have and appear only while the status is Submitted.
+history, each entry with date and time and any note (FR-35). Edit and Withdraw
+(Should) appear only while the status is Submitted, so they are not shown on this In Progress
+report.
 
 <img src="wireframes/WF-05-report-detail.svg" alt="WF-05: wireframe of SCR-11 Report Detail" width="340">
 
@@ -975,6 +1095,18 @@ Arabic wording is a draft and awaits the team's translation review.
 
 <img src="wireframes/WF-09-new-report-arabic-rtl.svg" alt="WF-09: wireframe of SCR-06 New Report in Arabic, right-to-left" width="340">
 
+**WF-10 — Home (SCR-17).** The screen the application opens on, without an account (FR-65):
+the simulation notice (FR-71), how reporting works, the six categories and City Reports. New
+Report asks a Guest to sign in or create an account (FR-66).
+
+<img src="wireframes/WF-10-home-guest.svg" alt="WF-10: wireframe of SCR-17 Home for a Guest" width="340">
+
+**WF-11 — City Reports (SCR-18).** The public list (FR-67): category, status, submission date,
+street or area and description only. No photos, exact locations or names. Street names are
+illustrative.
+
+<img src="wireframes/WF-11-city-reports.svg" alt="WF-11: wireframe of SCR-18 City Reports" width="340">
+
 ## 11. Data and External Interfaces
 
 This section describes data and interfaces logically. It names no product or provider;
@@ -986,7 +1118,7 @@ candidate services are compared outside this document (Section 15, OQ-04 and OQ-
 |---|---|---|
 | Account credentials (email address, password in protected form) | Sign-in and password reset | Held by the account service; never shown to other users; the password is never stored in the profile |
 | User Profile: role, display name, preferred language, AI suggestions on or off, whether the AI explanation was accepted | Role-based access, personal settings, FR-23 | The user; Operators see a reporter's display name only |
-| Report: category, optional description, location text, coordinates when available, location source, status, AI-suggested category and whether it was accepted, dates and times | The report itself and its follow-up | The owner and Operators |
+| Report: category, optional description, location text, coordinates when available, location source, public street or area, status, whether it is hidden from City Reports, AI-suggested category and whether it was accepted, dates and times | The report itself, its follow-up and City Reports | The owner and Operators. Everyone sees only category, status, submission date, street or area and description, in City Reports (FR-67) |
 | Report Photo: one to three photos per report, without embedded metadata | Evidence of the issue | The owner and Operators; never public |
 | Report History Entry: actor, action, previous and new values, note or reason, date and time | Visible follow-up and traceability (FR-58) | The owner and Operators |
 | On the device: the sign-in session and the selected language | Staying signed in; language before sign-in | The device user only |
@@ -1038,7 +1170,9 @@ erDiagram
         number latitude "when available"
         number longitude "when available"
         text locationSource "automatic or typed"
+        text publicArea "street or area, shown in City Reports"
         text status "one of the seven statuses"
+        boolean hiddenFromPublic "set by an Operator"
         text aiSuggestedCategory "when a suggestion was made"
         text aiSuggestionOutcome "accepted, changed or none"
         text priority "Should-have, Operators only"
@@ -1072,9 +1206,9 @@ erDiagram
 |---|---|---|---|---|
 | EXT-1 | Account service | Registration, sign-in, sessions, password reset | FR-01 to FR-05 | Sign-in fails with a message and Retry (AC-02.4) |
 | EXT-2 | Email delivery | Delivers the password-reset message | FR-04 | The reset message does not arrive; the user can request it again |
-| EXT-3 | Data service | Stores profiles, reports and history; enforces role and ownership on every request (FR-60); saves a status change and its history entry together (FR-58) | Most requirements | Connection-error state with Retry (NFR-C1); nothing is shown as current |
+| EXT-3 | Data service | Stores profiles, reports and history; enforces role and ownership on every request and returns only the public fields to City Reports (FR-60, FR-67); saves a status change and its history entry together (FR-58) | Most requirements | Connection-error state with Retry (NFR-C1); nothing is shown as current |
 | EXT-4 | Private photo storage | Stores report photos; serves them only to the owner and to Operators | FR-10, FR-35, FR-44 | Submission fails and is retried without creating a second report (FR-19, FR-20) |
-| EXT-5 | AI relay (server-side) | The only path to the AI service. Checks who is asking and the two-analysis limit, accepts only the intended photo, confirms metadata is removed, sends a fixed classification instruction, enforces the 10-second limit, and returns only one of the seven permitted values. Holds the AI service's access key, which is never in the application | FR-23 to FR-32 | Treated as "no suggestion" (FR-29) |
+| EXT-5 | AI relay (server-side) | The only path to the AI service. Checks who is asking, the two-analysis limit and the daily limit per account (NFR-S9), accepts only the intended photo, confirms metadata is removed, sends a fixed classification instruction, enforces the 10-second limit, and returns only one of the seven permitted values. Holds the AI service's access key, which is never in the application | FR-23 to FR-32 | Treated as "no suggestion" (FR-29) |
 | EXT-6 | External AI vision service | Analyses one photo and names a category | FR-24, FR-25 | Treated as "no suggestion" (FR-29) |
 | EXT-7 | Device services | Camera, photo library, position, language and accessibility settings | Section 12 | Section 12 |
 | EXT-8 | Map service *(Should)* | A map for adjusting the position | FR-21 | Manual entry remains (FR-15) |
@@ -1191,8 +1325,8 @@ and failures.
 |---|---|---|---|
 | NFR-C1 | Without a connection, every screen that needs stored data shows a connection-error state with Retry, and never presents data as current | AC-14.5, AC-15.6 with the connection off | Approved |
 | NFR-C2 | A submission that fails keeps the entered data and photos while the application stays open, and can be retried without creating a second report | AC-13.1 to AC-13.3 | Approved |
-| NFR-C3 | On a connection slower than the reference network the time targets NFR-P1 to NFR-P5 do not apply, but NFR-P6, NFR-R4, NFR-C1 and NFR-C2 still hold | One scripted run on a slowed connection; the settings used are recorded with the result | Approved |
-| NFR-C4 | This version has no offline reporting: a report is sent only while connected, and a form that was not submitted is lost if the application is closed. The Resident is warned before leaving such a form (DP-06) | AC-13.5 | Approved; warning proposed |
+| NFR-C3 | On a connection slower than the reference network the time targets NFR-P1 to NFR-P5 do not apply, but NFR-P6, NFR-R4, NFR-C1 and NFR-C2 still hold | One scripted run on a slowed connection; the settings used are recorded with the result | Proposed (added while drafting) |
+| NFR-C4 | This version has no offline reporting: a report is sent only while connected, and a form that was not submitted is lost if the application is closed. The Resident is warned before leaving such a form (DP-06) | AC-13.5 | Approved; warning confirmed (DP-06) |
 | NFR-C5 | Without a connection, AI analysis is treated as "no suggestion" and manual reporting continues | AC-11.5 | Approved |
 
 ### 13.4 Information security
@@ -1204,8 +1338,10 @@ and failures.
 | NFR-S3 | The access key of the AI service is not present in the application package or in any data sent to the device | Inspection of the built package and of network traffic | Approved |
 | NFR-S4 | 100% of AI answers that are not one of the seven permitted values are discarded before reaching the screen | Test with invalid answers (AC-11.3) | Approved |
 | NFR-S5 | A report photo is served only to its owner and to Operators; it has no public address | AC-19.5 | Approved |
-| NFR-S6 | The AI relay accepts requests only from signed-in Residents and enforces the limit of two analyses per report itself; a third request for the same report is refused even if the application asks | Direct request to the relay | Approved; mechanism TBD (OQ-24) |
-| NFR-S7 | All data exchanged between the application and its services is protected in transit | Inspection of network traffic | Proposed (DP-08) |
+| NFR-S6 | The AI relay accepts requests only from signed-in Residents and enforces itself the limit of two analyses for each report being created, which is identified before it is submitted; a third request for the same report is refused even if the application asks | Direct request to the relay | Approved; mechanism TBD (OQ-24) |
+| NFR-S7 | All data exchanged between the application and its services is protected in transit | Inspection of network traffic | Approved (DP-08) |
+| NFR-S8 | Every value received is checked where the data is held, not only in the application: one to three photos within the NFR-P7 limits, a category from the six, a location and a street or area that are not empty, a description and notes of at most 500 characters, a rejection or hiding reason, and only the allowed status changes | Automated tests that send invalid values directly | Approved |
+| NFR-S9 | The AI relay limits how many analyses one account can request per day; the number is set before implementation (OQ-24) | Direct requests beyond the limit are refused | Approved; number TBD |
 
 ### 13.5 Privacy
 
@@ -1216,8 +1352,9 @@ and failures.
 | NFR-V3 | No screen and no data returned to an Operator account contains a Resident's email address or other contact detail | AC-15.2; inspection of returned data | Approved |
 | NFR-V4 | No photo is sent for AI analysis before the Resident accepts the AI explanation; with AI suggestions off, zero AI requests are made | AC-09.3, AC-09.4 with request counting | Approved |
 | NFR-V5 | The AI service is used only on terms under which submitted photos are not used to train models; this is checked against the service's published terms for the tier actually used | Written check of the terms before the service is chosen (OQ-05) | Approved |
-| NFR-V6 | No report data is stored on the device | Inspection of device storage after use | Approved |
+| NFR-V6 | The device keeps only the sign-in session and the selected language; no report is saved on the device for later sending in this version | Inspection of device storage after use | Approved |
 | NFR-V7 | Retention periods for accounts, reports, photos and AI records | Not decided (OQ-08) | TBD |
+| NFR-V8 | 100% of the data returned for City Reports, and of any data returned to a request without an account, contains only the public fields of FR-67 | AC-19.8; inspection of returned data | Approved |
 
 ### 13.6 Accessibility
 
@@ -1262,7 +1399,7 @@ not verified unless they were actually carried out (OQ-23).
 | Kind | Constraint |
 |---|---|
 | Time | The PRD is due on 28 November 2026. The dates of the final project and its demonstration are not known (OQ-21), so later work is planned by milestone, not by date. |
-| Team | Two students. Responsibilities are not yet divided (OQ-01). |
+| Team | Two students: Fadel leads the Resident side, Saeed the Municipal Operator side; both share testing and translations (Section 1). |
 | Knowledge and access | No access to a real municipality, its staff or its systems. No interviews or surveys have been carried out. |
 | Budget | No budget for paid services has been approved. "Not decided" means neither zero nor unlimited. No paid service is set up without the team's explicit approval, and the product is not described as free to run until the services and their limits are confirmed. |
 | Technology | The assignment states that development is in Flutter with Dart [S1]. Whether the course restricts other technology choices is not known (OQ-22). |
@@ -1295,7 +1432,7 @@ not verified unless they were actually carried out (OQ-23).
 
 | ID | Risk: what could go wrong | Proposed response |
 |---|---|---|
-| RISK-1 | Fifteen Must-have features are too much for two students in the time available | Finish and verify the Must-have flow end to end before any Should-have work; cut Should-have features first |
+| RISK-1 | Sixteen Must-have features are too much for two students in the time available | Finish and verify the Must-have flow end to end before any Should-have work; cut Should-have features first |
 | RISK-2 | The proposal is not approved, or changes are requested | Keep the open academic questions visible; ask early; adjust this document if scope changes |
 | RISK-3 | Without interviews, the problem or the design may not match real users | Rely on cited public evidence and say so; hold three short interviews if possible, inventing nothing |
 | RISK-4 | No AI service meets both the privacy requirement (NFR-V5) and an approved budget | Check terms and prices first; approve a budget; manual reporting always works without AI |
@@ -1305,6 +1442,7 @@ not verified unless they were actually carried out (OQ-23).
 | RISK-8 | An external service is unavailable, paused or limited during the demonstration | Check readiness beforehand; rely on the defined failure behaviour; keep a recording as a fallback |
 | RISK-9 | Report photos show people, number plates or homes (added while drafting) | Photos are private to the owner and Operators; the AI explanation says a photo is sent out; decide on further redaction (OQ-09) |
 | RISK-10 | The AI suggestion scores below the G-6 target (added while drafting) | Report the measured result as it is; compare services; the Resident always decides the category, so reporting still works |
+| RISK-11 | A public description names a person, gives contact details or is offensive (added in version 1.0) | The form asks Residents not to include such details (FR-69); Operators can hide a report (FR-70); photos and exact locations are never public |
 
 Listing these risks does not make the product ready for real use.
 
@@ -1328,10 +1466,10 @@ Listing these risks does not make the product ready for real use.
 | Stage | What is done | Expected output |
 |---|---|---|
 | I-1 Foundation | Choose the services and libraries (OQ-04 to OQ-07); set up three languages and both layout directions | Recorded decisions; application skeleton |
-| I-2 Accounts and roles | FR-01 to FR-08, FR-60 | Sign-in for both roles; authorisation tests pass |
+| I-2 Accounts and roles | FR-01 to FR-08, FR-60, FR-65, FR-66, FR-71, FR-72 | Sign-in for both roles; authorisation tests pass |
 | I-3 Creating a report | FR-09 to FR-20 | A Resident submits a complete report |
 | I-4 Operator workflow and history | FR-43 to FR-51, FR-58, FR-59 | An Operator moves a report through its statuses |
-| I-5 Following reports | FR-34 to FR-38 | The Resident sees every change with its date and time |
+| I-5 Following reports | FR-34 to FR-38, FR-67 to FR-70 | The Resident sees every change with its date and time |
 | I-6 AI suggestion | FR-23 to FR-32; the evaluation of Section 11.5 | Suggestion with manual fallback; evaluation report (G-6) |
 | I-7 Languages and accessibility | FR-61 to FR-64; NFR-A1 to NFR-A13 | Evidence for G-4 and G-5 |
 | I-8 Hardening | Section 13; end-to-end tests on both platforms | **MVP complete** (Section 7.2) |
@@ -1347,9 +1485,9 @@ register.
 
 | ID | Question |
 |---|---|
-| OQ-01 | How is responsibility divided between the two team members? Needed for Section 1. (O-01) |
+| OQ-01 | ~~How is responsibility divided between the two team members?~~ **Resolved 17 November 2026:** see Section 1. (O-01) |
 | OQ-02 | At what time on 28 November 2026 does submission close? (O-03) |
-| OQ-03 | Does the team confirm the drafting proposals DP-01 to DP-10 in Section 15.3? |
+| OQ-03 | ~~Does the team confirm the drafting proposals DP-01 to DP-10?~~ **Resolved 23 November 2026:** all confirmed (Section 15.3). |
 
 **To answer before implementation starts**
 
@@ -1363,7 +1501,7 @@ register.
 | OQ-09 | Must faces, number plates or similar details be hidden before a photo is sent for analysis or stored? (O-29) |
 | OQ-10 | Which city and neighbourhood does the demonstration use? (O-04) |
 | OQ-11 | Which photo formats are accepted, and are the NFR-P7 limits confirmed by tests with real photos? (O-11) |
-| OQ-12 | Must an email address be verified before a Resident can report? Are the password length (8) and display-name length (2 to 40) confirmed against the chosen account service and security guidance? (O-39) |
+| OQ-12 | Email verification is not part of this version (Section 7.5). Are the password length (8) and display-name length (2 to 40) confirmed against the chosen account service and security guidance? (O-39) |
 | OQ-13 | What are the upload inactivity limit and the overall upload limit? (O-49) |
 | OQ-14 | How does the application behave in landscape and on tablets; is orientation locked? (O-54) |
 | OQ-23 | Are physical Android and iOS devices available for testing? (O-35) |
@@ -1387,24 +1525,36 @@ register.
 | OQ-21 | What are the dates of the final project submission and the demonstration? (O-05) |
 | OQ-22 | Does the course restrict the choice of services or libraries, and is an AI feature required in the first version? (O-20) |
 
-### 15.3 Drafting proposals awaiting the team's confirmation
+### 15.3 Drafting proposals (confirmed)
 
 These details were not decided during requirements discovery. They were proposed while
-drafting so that requirements could be written testably. Each stays a proposal until the
-team confirms it (OQ-03).
+drafting so that requirements could be written testably, and the team confirmed all of them
+on 23 November 2026 (OQ-03).
 
 | ID | Proposal | Used in |
 |---|---|---|
 | DP-01 | An AI suggestion is not pre-selected: it becomes the category only when the Resident presses Accept | FR-26, AC-10.4 |
 | DP-02 | A category that was set by accepting a suggestion is cleared, like the suggestion itself, when the first photo is replaced; a manually selected category is kept | FR-30 |
 | DP-03 | My Reports and Operator Reports are ordered by submission time, newest first | FR-34, FR-43 |
-| DP-04 | Reset Password shows the same confirmation whether or not the address has an account, so that the screen does not reveal who is registered. To be reviewed together with DP-10 and OQ-12 | AC-03.3 |
+| DP-04 | Reset Password shows the same confirmation whether or not the address has an account, so that the screen does not reveal who is registered. Create Account does reveal that an address is registered (DP-10); the team accepts this for the first version, because hiding it would need email verification, which is not part of this version | AC-03.3 |
 | DP-05 | Both lists have an empty state; the Resident's offers New Report | FR-34, FR-43 |
 | DP-06 | Leaving New Report with content that was not submitted asks for confirmation that it will be lost | AC-13.5, NFR-C4 |
-| DP-07 | If the sign-in session ends while the application is open, the user is returned to Sign In with a message; a form that was not submitted is lost. No requirement is written for this yet | — |
+| DP-07 | If the sign-in session ends while the application is open, the user is returned to Sign In with a message; a form that was not submitted is lost. Written as FR-72 | FR-72 |
 | DP-08 | All data between the application and its services is protected in transit | NFR-S7 |
 | DP-09 | Withdrawing a report requires a confirmation step | FR-40 |
 | DP-10 | Create Account says that an account cannot be created with an address that is already registered, and offers Sign In and Reset Password | AC-01.3 |
+
+### 15.4 Changes in version 1.0
+
+| Change | Where |
+|---|---|
+| Responsibility split recorded | Section 1 |
+| The application opens without an account; sign-in is asked for when pressing New Report (decision register D-130, D-131) | FR-65, FR-66, US-25, SCR-17, WF-10 |
+| Public City Reports list with a limited summary, Must-have feature C-13 (D-132 to D-134) | FR-67 to FR-70, US-26, US-27, SCR-18, WF-11, NFR-V8, RISK-11 |
+| In-app simulation notice; end of session | FR-71, FR-72 |
+| Server-side checks of every value; daily AI limit per account | NFR-S8, NFR-S9 |
+| Email verification listed as not included | Section 7.5 |
+| Review findings: missing story sentences, right-to-left details, evidence wording, labels aligned with recorded decisions, wireframe WF-05 corrected, consistent terms | Sections 3, 8, 9, 10, 13 |
 
 ---
 
@@ -1416,7 +1566,7 @@ number in Section 9.
 
 | Goal | Feature | Requirements | User stories | Screens | Entities | Acceptance tests |
 |---|---|---|---|---|---|---|
-| G-2, G-3 | C-01, C-02 | FR-01 to FR-06 | US-01, US-02, US-03 | SCR-01 to SCR-04 | User Profile | AC-01.1 to AC-03.4 |
+| G-2, G-3 | C-01, C-02 | FR-01 to FR-06, FR-71, FR-72 | US-01, US-02, US-03 | SCR-01 to SCR-04 | User Profile | AC-01.1 to AC-03.4 |
 | G-4 | C-28 | FR-07, FR-61 to FR-64 | US-04 | All Must-have screens | User Profile | AC-04.1 to AC-04.6 |
 | G-1, G-2 | C-03, C-04 | FR-09 to FR-13, FR-16 to FR-18 | US-05, US-06, US-08 | SCR-06, SCR-10 | Report, Report Photo, Report History Entry | AC-05.1 to AC-06.4, AC-08.1 to AC-08.3 |
 | G-1, G-2 | C-05, C-06 | FR-14, FR-15 | US-07 | SCR-06, SCR-08 | Report | AC-07.1 to AC-07.4 |
@@ -1425,7 +1575,8 @@ number in Section 9.
 | G-3 | C-08, C-10 | FR-34 to FR-38 | US-14 | SCR-05, SCR-11 | Report, Report History Entry | AC-14.1 to AC-14.6 |
 | G-3 | C-15, C-17 | FR-43 to FR-45 | US-15 | SCR-12, SCR-13 | Report, Report Photo, User Profile | AC-15.1 to AC-15.6 |
 | G-3 | C-18, C-19 | FR-46 to FR-51 | US-16, US-17, US-18 | SCR-13, SCR-14 | Report, Report History Entry | AC-16.1 to AC-18.2 |
-| G-3 | C-29 | FR-58, FR-59, FR-60 | US-16, US-19 | All | Report History Entry, User Profile | AC-16.1, AC-16.5, AC-19.1 to AC-19.5 |
+| G-3 | C-29 | FR-58, FR-59, FR-60 | US-16, US-19 | All | Report History Entry, User Profile | AC-16.1, AC-16.5, AC-19.1 to AC-19.8 |
+| G-3 | C-13 | FR-65 to FR-70 | US-25, US-26, US-27 | SCR-17, SCR-18, SCR-06, SCR-13 | Report, Report History Entry | AC-25.1 to AC-27.4 |
 | G-5 | Accessibility (all features) | NFR-A1 to NFR-A13 | US-24 | All Must-have screens | — | AC-24.1 to AC-24.5 |
 | — (Should) | C-09 | FR-39, FR-40 | US-20 | SCR-06, SCR-11 | Report, Report History Entry | AC-20.1 to AC-20.3 |
 | — (Should) | C-12, C-22 | FR-22, FR-55 | US-21 | SCR-09, SCR-15 | Report | AC-21.1 to AC-21.4 |

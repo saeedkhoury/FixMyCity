@@ -7,6 +7,7 @@ Versioning will follow [Semantic Versioning](https://semver.org/) once releases 
 ## [Unreleased]
 
 ### Added
+- PRD version 1.0 (2026-11-23): guest access and the public City Reports list (FR-65 to FR-72, US-25 to US-27, SCR-17, SCR-18), responsibility split, confirmed drafting proposals, review fixes; wireframes WF-10 and WF-11; WF-02, WF-03, WF-04, WF-05, WF-06 updated; submission PDF `docs/product/FixMyCity-PRD-v1.0.pdf` (62 pages).
 - PRD work (2026-11-12): `docs/product/DECISION-REGISTER.md` (requirements decisions, Rounds
   A–G, baseline approval), `docs/product/PRD.md` rewritten as draft v0.9 in the lecturer's
   15-section structure, and nine greyscale wireframes in `docs/product/wireframes/`.

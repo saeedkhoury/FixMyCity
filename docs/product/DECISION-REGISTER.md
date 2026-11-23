@@ -449,6 +449,7 @@ above, this section is the decision.
 | O-49 | Refined. Four separate limits: AI classification 10 seconds (confirmed); general server request 15 seconds (provisional); upload inactivity; upload overall duration. A progressing upload does not fail merely because 15 seconds have passed, and it cannot stay active indefinitely. Upload-specific values are UNCONFIRMED until the upload design and representative network tests exist | VERIFIED (principle) · UNCONFIRMED (upload values) |
 | O-54 | Not finalised. Portrait is the primary design and evaluation orientation. Landscape behaviour and any orientation lock are UNCONFIRMED pending an accessibility and supported-device review. Portrait-only operation must not be forced silently | UNCONFIRMED |
 | O-01 | Responsibility split stays TBD; the PRD shows the table with TBD; mandatory before the final PDF | UNCONFIRMED |
+| O-01 (2026-11-17) | Fadel Abu Shaen: Resident side. Saeed Khoury: Municipal Operator side. Both: testing and translations | VERIFIED (team answer, 2026-11-17) |
 
 O-41, O-52 and O-57 were not put to the team for approval and remain PROPOSED.
 
@@ -456,7 +457,7 @@ O-41, O-52 and O-57 were not put to the team for approval and remain PROPOSED.
 
 | When | Items |
 |---|---|
-| Before the PRD is submitted | O-01 (responsibility split); O-03 (submission time); the team's confirmation of the drafting proposals listed in PRD Section 15 |
+| Before the PRD is submitted | O-03 (submission time); the team's confirmation of the drafting proposals listed in PRD Section 15 |
 | Before implementation | O-04, O-11, O-16, O-17, O-27, O-28, O-29, O-30, O-33, O-35, O-36, O-37, O-38, O-39 (email verification), O-49 (upload limits), O-54 (orientation) |
 | Before a specific Should or Could feature | O-06 to O-09 (C-14); O-34 (C-07); O-41 (C-12, C-22); O-43 replaced photos (C-09); O-52 (C-25); O-57 (C-26) |
 | Pending the lecturer | D-006 (proposal approval); O-02 (interviews); O-03 (submission time); O-05 (project and demonstration dates); O-20 (technology restrictions, AI requirement) |
@@ -465,3 +466,19 @@ O-41, O-52 and O-57 were not put to the team for approval and remain PROPOSED.
 
 The nine wireframes approved in D-086 were generated on 2026-11-12 as greyscale SVG files
 under `docs/product/wireframes/` (WF-01 to WF-09) as part of the PRD draft.
+
+## Guest mode and public reports (team decisions, 2026-11-17)
+
+| ID | Decision | Status |
+|---|---|---|
+| D-130 | The application opens without an account (guest). A guest can browse the app pages, the six categories, Settings (language) and the public report list | VERIFIED (team) |
+| D-131 | Sign-up or sign-in is requested when a guest presses New Report; the report form opens only for a signed-in Resident. Operators sign in from the same entry point | VERIFIED (team) |
+| D-132 | Reports become publicly visible in a "City Reports" list, to guests and signed-in users | VERIFIED (team); reverses the earlier "reports are private" rule for the fields in D-133 only |
+| D-133 | Public fields: category, current status, submission date, street or area (not the exact point) and the description. Never public: photos, exact location, reporter's name or contact details, operator notes, status history | VERIFIED (team) |
+| D-134 | The public list is a Must feature (MVP feature 16). The map view stays Should | VERIFIED (team) |
+| O-58 | Follow-ups: public notice before Submit (PRD FR-69); street or area = street name without house number, or the neighbourhood (FR-68); Operators can hide a report from City Reports with a reason (FR-70) | VERIFIED (team, "apply all", 2026-11-23) |
+
+## PRD version 1.0 (2026-11-23)
+
+The team approved all recommendations ("apply all"): DP-01 to DP-10 confirmed (DP-04 accepted together with DP-10: Create Account reveals registered addresses, accepted because email verification is not part of this version); in-app simulation notice (FR-71); session end (FR-72, from DP-07); email verification listed as Won't; server-side validation (NFR-S8); daily AI limit per account (NFR-S9, number TBD); consistency fixes from the three reviews. Submission time on 28 November remains open (O-03 / PRD OQ-02).
+

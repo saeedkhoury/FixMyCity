@@ -17,7 +17,7 @@
 <text x="206.0" y="227.85" font-size="11" fill="#222222" text-anchor="middle">+ Add photo</text>
 <rect x="270" y="176" width="96" height="96" rx="6" fill="#ffffff" stroke="#222222" stroke-width="1.5" stroke-dasharray="5 4"/>
 <text x="318.0" y="230.3" font-size="18" fill="#222222" text-anchor="middle">+</text>
-<text x="46" y="290" font-size="10" fill="#6b6b6b" text-anchor="start" font-style="italic">Camera or gallery. Tap a photo to remove or replace it.</text>
+<text x="46" y="290" font-size="10" fill="#6b6b6b" text-anchor="start" font-style="italic">Camera or photo library. Tap a photo to remove or replace it.</text>
 <text x="46" y="322" font-size="12" fill="#222222" text-anchor="start" font-weight="bold">Category</text>
 <rect x="46" y="332" width="328" height="104" rx="8" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
 <text x="58" y="356" font-size="12.5" fill="#222222" text-anchor="start">No AI suggestion is available.</text>
@@ -40,7 +40,7 @@
 <text x="58" y="624" font-size="12" fill="#6b6b6b" text-anchor="start">Describe the issue</text>
 <text x="374" y="686" font-size="10.5" fill="#6b6b6b" text-anchor="end">0 / 500</text>
 <rect x="46" y="718" width="328" height="50" rx="8" fill="#dcdcdc" stroke="#222222" stroke-width="1.5"/>
-<text x="210.0" y="747.9" font-size="14" fill="#222222" text-anchor="middle" font-weight="bold">Submit report</text>
+<text x="210.0" y="747.9" font-size="14" fill="#222222" text-anchor="middle" font-weight="bold">Submit</text>
 <text x="46" y="790" font-size="10" fill="#6b6b6b" text-anchor="start" font-style="italic">The form and photos are kept when AI or location fails.</text>
 </g>
 <rect x="30" y="78" width="360" height="800" rx="22" fill="none" stroke="#222222" stroke-width="2.5"/>
