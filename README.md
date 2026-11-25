@@ -1,23 +1,25 @@
 <div align="center">
 
-<img src="docs/fixmycity-logo.jpg" alt="FixMyCity logo: a city skyline inside a gear with a wrench, a location pin and a check mark. Tagline: Report, Fix, Track" width="280">
+<img src="docs/fixmycity-logo.jpg" alt="FixMyCity logo: a city skyline inside a gear with a wrench, a location pin and a check mark. Tagline: Report, Fix, Track" width="260">
 
 # FixMyCity
 
 **Report a problem in your city in one short form, and see exactly what happens next.**
 
-A multilingual mobile app for reporting public-space issues (potholes, broken streetlights,
-illegal dumping) with a photo, a location and an AI-suggested category, plus a transparent,
-timestamped status history for every report.
+A multilingual mobile app for reporting public-space issues such as potholes, broken
+streetlights and illegal dumping, with a photo, a location and an AI-suggested category,
+and a timestamped status history for every report.
 
 [![Flutter CI](https://github.com/saeedkhoury/FixMyCity/actions/workflows/flutter-ci.yml/badge.svg)](https://github.com/saeedkhoury/FixMyCity/actions/workflows/flutter-ci.yml)
 ![Flutter](https://img.shields.io/badge/Flutter-3.47-02569B?logo=flutter&logoColor=white)
 ![Dart](https://img.shields.io/badge/Dart-3.13-0175C2?logo=dart&logoColor=white)
 ![Platforms](https://img.shields.io/badge/platforms-Android%20%7C%20iOS-lightgrey)
 ![Languages](https://img.shields.io/badge/languages-English%20%7C%20Arabic%20%7C%20Hebrew-blueviolet)
+![PRD](https://img.shields.io/badge/PRD-v1.0-success)
 ![Status](https://img.shields.io/badge/status-requirements%20phase-orange)
 
-[Product requirements](docs/product/PRD.md) ·
+[**Product Requirements (PDF)**](docs/product/FixMyCity-PRD-v1.0.pdf) ·
+[PRD source](docs/product/PRD.md) ·
 [Wireframes](docs/product/wireframes) ·
 [Decision register](docs/product/DECISION-REGISTER.md) ·
 [Architecture](docs/architecture/ARCHITECTURE.md)
@@ -28,17 +30,31 @@ timestamped status history for every report.
 
 > [!NOTE]
 > **Project status: requirements phase.** The Product Requirements Document is final
-> (v1.0, [PDF](docs/product/FixMyCity-PRD-v1.0.pdf)) and the course proposal is awaiting approval. The application code is still the
-> default Flutter scaffold; no features are implemented yet. Everything below describes the
-> approved product design, not working software.
+> (version 1.0) and the course proposal is awaiting approval. The application code is still
+> the default Flutter scaffold; no features are implemented yet. Everything below describes
+> the approved product design, not working software.
+
+## At a glance
+
+| | |
+|---|---|
+| **Users** | Guest (no account) · Resident · Municipal Operator |
+| **MVP** | 16 Must-have features |
+| **Requirements** | 72 functional requirements · 27 user stories with Given / When / Then acceptance criteria |
+| **Design** | 18 screens · 11 greyscale wireframes · 5 diagrams (use case, flowchart, status, user flow, ERD) |
+| **Languages** | English, Arabic and Hebrew, with full right-to-left layout |
+| **AI** | Category suggestion from the first photo; the resident always decides |
 
 ## Table of contents
 
 - [Why FixMyCity](#why-fixmycity)
-- [What it does](#what-it-does)
+- [How it works](#how-it-works)
+- [Who can do what](#who-can-do-what)
+- [What is public and what is private](#what-is-public-and-what-is-private)
 - [How the AI works](#how-the-ai-works)
 - [Report lifecycle](#report-lifecycle)
 - [Screens](#screens)
+- [Scope](#scope)
 - [Principles](#principles)
 - [Roadmap](#roadmap)
 - [Getting started](#getting-started)
@@ -53,43 +69,67 @@ centre. Public data shows this channel is widely used but uneven:
 
 - **53%** of Israeli residents have contacted their local authority's call centre
   (Israel Democracy Institute, 2024).
-- About **23%** of local authorities examined had **no call centre** in 2023, rising to about
-  **58.5%** in Arab society (State Comptroller of Israel, 2025).
-- In the authorities the State Comptroller audited in depth, handling times were often
-  unmeasured or missed, and residents were rarely asked how their inquiry was handled.
+- About **23%** of the local authorities examined had **no call centre** in 2023, rising to
+  about **58.5%** in Arab society (State Comptroller of Israel, 2025).
+- Three of the four authorities the State Comptroller audited in depth did not ask residents
+  for feedback when handling ended.
 
 FixMyCity explores a simple idea: a report should be **complete the first time** (photo,
-location, category) and its progress should be **visible without a follow-up call**, in
-Arabic, Hebrew or English. Full sources are listed in the
-[PRD](docs/product/PRD.md#appendix-b--references).
+location, category), and its progress should be **visible without a follow-up call**, in
+Arabic, Hebrew or English. Full sources are in
+[Appendix B of the PRD](docs/product/PRD.md#appendix-b--references).
 
 > This version is a course project with a **simulated municipality**: team members act as
-> municipal operators, and reports are not sent to any real authority.
+> municipal operators, and reports are not sent to any real authority. The app says so on
+> its first screen.
 
-## What it does
+## How it works
 
-Anyone can open the app without an account: **Home** explains how reporting works and
-**City Reports** shows what has been reported, as a limited public summary (category, status,
-date, street or area, description; never photos, exact locations or names). An account is
-needed only to report. Two signed-in roles share the app, and what each account can do is
-enforced where the data is stored, not only hidden in the interface.
+```mermaid
+flowchart LR
+    A(["Open the app<br/>no account needed"]) --> B["Home<br/>how it works, categories"]
+    B --> C["City Reports<br/>what others reported"]
+    B --> D{"New Report:<br/>signed in?"}
+    D -- "No" --> E["Sign in or<br/>create an account"]
+    E --> F
+    D -- "Yes" --> F["Photo, category,<br/>location, description"]
+    F --> G["Submit"]
+    G --> H["Follow the status<br/>with date and time"]
+```
 
-| Resident | Municipal Operator |
+1. **Look around without an account.** Home explains reporting; City Reports shows what has
+   already been reported.
+2. **Report.** Pressing New Report asks a guest to sign in or create an account, then opens
+   one short form: 1 to 3 photos, a category (AI-suggested), the location and an optional
+   description.
+3. **Follow.** Every status change appears with its date and time, and an **Updated** marker
+   shows what changed.
+4. **Handle (operators).** Operators see every report, move it through the allowed statuses,
+   and add notes the resident can read.
+
+## Who can do what
+
+What each account can do is enforced where the data is stored, not only hidden in the
+interface.
+
+| Guest | Resident | Municipal Operator |
+|---|---|---|
+| Open Home and City Reports | Everything a guest can do | See every report in one queue |
+| Choose the language | Report an issue with 1 to 3 photos, a category and a location | Open a report: photos, location, description, reporter's display name only |
+| Sign in or create an account | Accept or change the AI category suggestion | Move it through the allowed statuses |
+| | Type the location if location access is refused | Add a note; give a reason when rejecting |
+| | Follow each report's status and full history | Hide an unsuitable report from City Reports, with a reason |
+
+## What is public and what is private
+
+| Shown to everyone in City Reports | Never public |
 |---|---|
-| Report an issue with 1 to 3 photos, a category and a location | See every report in one queue |
-| Get an AI category suggestion from the first photo, then accept or change it | Open a report: photos, location, description, reporter's display name only |
-| Give the location automatically, or type it if location access is refused | Move it through the allowed statuses |
-| Follow each report's status, with a date and time on every change | Add a note for the resident; give a reason when rejecting |
-| See an **Updated** marker when something changed | Changes are recorded in a history that cannot be edited |
+| Category · current status · submission date | Photos |
+| Street or area (no house number) | Exact location and coordinates |
+| Description | Reporter's name, email or contact details |
+| | Operator notes, rejection reasons, history |
 
-**Must-have scope (MVP):** 16 features covering guest access and City Reports, accounts, reporting, photos, location,
-tracking, the operator workflow, the AI category suggestion, the full history, and English,
-Arabic and Hebrew with right-to-left layout.
-**Should-have** (after the MVP works end to end): map pin, edit or withdraw before review,
-duplicate suggestions, operator filters, category correction, priority, duplicate linking,
-AI description suggestion, account deletion.
-See [PRD Section 7](docs/product/PRD.md#7-product-scope-and-prioritisation) for the full
-MoSCoW breakdown.
+Before submitting, the resident is told exactly which parts will be public.
 
 ## How the AI works
 
@@ -107,10 +147,11 @@ flowchart LR
     M --> F
 ```
 
-- **Only the first photo** is analysed, with embedded metadata removed. No name, email,
+- **Only the first photo** is analysed, with its embedded metadata removed. No name, email,
   location or description is sent.
 - The output is one of six categories or *No Suggestion*. No confidence percentage is shown.
-- At most **two analyses per report**, each limited to **10 seconds**.
+- At most **two analyses per report**, each limited to **10 seconds**, plus a daily limit per
+  account enforced on the server.
 - A one-time explanation comes before first use, and AI suggestions can be switched off in
   Settings.
 - Planned evaluation: **120 labelled photographs**, with a provisional target of at least
@@ -134,42 +175,61 @@ stateDiagram-v2
 ```
 
 Opening a report never changes its status. Final statuses cannot be reopened, and every
-change is recorded with who made it and when.
+change is recorded with who made it and when, in a history that cannot be edited.
 
 ## Screens
 
-Low-fidelity wireframes from the PRD (all nine are in [`docs/product/wireframes`](docs/product/wireframes)):
+Low-fidelity wireframes from the PRD. All eleven are in
+[`docs/product/wireframes`](docs/product/wireframes).
 
 <p align="center">
-  <img src="docs/product/wireframes/WF-02-my-reports.svg" alt="My Reports" width="24%">
+  <img src="docs/product/wireframes/WF-10-home-guest.svg" alt="Home for a guest" width="24%">
+  <img src="docs/product/wireframes/WF-11-city-reports.svg" alt="City Reports" width="24%">
   <img src="docs/product/wireframes/WF-03-new-report-ai-suggestion.svg" alt="New Report with an AI suggestion" width="24%">
-  <img src="docs/product/wireframes/WF-09-new-report-arabic-rtl.svg" alt="New Report in Arabic, right-to-left" width="24%">
-  <img src="docs/product/wireframes/WF-08-update-status.svg" alt="Operator: Update Status" width="24%">
+  <img src="docs/product/wireframes/WF-02-my-reports.svg" alt="My Reports" width="24%">
 </p>
+<p align="center"><sub>Home (guest) · City Reports · New Report with an AI suggestion · My Reports</sub></p>
 
-<p align="center"><sub>My Reports · New Report with an AI suggestion · Arabic right-to-left · Operator status update</sub></p>
+<p align="center">
+  <img src="docs/product/wireframes/WF-09-new-report-arabic-rtl.svg" alt="New Report in Arabic, right-to-left" width="24%">
+  <img src="docs/product/wireframes/WF-06-operator-reports.svg" alt="Operator Reports" width="24%">
+  <img src="docs/product/wireframes/WF-07-operator-report-detail.svg" alt="Operator Report Detail" width="24%">
+  <img src="docs/product/wireframes/WF-08-update-status.svg" alt="Update Status" width="24%">
+</p>
+<p align="center"><sub>Arabic right-to-left · Operator Reports · Operator Report Detail · Update Status</sub></p>
+
+## Scope
+
+Prioritised with MoSCoW. See [PRD Section 7](docs/product/PRD.md#7-product-scope-and-prioritisation).
+
+| Priority | Features |
+|---|---|
+| **Must (MVP)** | Accounts and sign-in · guest access and City Reports · report with photos, category, location · camera or photo library · automatic or typed location · My Reports with timestamped history · Updated markers · operator queue, detail and status updates · rejection with a reason · AI category suggestion with manual fallback · English, Arabic, Hebrew with right-to-left · full change history |
+| **Should** | Map pin · edit or withdraw before review · duplicate suggestions · operator filters, category correction, priority and duplicate linking · AI description suggestion · account deletion · map view of City Reports |
+| **Could** | Push notifications · operator summary counts · AI comparison of reports for duplicates · offline drafts |
+| **Won't (this version)** | Real municipal integration · web dashboard · Google or Apple sign-in · AI priority recommendations · email verification |
 
 ## Principles
 
 | | |
 |---|---|
 | **Human in control** | AI output is always a suggestion; manual reporting always works. |
-| **Privacy by default** | Public list shows a summary only, private photos, metadata removed, operators never see contact details, minimal data sent to AI. |
+| **Privacy by default** | Only a limited summary is public; photos are private and stripped of metadata; operators never see contact details; minimal data is sent to AI. |
 | **Accessible** | 13 testable requirements: 4.5:1 contrast, 48×48 touch targets, 200% text size, screen-reader labels, reduced motion and transparency. |
 | **Truly multilingual** | English, Arabic and Hebrew from the first version, with full right-to-left mirroring. |
-| **Honest data** | Requirements are traceable to recorded decisions; no invented research, metrics or claims. |
+| **Honest data** | Requirements trace to recorded decisions; no invented research, metrics or claims. |
 | **Technology-neutral requirements** | The PRD says *what*; backend, AI provider and libraries are chosen separately and recorded. |
 
 ## Roadmap
 
 - [x] Project foundation and documentation
-- [x] Requirements discovery (7 rounds) and approved requirements baseline
+- [x] Requirements discovery and approved requirements baseline
 - [x] PRD v1.0: 15 sections, 72 functional requirements, 27 user stories, 11 wireframes, PDF
-- [ ] PRD submission on Moodle (team)
+- [ ] PRD submission on Moodle
 - [ ] Choose backend, AI provider and libraries (recorded as decisions)
-- [ ] Accounts and role-based access
+- [ ] Accounts, roles and guest access
 - [ ] Report creation: photos, location, category
-- [ ] Operator workflow and status history
+- [ ] Operator workflow, status history and City Reports
 - [ ] AI category suggestion with manual fallback, plus evaluation
 - [ ] Localisation (en / ar / he) and accessibility verification
 - [ ] End-to-end testing on Android and iOS: **MVP complete**
@@ -202,9 +262,9 @@ FixMyCity/
 ├── lib/                      # Application source (currently the Flutter scaffold)
 ├── test/                     # Unit and widget tests
 ├── docs/
-│   ├── product/              # PRD, decision register, wireframes
+│   ├── product/              # PRD (Markdown and PDF), decision register, wireframes
 │   ├── architecture/         # Architecture and open technical decisions
-│   ├── design/               # Design system: Liquid Glass direction, motion, RTL, accessibility
+│   ├── design/               # Design system: visual direction, motion, RTL, accessibility
 │   ├── course/               # Course requirements and AI usage log
 │   └── process/              # Two-person Git workflow
 ├── .github/                  # CI workflow, pull request template, CODEOWNERS template
@@ -217,9 +277,9 @@ FixMyCity/
 
 | Document | What it contains |
 |---|---|
-| [Product Requirements Document](docs/product/PRD.md) | Problem, users, scope, requirements, user stories, screens, data, NFRs, risks |
-| [Decision register](docs/product/DECISION-REGISTER.md) | Every product decision with its status (verified, proposed, unconfirmed) |
-| [Wireframes](docs/product/wireframes) | Nine greyscale sketches of the main screens |
+| [PRD, PDF](docs/product/FixMyCity-PRD-v1.0.pdf) · [PRD, Markdown](docs/product/PRD.md) | Problem, users, scope, requirements, user stories, screens, data, NFRs, risks, milestones |
+| [Decision register](docs/product/DECISION-REGISTER.md) | Every product decision with its status |
+| [Wireframes](docs/product/wireframes) | Eleven greyscale sketches of the main screens |
 | [Architecture](docs/architecture/ARCHITECTURE.md) | Layering, AI boundary, backend options (undecided) |
 | [Design system](docs/design/DESIGN-SYSTEM.md) | Visual direction, motion, accessibility, RTL |
 | [Git workflow](docs/process/GIT-WORKFLOW.md) | Branching, reviews and CI for a two-person team |
@@ -228,13 +288,14 @@ FixMyCity/
 
 ## Team
 
-| | |
+| Member | Responsibility |
 |---|---|
-| **Saeed Khoury** | Software Engineering student · Municipal Operator side |
-| **Fadel Abu Shaen** | Software Engineering student · Resident side |
+| **Fadel Abu Shaen** | Resident side: sign-up and sign-in, creating a report, My Reports, report detail and tracking |
+| **Saeed Khoury** | Municipal Operator side: report queue, operator detail, status updates, notes, history |
+| **Both** | Testing, and translations into English, Arabic and Hebrew |
 
 Built for the course **Developing Smart Mobile Apps with AI**, Kinneret College
-(5787, Semester A), lecturer Dr. Adnan Agbaria.
+(5787, Semester A). Lecturer: Dr. Adnan Agbaria. PRD assignment by Khalid Zoabi.
 
 AI-assisted development is used and disclosed in the [AI usage log](docs/course/AI-USAGE-LOG.md).
 
