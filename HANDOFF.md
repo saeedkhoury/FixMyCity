@@ -3,7 +3,8 @@
 Last updated: 2026-11-26 · PRD version 1.2 written and the submission PDF produced
 (`docs/product/FixMyCity-PRD-v1.2.pdf`, 66 pages). Final review: Codex 100/100 and a separate Claude
 reviewer 100/100, both APPROVED (reviewer-defined weights, not a lecturer grade). Committed on branch
-`docs/prd-v1.2`. Submit on Moodle before 00:00 on 28 November (midnight between 27 and 28 November).
+`docs/prd-v1.2`, open as [PR #1](https://github.com/saeedkhoury/FixMyCity/pull/1) (Flutter CI passed).
+Submit on Moodle before 00:00 on 28 November (midnight between 27 and 28 November).
 
 ## Project status (exact)
 
@@ -33,7 +34,8 @@ reviewer 100/100, both APPROVED (reviewer-defined weights, not a lecturer grade)
 
 ## Next steps
 
-1. Fdl reviews branch `docs/prd-v1.2` (PR to `main`); confirm the proposed owners in Section 1 and the
+1. Fdl reviews [PR #1](https://github.com/saeedkhoury/FixMyCity/pull/1) (`docs/prd-v1.2` into `main`) and
+   squash-merges it once approved; confirm the proposed owners in Section 1 and the
    Arabic sentence added to WF-09 on 26 November. Create the shared team privacy contact address (stage I-2).
 2. Submit the PDF on Moodle (team action) before midnight on 27 November.
 3. Prepare a Hebrew exam-preparation sheet for the PRD (offered, not started).
