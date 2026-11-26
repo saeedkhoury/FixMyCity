@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 900" width="420" height="900" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="WF-16: low-fidelity wireframe of SCR-08 Set Location">
+<title>WF-16: low-fidelity wireframe of SCR-08 Set Location</title>
+<rect width="420" height="900" fill="#ffffff"/>
+<defs><clipPath id="phone"><rect x="30" y="78" width="360" height="800" rx="22"/></clipPath></defs>
+<text x="210" y="30" font-size="15" fill="#222222" text-anchor="middle" font-weight="bold">WF-16 · SCR-08 Set Location</text>
+<text x="210" y="52" font-size="11" fill="#6b6b6b" text-anchor="middle">Type the location; the map is a Should-have</text>
+<rect x="30" y="78" width="360" height="800" rx="22" fill="#ffffff"/>
+<g clip-path="url(#phone)">
+<rect x="30" y="78" width="360" height="64" rx="0" fill="#f3f3f3" stroke="#222222" stroke-width="1.5"/>
+<polyline points="56,106 48,115 56,124" fill="none" stroke="#222222" stroke-width="2.2"/>
+<text x="72" y="121" font-size="17" fill="#222222" text-anchor="start" font-weight="bold">Set Location</text>
+<text x="46" y="172" font-size="12" fill="#222222" text-anchor="start" font-weight="bold">Location</text>
+<text x="46" y="190" font-size="11.5" fill="#6b6b6b" text-anchor="start">Enter a street, an address, a landmark or a</text>
+<text x="46" y="206" font-size="11.5" fill="#6b6b6b" text-anchor="start">named public place.</text>
+<rect x="46" y="216" width="328" height="56" rx="8" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<text x="58" y="240" font-size="12" fill="#6b6b6b" text-anchor="start">For example: near the bus stop on</text>
+<text x="58" y="258" font-size="12" fill="#6b6b6b" text-anchor="start">HaGalil Street</text>
+<rect x="46" y="284" width="328" height="30" rx="6" fill="#ffffff" stroke="#222222" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="210" y="303" font-size="10.5" fill="#6b6b6b" text-anchor="middle">Message area: empty text is refused</text>
+<rect x="46" y="330" width="328" height="160" rx="0" fill="#f3f3f3" stroke="#222222" stroke-width="1.5" stroke-dasharray="5 4"/>
+<line x1="46" y1="330" x2="374" y2="490" stroke="#222222" stroke-width="1"/>
+<line x1="374" y1="330" x2="46" y2="490" stroke="#222222" stroke-width="1"/>
+<rect x="140" y="396" width="140" height="26" rx="8" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<text x="210" y="413" font-size="11" fill="#222222" text-anchor="middle">Map with a movable pin</text>
+<text x="46" y="508" font-size="11" fill="#4a4a4a" text-anchor="start" font-style="italic">Should-have (FR-21): the pin can also be set without dragging.</text>
+<rect x="46" y="528" width="328" height="46" rx="8" fill="#dcdcdc" stroke="#222222" stroke-width="1.5"/>
+<text x="210.0" y="556.0" font-size="14" fill="#222222" text-anchor="middle" font-weight="bold">Confirm</text>
+<rect x="46" y="584" width="328" height="46" rx="8" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<text x="210.0" y="612.0" font-size="14" fill="#222222" text-anchor="middle" font-weight="bold">Cancel</text>
+<text x="46" y="652" font-size="11" fill="#4a4a4a" text-anchor="start" font-style="italic">Typed text is stored and shown as text, never as</text>
+<text x="46" y="668" font-size="11" fill="#4a4a4a" text-anchor="start" font-style="italic">coordinates or a verified address (FR-15).</text>
+</g>
+<rect x="30" y="78" width="360" height="800" rx="22" fill="none" stroke="#222222" stroke-width="2.5"/>
+</svg>

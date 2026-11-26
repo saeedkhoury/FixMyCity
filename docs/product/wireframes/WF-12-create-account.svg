@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 900" width="420" height="900" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="WF-12: low-fidelity wireframe of SCR-02 Create Account">
+<title>WF-12: low-fidelity wireframe of SCR-02 Create Account</title>
+<rect width="420" height="900" fill="#ffffff"/>
+<defs><clipPath id="phone"><rect x="30" y="78" width="360" height="800" rx="22"/></clipPath></defs>
+<text x="210" y="30" font-size="15" fill="#222222" text-anchor="middle" font-weight="bold">WF-12 · SCR-02 Create Account</text>
+<text x="210" y="52" font-size="11" fill="#6b6b6b" text-anchor="middle">Registration of a Resident account, with the simulation and privacy notice</text>
+<rect x="30" y="78" width="360" height="800" rx="22" fill="#ffffff"/>
+<g clip-path="url(#phone)">
+<rect x="30" y="78" width="360" height="64" rx="0" fill="#f3f3f3" stroke="#222222" stroke-width="1.5"/>
+<polyline points="56,106 48,115 56,124" fill="none" stroke="#222222" stroke-width="2.2"/>
+<text x="72" y="121" font-size="17" fill="#222222" text-anchor="start" font-weight="bold">Create Account</text>
+<rect x="46" y="152" width="328" height="146" rx="8" fill="#f3f3f3" stroke="#222222" stroke-width="1.5"/>
+<text x="58" y="171" font-size="11.5" fill="#222222" text-anchor="start" font-weight="bold">About your data (FR-71)</text>
+<text x="58" y="190.0" font-size="10.4" fill="#222222" text-anchor="start">Course project with a simulated municipality: reports</text>
+<text x="58" y="203.5" font-size="10.4" fill="#222222" text-anchor="start">reach no real authority; team members acting as</text>
+<text x="58" y="217.0" font-size="10.4" fill="#222222" text-anchor="start">Operators see them.</text>
+<text x="58" y="230.5" font-size="10.4" fill="#222222" text-anchor="start">We collect your email address, display name, report</text>
+<text x="58" y="244.0" font-size="10.4" fill="#222222" text-anchor="start">photos and report locations, only to handle your reports.</text>
+<text x="58" y="257.5" font-size="10.4" fill="#222222" text-anchor="start">Kept 12 months after a report's final status; an account</text>
+<text x="58" y="271.0" font-size="10.4" fill="#222222" text-anchor="start">is deleted after 24 months without sign-in (DP-12).</text>
+<text x="58" y="284.5" font-size="10.4" fill="#222222" text-anchor="start">Privacy and deletion requests: the team's project address.</text>
+<text x="46" y="318" font-size="12" fill="#222222" text-anchor="start" font-weight="bold">Display name</text>
+<rect x="46" y="326" width="328" height="38" rx="8" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<text x="58" y="349.0" font-size="12" fill="#6b6b6b" text-anchor="start">Your name, as Operators will see it</text>
+<text x="46" y="380" font-size="11" fill="#4a4a4a" text-anchor="start" font-style="italic">2 to 40 characters</text>
+<text x="46" y="404" font-size="12" fill="#222222" text-anchor="start" font-weight="bold">Email address</text>
+<rect x="46" y="412" width="328" height="38" rx="8" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<text x="58" y="435.0" font-size="12" fill="#6b6b6b" text-anchor="start">name@example.com</text>
+<text x="46" y="484" font-size="12" fill="#222222" text-anchor="start" font-weight="bold">Password</text>
+<rect x="46" y="492" width="328" height="38" rx="8" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<text x="58" y="515.0" font-size="12" fill="#6b6b6b" text-anchor="start">••••••••</text>
+<text x="46" y="546" font-size="11" fill="#4a4a4a" text-anchor="start" font-style="italic">At least 8 characters</text>
+<rect x="46" y="562" width="328" height="32" rx="6" fill="#ffffff" stroke="#222222" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="210" y="582" font-size="10.5" fill="#6b6b6b" text-anchor="middle">Message area next to the field to correct</text>
+<rect x="46" y="610" width="328" height="46" rx="8" fill="#dcdcdc" stroke="#222222" stroke-width="1.5"/>
+<text x="210.0" y="638.0" font-size="14" fill="#222222" text-anchor="middle" font-weight="bold">Create account</text>
+<text x="210" y="680" font-size="12.5" fill="#222222" text-anchor="middle">Already have an account? Sign in</text>
+<line x1="118" y1="683" x2="302" y2="683" stroke="#222222"/>
+<text x="210" y="698" font-size="11" fill="#4a4a4a" text-anchor="middle" font-style="italic">opens SCR-01</text>
+<text x="46" y="738" font-size="11" fill="#4a4a4a" text-anchor="start" font-style="italic">Registration always creates a Resident account (FR-05).</text>
+<text x="46" y="754" font-size="11" fill="#4a4a4a" text-anchor="start" font-style="italic">An address that is invalid or already registered is refused (FR-01).</text>
+<text x="46" y="770" font-size="11" fill="#4a4a4a" text-anchor="start" font-style="italic">After creating: SCR-06 if the Resident came from New Report,</text>
+<text x="46" y="786" font-size="11" fill="#4a4a4a" text-anchor="start" font-style="italic">otherwise SCR-05.</text>
+</g>
+<rect x="30" y="78" width="360" height="800" rx="22" fill="none" stroke="#222222" stroke-width="2.5"/>
+</svg>

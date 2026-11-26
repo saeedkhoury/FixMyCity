@@ -14,7 +14,7 @@
 <text x="106.0" y="175.025" font-size="11.5" fill="#222222" text-anchor="middle" font-weight="bold">Status ▾</text>
 <rect x="178" y="156" width="120" height="30" rx="8" fill="#ffffff" stroke="#222222" stroke-width="1.5" stroke-dasharray="5 4"/>
 <text x="238.0" y="175.025" font-size="11.5" fill="#222222" text-anchor="middle" font-weight="bold">Category ▾</text>
-<text x="374" y="176" font-size="10" fill="#6b6b6b" text-anchor="end" font-style="italic">(Should)</text>
+<text x="374" y="176" font-size="11" fill="#4a4a4a" text-anchor="end" font-style="italic">(Should)</text>
 <rect x="46" y="202" width="328" height="84" rx="8" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
 <rect x="56" y="212" width="64" height="64" rx="4" fill="#f3f3f3" stroke="#222222" stroke-width="1.5"/>
 <line x1="56" y1="212" x2="120" y2="276" stroke="#222222" stroke-width="1"/>
@@ -39,7 +39,7 @@
 <text x="132" y="440" font-size="11" fill="#6b6b6b" text-anchor="start">Typed location · 12 Nov 2026</text>
 <rect x="132" y="448" width="88" height="22" rx="11" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
 <text x="176.0" y="462.85" font-size="11" fill="#222222" text-anchor="middle">In Progress</text>
-<text x="46" y="506" font-size="10" fill="#6b6b6b" text-anchor="start" font-style="italic">Tap a report to open SCR-13. Opening it changes nothing.</text>
+<text x="46" y="506" font-size="11" fill="#4a4a4a" text-anchor="start" font-style="italic">Tap a report to open SCR-13. Opening it changes nothing.</text>
 <rect x="30" y="812" width="360" height="66" rx="0" fill="#f3f3f3" stroke="#222222" stroke-width="1.5"/>
 <text x="90" y="846" font-size="12" fill="#222222" text-anchor="middle" font-weight="bold">Operator Reports</text>
 <line x1="44" y1="860" x2="136" y2="860" stroke="#222222" stroke-width="2.5"/>

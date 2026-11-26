@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 760" width="900" height="760" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="DG-02 part (b) flowchart">
+<title>DG-02 part (b): creating a report, location, checks and submission</title>
+<rect width="900" height="760" fill="#fff"/>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#222222"/></marker></defs>
+<polyline points="290,63 290,95" fill="none" stroke="#222222" stroke-width="1.4" marker-end="url(#ah)"/>
+<polyline points="290,145 290,177" fill="none" stroke="#222222" stroke-width="1.4" marker-end="url(#ah)"/>
+<polyline points="290,223 290,252" fill="none" stroke="#222222" stroke-width="1.4" marker-end="url(#ah)"/>
+<polyline points="290,298 290,324" fill="none" stroke="#222222" stroke-width="1.4" marker-end="url(#ah)"/>
+<polyline points="425,370 499,370" fill="none" stroke="#222222" stroke-width="1.4" marker-end="url(#ah)"/>
+<text x="435" y="362.0" font-size="12.5" font-style="italic" fill="#555555" text-anchor="start">No</text>
+<polyline points="625,396 625,445 340,445 340,400" fill="none" stroke="#222222" stroke-width="1.4" marker-end="url(#ah)"/>
+<text x="633" y="428.0" font-size="12.5" font-style="italic" fill="#555555" text-anchor="start">Resident completes it</text>
+<polyline points="290,415 290,466" fill="none" stroke="#222222" stroke-width="1.4" marker-end="url(#ah)"/>
+<text x="298" y="436.0" font-size="12.5" font-style="italic" fill="#555555" text-anchor="start">Yes</text>
+<polyline points="290,512 290,544" fill="none" stroke="#222222" stroke-width="1.4" marker-end="url(#ah)"/>
+<polyline points="425,590 474,590" fill="none" stroke="#222222" stroke-width="1.4" marker-end="url(#ah)"/>
+<text x="435" y="582.0" font-size="12.5" font-style="italic" fill="#555555" text-anchor="start">No</text>
+<polyline points="625,553 625,490 382,490" fill="none" stroke="#222222" stroke-width="1.4" marker-end="url(#ah)"/>
+<text x="633" y="525.0" font-size="12.5" font-style="italic" fill="#555555" text-anchor="start">Retry: the same submission (FR-19)</text>
+<polyline points="290,635 290,678" fill="none" stroke="#222222" stroke-width="1.4" marker-end="url(#ah)"/>
+<text x="298" y="662.0" font-size="12.5" font-style="italic" fill="#555555" text-anchor="start">Yes</text>
+<rect x="155.0" y="17.0" width="270" height="46" rx="23.0" fill="#dddddd" stroke="#222222" stroke-width="1.4"/>
+<text x="290" y="44.9" font-size="14" text-anchor="middle" fill="#222222">Category set, from part (a)</text>
+<rect x="140.0" y="95.0" width="300" height="50" rx="5" fill="#f2f2f2" stroke="#222222" stroke-width="1.4"/>
+<text x="290" y="116.4" font-size="14" text-anchor="middle" fill="#222222">Set location: automatic, or typed</text>
+<text x="290" y="133.4" font-size="14" text-anchor="middle" fill="#222222">if refused or not found in 10 s</text>
+<rect x="140.0" y="177.0" width="300" height="46" rx="5" fill="#f2f2f2" stroke="#222222" stroke-width="1.4"/>
+<text x="290" y="204.9" font-size="14" text-anchor="middle" fill="#222222">Check the public street or area (FR-68)</text>
+<rect x="140.0" y="252.0" width="300" height="46" rx="5" fill="#f2f2f2" stroke="#222222" stroke-width="1.4"/>
+<text x="290" y="279.9" font-size="14" text-anchor="middle" fill="#222222">Optional description, up to 500 characters</text>
+<polygon points="290,325.0 425.0,370 290,415.0 155.0,370" fill="#fff" stroke="#222222" stroke-width="1.4"/>
+<text x="290" y="366.5" font-size="13.5" text-anchor="middle" fill="#222222">All required items</text>
+<text x="290" y="383.0" font-size="13.5" text-anchor="middle" fill="#222222">present (FR-17)?</text>
+<rect x="500.0" y="344.0" width="250" height="52" rx="5" fill="#f2f2f2" stroke="#222222" stroke-width="1.4"/>
+<text x="625" y="366.4" font-size="14" text-anchor="middle" fill="#222222">Name each missing item</text>
+<text x="625" y="383.4" font-size="14" text-anchor="middle" fill="#222222">and keep the form</text>
+<rect x="200.0" y="468.0" width="180" height="44" rx="5" fill="#f2f2f2" stroke="#222222" stroke-width="1.4"/>
+<text x="290" y="494.9" font-size="14" text-anchor="middle" fill="#222222">Submit</text>
+<polygon points="290,545.0 425.0,590 290,635.0 155.0,590" fill="#fff" stroke="#222222" stroke-width="1.4"/>
+<text x="290" y="586.5" font-size="13.5" text-anchor="middle" fill="#222222">Stored and</text>
+<text x="290" y="603.0" font-size="13.5" text-anchor="middle" fill="#222222">confirmed?</text>
+<rect x="475.0" y="554.0" width="300" height="72" rx="5" fill="#f2f2f2" stroke="#222222" stroke-width="1.4"/>
+<text x="625" y="577.9" font-size="14" text-anchor="middle" fill="#222222">Say it was not submitted, or that it</text>
+<text x="625" y="594.9" font-size="14" text-anchor="middle" fill="#222222">could not be confirmed (FR-20);</text>
+<text x="625" y="611.9" font-size="14" text-anchor="middle" fill="#222222">keep the data and offer Retry</text>
+<rect x="125.0" y="679.0" width="330" height="52" rx="26.0" fill="#dddddd" stroke="#222222" stroke-width="1.4"/>
+<text x="290" y="701.4" font-size="14" text-anchor="middle" fill="#222222">Report stored with status Submitted;</text>
+<text x="290" y="718.4" font-size="14" text-anchor="middle" fill="#222222">SCR-10 Report Submitted</text>
+</svg>

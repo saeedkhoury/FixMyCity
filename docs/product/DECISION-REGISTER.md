@@ -482,3 +482,12 @@ under `docs/product/wireframes/` (WF-01 to WF-09) as part of the PRD draft.
 
 The team approved all recommendations ("apply all"): DP-01 to DP-10 confirmed (DP-04 accepted together with DP-10: Create Account reveals registered addresses, accepted because email verification is not part of this version); in-app simulation notice (FR-71); session end (FR-72, from DP-07); email verification listed as Won't; server-side validation (NFR-S8); daily AI limit per account (NFR-S9, number TBD); consistency fixes from the three reviews. Submission time on 28 November remains open (O-03 / PRD OQ-02).
 
+## PRD version 1.2 (2026-11-26)
+
+Version 1.1 (24 November; DP-11 to DP-13 confirmed, interviews not held, Arabic wireframe wording checked) existed only as a PDF; its content was restored into `PRD.md`. Saeed asked for a submission-ready version and delegated the remaining choices ("make the right decision; ask only critical questions"). Saeed decided the team member's name is written "Fdl Abo Shaheen". Decisions taken in v1.2 (confirmed by Saeed for the team on 2026-11-26, together with NFR-C3; submission closes at 00:00 on 28 November, PRD OQ-02):
+
+- **DP-14 (VERIFIED 2026-11-26):** deleting an account removes sign-in, email address and display name at once; reports, photos and history stay, shown as "Deleted account", until their own 12-month retention ends (FR-74, Must, under C-01; FR-75 self-service deletion, Should, C-14).
+- **DP-15 (VERIFIED 2026-11-26; refined the same day after review):** the AI priority suggestion (FR-73) needs the owner's consent twice: at submission (AI suggestions on and the current AI explanation, which names this use, accepted; stored as `aiPriorityAllowed`) and again immediately before the photo is sent (AI suggestions still on and the explanation in force accepted, NFR-V4). If either check fails, no analysis of that photo is made. The suggestion is cleared when the first photo is replaced (AC-28.6 to AC-28.8).
+- FR-76 (Should, C-31): City Reports map at street or area level only.
+- Corrections from the independent review: FR-20 (unconfirmed submission), AC-19.1/AC-19.2 scope, FR-28/FR-32 wording and data-model attributes, EXT-5 three relay tasks, WF-07/WF-10, OQ-04/OQ-07, stages I-2/I-3/I-5.
+

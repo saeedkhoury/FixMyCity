@@ -2,46 +2,54 @@
 <title>WF-03: low-fidelity wireframe of SCR-06 New Report with an AI suggestion</title>
 <rect width="420" height="900" fill="#ffffff"/>
 <defs><clipPath id="phone"><rect x="30" y="78" width="360" height="800" rx="22"/></clipPath></defs>
-<text x="210.0" y="30" font-size="15" font-weight="bold" text-anchor="middle" fill="#222222">WF-03 · SCR-06 New Report with an AI suggestion</text>
-<text x="210.0" y="52" font-size="11" text-anchor="middle" fill="#6b6b6b">Photos, AI category suggestion, location, description, submit</text>
+<text x="210" y="30" font-size="15" fill="#222222" text-anchor="middle" font-weight="bold">WF-03 · SCR-06 New Report with an AI suggestion</text>
+<text x="210" y="52" font-size="11" fill="#6b6b6b" text-anchor="middle">Photos, AI category suggestion, location, public street or area, description, submit</text>
 <rect x="30" y="78" width="360" height="800" rx="22" fill="#ffffff"/>
 <g clip-path="url(#phone)">
 <rect x="30" y="78" width="360" height="64" rx="0" fill="#f3f3f3" stroke="#222222" stroke-width="1.5"/>
 <polyline points="56,106 48,115 56,124" fill="none" stroke="#222222" stroke-width="2.2"/>
 <text x="72" y="121" font-size="17" fill="#222222" text-anchor="start" font-weight="bold">New Report</text>
 <text x="46" y="166" font-size="12" fill="#222222" text-anchor="start" font-weight="bold">Photos (1 of 3, at least one required)</text>
-<rect x="46" y="176" width="96" height="96" rx="4" fill="#f3f3f3" stroke="#222222" stroke-width="1.5"/>
-<line x1="46" y1="176" x2="142" y2="272" stroke="#222222" stroke-width="1"/>
-<line x1="142" y1="176" x2="46" y2="272" stroke="#222222" stroke-width="1"/>
-<rect x="158" y="176" width="96" height="96" rx="6" fill="#ffffff" stroke="#222222" stroke-width="1.5" stroke-dasharray="5 4"/>
-<text x="206.0" y="227.85" font-size="11" fill="#222222" text-anchor="middle">+ Add photo</text>
-<rect x="270" y="176" width="96" height="96" rx="6" fill="#ffffff" stroke="#222222" stroke-width="1.5" stroke-dasharray="5 4"/>
-<text x="318.0" y="230.3" font-size="18" fill="#222222" text-anchor="middle">+</text>
-<text x="46" y="290" font-size="10" fill="#6b6b6b" text-anchor="start" font-style="italic">Camera or photo library. Tap a photo to remove or replace it.</text>
-<text x="46" y="322" font-size="12" fill="#222222" text-anchor="start" font-weight="bold">Category</text>
-<rect x="46" y="332" width="328" height="104" rx="8" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
-<rect x="58" y="342" width="101" height="22" rx="11" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
-<text x="108.5" y="356.85" font-size="11" fill="#222222" text-anchor="middle">AI Suggestion</text>
-<text x="58" y="386" font-size="15" fill="#222222" text-anchor="start" font-weight="bold">Road and potholes</text>
-<rect x="58" y="398" width="96" height="30" rx="8" fill="#dcdcdc" stroke="#222222" stroke-width="1.5"/>
-<text x="106.0" y="417.2" font-size="12" fill="#222222" text-anchor="middle" font-weight="bold">Accept</text>
-<rect x="164" y="398" width="140" height="30" rx="8" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
-<text x="234.0" y="417.2" font-size="12" fill="#222222" text-anchor="middle" font-weight="bold">Choose another</text>
-<text x="46" y="452" font-size="10" fill="#6b6b6b" text-anchor="start" font-style="italic">A suggestion only. You decide the category.</text>
-<text x="46" y="478" font-size="12" fill="#222222" text-anchor="start" font-weight="bold">Location</text>
-<rect x="46" y="488" width="328" height="50" rx="8" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
-<text x="58" y="518" font-size="12.5" fill="#222222" text-anchor="start">Current location detected</text>
-<rect x="250" y="498" width="112" height="30" rx="8" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
-<text x="306.0" y="517.025" font-size="11.5" fill="#222222" text-anchor="middle" font-weight="bold">Enter manually</text>
-<text x="46" y="564" font-size="12" fill="#222222" text-anchor="start" font-weight="bold">Description (optional)</text>
-<rect x="46" y="574" width="328" height="86" rx="8" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
-<text x="58" y="598" font-size="12" fill="#6b6b6b" text-anchor="start">Describe the issue</text>
-<text x="374" y="676" font-size="10.5" fill="#6b6b6b" text-anchor="end">0 / 500</text>
-<rect x="46" y="708" width="328" height="50" rx="8" fill="#dcdcdc" stroke="#222222" stroke-width="1.5"/>
-<text x="210.0" y="737.9" font-size="14" fill="#222222" text-anchor="middle" font-weight="bold">Submit</text>
-<text x="46" y="782" font-size="10" fill="#6b6b6b" text-anchor="start" font-style="italic">One scrolling form (SCR-06).</text>
-<text x="46" y="800" font-size="10" fill="#6b6b6b" text-anchor="start" font-style="italic">Photos 2 and 3 are never sent for AI analysis.</text>
-<text x="46" y="818" font-size="10" fill="#6b6b6b" text-anchor="start" font-style="italic">Above Submit: what City Reports will show, and what it will not (FR-69).</text>
+<rect x="46" y="176" width="96" height="80" rx="4" fill="#f3f3f3" stroke="#222222" stroke-width="1.5"/>
+<line x1="46" y1="176" x2="142" y2="256" stroke="#222222" stroke-width="1"/>
+<line x1="142" y1="176" x2="46" y2="256" stroke="#222222" stroke-width="1"/>
+<rect x="152" y="176" width="96" height="80" rx="4" fill="#ffffff" stroke="#222222" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="200" y="220" font-size="11" fill="#222222" text-anchor="middle">+ Add photo</text>
+<rect x="258" y="176" width="96" height="80" rx="4" fill="#ffffff" stroke="#222222" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="306" y="222" font-size="18" fill="#222222" text-anchor="middle">+</text>
+<text x="46" y="272" font-size="11" fill="#4a4a4a" text-anchor="start" font-style="italic">Camera or photo library. Tap a photo to remove or replace it.</text>
+<text x="46" y="298" font-size="12" fill="#222222" text-anchor="start" font-weight="bold">Category</text>
+<rect x="46" y="306" width="328" height="92" rx="8" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<rect x="58" y="314" width="116" height="22" rx="11" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<text x="116" y="329" font-size="10.5" fill="#222222" text-anchor="middle">AI Suggestion</text>
+<text x="58" y="357" font-size="15" fill="#222222" text-anchor="start" font-weight="bold">Road and potholes</text>
+<rect x="58" y="366" width="110" height="26" rx="6" fill="#dcdcdc" stroke="#222222" stroke-width="1.5"/>
+<text x="113" y="384" font-size="12" fill="#222222" text-anchor="middle" font-weight="bold">Accept</text>
+<rect x="178" y="366" width="140" height="26" rx="6" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<text x="248" y="384" font-size="12" fill="#222222" text-anchor="middle" font-weight="bold">Choose another</text>
+<text x="46" y="414" font-size="11" fill="#4a4a4a" text-anchor="start" font-style="italic">A suggestion only. You decide the category.</text>
+<text x="46" y="438" font-size="12" fill="#222222" text-anchor="start" font-weight="bold">Location</text>
+<rect x="46" y="446" width="328" height="44" rx="8" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<text x="58" y="473" font-size="12.5" fill="#222222" text-anchor="start">Current location detected</text>
+<rect x="268" y="454" width="96" height="28" rx="6" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<text x="316" y="473" font-size="11" fill="#222222" text-anchor="middle" font-weight="bold">Enter manually</text>
+<text x="46" y="528" font-size="12" fill="#222222" text-anchor="start" font-weight="bold">Public street or area</text>
+<rect x="46" y="536" width="328" height="34" rx="8" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<text x="58" y="558" font-size="12.5" fill="#222222" text-anchor="start">HaGalil Street</text>
+<text x="46" y="584" font-size="11" fill="#4a4a4a" text-anchor="start" font-style="italic">Filled in from the position; you can correct it. No house number.</text>
+<text x="46" y="608" font-size="12" fill="#222222" text-anchor="start" font-weight="bold">Description (optional)</text>
+<rect x="46" y="616" width="328" height="38" rx="8" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<text x="58" y="639" font-size="11.5" fill="#6b6b6b" text-anchor="start">Describe the issue. No names or contact details.</text>
+<text x="374" y="668" font-size="10" fill="#6b6b6b" text-anchor="end">0 / 500</text>
+<rect x="46" y="676" width="328" height="66" rx="8" fill="#f3f3f3" stroke="#222222" stroke-width="1.5"/>
+<text x="58" y="692" font-size="10.5" fill="#222222" text-anchor="start">City Reports will show: category, status, date, street</text>
+<text x="58" y="706" font-size="10.5" fill="#222222" text-anchor="start">or area, description. Not shown: photos, exact</text>
+<text x="58" y="720" font-size="10.5" fill="#222222" text-anchor="start">location, your display name. The description is</text>
+<text x="58" y="734" font-size="10.5" fill="#222222" text-anchor="start">published as you wrote it (FR-69).</text>
+<rect x="46" y="752" width="328" height="42" rx="8" fill="#dcdcdc" stroke="#222222" stroke-width="1.5"/>
+<text x="210" y="779" font-size="14" fill="#222222" text-anchor="middle" font-weight="bold">Submit</text>
+<text x="46" y="814" font-size="11" fill="#4a4a4a" text-anchor="start" font-style="italic">One scrolling form (SCR-06).</text>
+<text x="46" y="829" font-size="11" fill="#4a4a4a" text-anchor="start" font-style="italic">Photos 2 and 3 are never sent for AI analysis.</text>
 </g>
 <rect x="30" y="78" width="360" height="800" rx="22" fill="none" stroke="#222222" stroke-width="2.5"/>
 </svg>

@@ -12,7 +12,7 @@
 <text x="210.0" y="137.2" font-size="12" fill="#222222" text-anchor="middle">العربية</text>
 <rect x="260" y="118" width="100" height="30" rx="0" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
 <text x="310.0" y="137.2" font-size="12" fill="#222222" text-anchor="middle">עברית</text>
-<text x="210.0" y="166" font-size="10" fill="#6b6b6b" text-anchor="middle" font-style="italic">Language switch: applies immediately</text>
+<text x="210.0" y="166" font-size="11" fill="#4a4a4a" text-anchor="middle" font-style="italic">Language switch: applies immediately</text>
 <rect x="174.0" y="198" width="72" height="72" rx="4" fill="#f3f3f3" stroke="#222222" stroke-width="1.5"/>
 <line x1="174.0" y1="198" x2="246.0" y2="270" stroke="#222222" stroke-width="1"/>
 <line x1="246.0" y1="198" x2="174.0" y2="270" stroke="#222222" stroke-width="1"/>
@@ -28,11 +28,12 @@
 <rect x="46" y="538" width="328" height="48" rx="8" fill="#dcdcdc" stroke="#222222" stroke-width="1.5"/>
 <text x="210.0" y="566.9" font-size="14" fill="#222222" text-anchor="middle" font-weight="bold">Sign in</text>
 <text x="210.0" y="626" font-size="13" fill="#222222" text-anchor="middle" text-decoration="underline">Create account</text>
-<text x="210.0" y="643" font-size="10" fill="#6b6b6b" text-anchor="middle" font-style="italic">opens SCR-02</text>
+<text x="210.0" y="643" font-size="11" fill="#4a4a4a" text-anchor="middle" font-style="italic">opens SCR-02</text>
 <text x="210.0" y="684" font-size="13" fill="#222222" text-anchor="middle" text-decoration="underline">Forgot password?</text>
-<text x="210.0" y="701" font-size="10" fill="#6b6b6b" text-anchor="middle" font-style="italic">opens SCR-03</text>
-<text x="210.0" y="816" font-size="10" fill="#6b6b6b" text-anchor="middle" font-style="italic">After sign-in the account&#x27;s role decides the home screen:</text>
-<text x="210.0" y="832" font-size="10" fill="#6b6b6b" text-anchor="middle" font-style="italic">Resident: SCR-05 · Municipal Operator: SCR-12</text>
+<text x="210.0" y="701" font-size="11" fill="#4a4a4a" text-anchor="middle" font-style="italic">opens SCR-03</text>
+<text x="210.0" y="816" font-size="11" fill="#4a4a4a" text-anchor="middle" font-style="italic">After sign-in the account&#x27;s role decides the home screen:</text>
+<text x="210.0" y="832" font-size="11" fill="#4a4a4a" text-anchor="middle" font-style="italic">Resident: SCR-06 if they came from New Report, otherwise SCR-05.</text>
+<text x="210.0" y="846" font-size="11" fill="#4a4a4a" text-anchor="middle" font-style="italic">Municipal Operator: SCR-12.</text>
 </g>
 <rect x="30" y="78" width="360" height="800" rx="22" fill="none" stroke="#222222" stroke-width="2.5"/>
 </svg>

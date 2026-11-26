@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 390" width="900" height="390" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="DG-04 part (c) user flow">
+<title>DG-04 part (c): Municipal Operator</title>
+<rect width="900" height="390" fill="#fff"/>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#222222"/></marker></defs>
+<polyline points="450,57 450,107" fill="none" stroke="#222222" stroke-width="1.4" marker-end="url(#ah)"/>
+<text x="458" y="87.0" font-size="12.5" font-style="italic" fill="#555555" text-anchor="start">Operator signs in</text>
+<polyline points="335,130 150,130 150,217" fill="none" stroke="#222222" stroke-width="1.4" marker-end="url(#ah)" marker-start="url(#ah)"/>
+<text x="242" y="122.0" font-size="12.5" font-style="italic" fill="#555555" text-anchor="middle">open a report / back</text>
+<polyline points="420,153 420,217" fill="none" stroke="#222222" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#ah)" marker-start="url(#ah)"/>
+<text x="412" y="188.0" font-size="12.5" font-style="italic" fill="#555555" text-anchor="end">Could: Summary</text>
+<text x="412" y="202.5" font-size="12.5" font-style="italic" fill="#555555" text-anchor="end">/ back</text>
+<polyline points="520,153 610,217" fill="none" stroke="#222222" stroke-width="1.4" marker-end="url(#ah)" marker-start="url(#ah)"/>
+<text x="580" y="175.0" font-size="12.5" font-style="italic" fill="#555555" text-anchor="start">City Reports / back</text>
+<polyline points="565,130 800,130 800,217" fill="none" stroke="#222222" stroke-width="1.4" marker-end="url(#ah)"/>
+<text x="690" y="122.0" font-size="12.5" font-style="italic" fill="#555555" text-anchor="middle">Settings</text>
+<polyline points="800,263 800,322" fill="none" stroke="#222222" stroke-width="1.4" marker-end="url(#ah)"/>
+<text x="808" y="297.0" font-size="12.5" font-style="italic" fill="#555555" text-anchor="start">Sign out</text>
+<polyline points="100,263 100,322" fill="none" stroke="#222222" stroke-width="1.4" marker-end="url(#ah)" marker-start="url(#ah)"/>
+<text x="108" y="288.0" font-size="12.5" font-style="italic" fill="#555555" text-anchor="start">Update status /</text>
+<text x="108" y="302.5" font-size="12.5" font-style="italic" fill="#555555" text-anchor="start">Save or Cancel</text>
+<polyline points="235,263 235,293 330,293 330,322" fill="none" stroke="#222222" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#ah)" marker-start="url(#ah)"/>
+<text x="338" y="306.0" font-size="12.5" font-style="italic" fill="#555555" text-anchor="start">Should: Link duplicate / back</text>
+<rect x="365.0" y="13.0" width="170" height="44" rx="5" fill="#f2f2f2" stroke="#222222" stroke-width="1.4"/>
+<text x="450" y="39.9" font-size="14" text-anchor="middle" fill="#222222">SCR-01 Sign In</text>
+<rect x="335.0" y="108.0" width="230" height="44" rx="5" fill="#f2f2f2" stroke="#222222" stroke-width="1.4"/>
+<text x="450" y="134.9" font-size="14" text-anchor="middle" fill="#222222">SCR-12 Operator Reports</text>
+<rect x="30.0" y="218.0" width="240" height="44" rx="5" fill="#f2f2f2" stroke="#222222" stroke-width="1.4"/>
+<text x="150" y="244.9" font-size="14" text-anchor="middle" fill="#222222">SCR-13 Operator Report Detail</text>
+<rect x="300.0" y="218.0" width="190" height="44" rx="5" fill="#f2f2f2" stroke="#222222" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="395" y="244.9" font-size="14" text-anchor="middle" fill="#222222">SCR-16 Operator Summary</text>
+<rect x="520.0" y="218.0" width="180" height="44" rx="5" fill="#f2f2f2" stroke="#222222" stroke-width="1.4"/>
+<text x="610" y="244.9" font-size="14" text-anchor="middle" fill="#222222">SCR-18 City Reports</text>
+<rect x="725.0" y="218.0" width="150" height="44" rx="5" fill="#f2f2f2" stroke="#222222" stroke-width="1.4"/>
+<text x="800" y="244.9" font-size="14" text-anchor="middle" fill="#222222">SCR-04 Settings</text>
+<rect x="15.0" y="323.0" width="170" height="44" rx="5" fill="#f2f2f2" stroke="#222222" stroke-width="1.4"/>
+<text x="100" y="349.9" font-size="14" text-anchor="middle" fill="#222222">SCR-14 Update Status</text>
+<rect x="235.0" y="323.0" width="190" height="44" rx="5" fill="#f2f2f2" stroke="#222222" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="330" y="349.9" font-size="14" text-anchor="middle" fill="#222222">SCR-15 Link Duplicate</text>
+<rect x="725.0" y="323.0" width="150" height="44" rx="22.0" fill="#dddddd" stroke="#222222" stroke-width="1.4"/>
+<text x="800" y="349.9" font-size="14" text-anchor="middle" fill="#222222">SCR-17 Home</text>
+</svg>

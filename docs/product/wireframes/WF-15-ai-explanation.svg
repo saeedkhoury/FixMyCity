@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 900" width="420" height="900" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="WF-15: low-fidelity wireframe of SCR-07 AI Explanation">
+<title>WF-15: low-fidelity wireframe of SCR-07 AI Explanation</title>
+<rect width="420" height="900" fill="#ffffff"/>
+<defs><clipPath id="phone"><rect x="30" y="78" width="360" height="800" rx="22"/></clipPath></defs>
+<text x="210" y="30" font-size="15" fill="#222222" text-anchor="middle" font-weight="bold">WF-15 · SCR-07 AI Explanation</text>
+<text x="210" y="52" font-size="11" fill="#6b6b6b" text-anchor="middle">Shown before the first AI analysis: what is sent, why, and that it is a suggestion</text>
+<rect x="30" y="78" width="360" height="800" rx="22" fill="#ffffff"/>
+<g clip-path="url(#phone)">
+<rect x="30" y="78" width="360" height="64" rx="0" fill="#f3f3f3" stroke="#222222" stroke-width="1.5"/>
+<text x="46" y="121" font-size="17" fill="#222222" text-anchor="start" font-weight="bold">AI suggestions</text>
+<circle cx="80" cy="190" r="32" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<text x="80" y="197" font-size="20" fill="#222222" text-anchor="middle" font-weight="bold">AI</text>
+<text x="46" y="256" font-size="15" fill="#222222" text-anchor="start" font-weight="bold">Before the first analysis</text>
+<text x="46" y="284" font-size="12.5" fill="#222222" text-anchor="start">When you add the first photo of a report, that</text>
+<text x="46" y="302" font-size="12.5" fill="#222222" text-anchor="start">photo is sent to an external AI service to suggest</text>
+<text x="46" y="320" font-size="12.5" fill="#222222" text-anchor="start">a category.</text>
+<text x="46" y="356" font-size="12.5" fill="#222222" text-anchor="start">Only the first photo is sent, without its embedded</text>
+<text x="46" y="374" font-size="12.5" fill="#222222" text-anchor="start">metadata. Your name, email address, telephone</text>
+<text x="46" y="392" font-size="12.5" fill="#222222" text-anchor="start">number, location and description are not sent.</text>
+<text x="46" y="428" font-size="12.5" fill="#222222" text-anchor="start">The result is a suggestion, not a verified decision.</text>
+<text x="46" y="446" font-size="12.5" fill="#222222" text-anchor="start">You always choose the category yourself.</text>
+<rect x="46" y="500" width="328" height="46" rx="8" fill="#dcdcdc" stroke="#222222" stroke-width="1.5"/>
+<text x="210.0" y="528.0" font-size="14" fill="#222222" text-anchor="middle" font-weight="bold">Accept</text>
+<rect x="46" y="556" width="328" height="46" rx="8" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<text x="210.0" y="584.0" font-size="14" fill="#222222" text-anchor="middle" font-weight="bold">Decline</text>
+<text x="46" y="624" font-size="11" fill="#4a4a4a" text-anchor="start" font-style="italic">Accept: the first photo is analysed (FR-24).</text>
+<text x="46" y="640" font-size="11" fill="#4a4a4a" text-anchor="start" font-style="italic">Decline: AI suggestions are switched off and the form</text>
+<text x="46" y="656" font-size="11" fill="#4a4a4a" text-anchor="start" font-style="italic">returns with manual category selection (FR-23, FR-08).</text>
+<text x="46" y="672" font-size="11" fill="#4a4a4a" text-anchor="start" font-style="italic">Shown again before the next analysis after AI is switched on,</text>
+<text x="46" y="688" font-size="11" fill="#4a4a4a" text-anchor="start" font-style="italic">or when this text changes (FR-23).</text>
+<text x="46" y="712" font-size="11" fill="#4a4a4a" text-anchor="start" font-style="italic">When C-25 and C-27 are built, the text also names the description</text>
+<text x="46" y="728" font-size="11" fill="#4a4a4a" text-anchor="start" font-style="italic">suggestion and the urgency hint for Operators (FR-33, FR-73).</text>
+</g>
+<rect x="30" y="78" width="360" height="800" rx="22" fill="none" stroke="#222222" stroke-width="2.5"/>
+</svg>

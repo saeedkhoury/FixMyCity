@@ -8,9 +8,11 @@
 <g clip-path="url(#phone)">
 <rect x="30" y="78" width="360" height="64" rx="0" fill="#f3f3f3" stroke="#222222" stroke-width="1.5"/>
 <text x="46" y="121" font-size="17" fill="#222222" text-anchor="start" font-weight="bold">City Reports</text>
+<rect x="222" y="98" width="66" height="28" rx="8" fill="#ffffff" stroke="#222222" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="255" y="117" font-size="11" fill="#222222" text-anchor="middle" font-weight="bold">Map</text>
 <rect x="296" y="98" width="78" height="28" rx="8" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
 <text x="335" y="117" font-size="11" fill="#222222" text-anchor="middle" font-weight="bold">Refresh</text>
-<text x="46" y="166" font-size="10" fill="#6b6b6b" text-anchor="start" font-style="italic">Public summary only: no photos, exact locations or names.</text>
+<text x="46" y="166" font-size="11" fill="#4a4a4a" text-anchor="start" font-style="italic">Public summary: no photos, exact locations or reporter names.</text>
 <rect x="46" y="182" width="328" height="104" rx="10" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
 <text x="62" y="208" font-size="13.5" fill="#222222" text-anchor="start" font-weight="bold">Road and potholes</text>
 <rect x="62" y="220" width="75.4" height="22" rx="11" fill="#f3f3f3" stroke="#222222" stroke-width="1.5"/>
@@ -21,7 +23,7 @@
 <text x="62" y="326" font-size="13.5" fill="#222222" text-anchor="start" font-weight="bold">Streetlights</text>
 <rect x="62" y="338" width="75.4" height="22" rx="11" fill="#f3f3f3" stroke="#222222" stroke-width="1.5"/>
 <text x="99.7" y="353.5" font-size="11" fill="#222222" text-anchor="middle">Submitted</text>
-<text x="62" y="378" font-size="11" fill="#6b6b6b" text-anchor="start">Park area, north entrance · 12 Nov 2026</text>
+<text x="62" y="378" font-size="11" fill="#6b6b6b" text-anchor="start">Central neighbourhood · 12 Nov 2026</text>
 <text x="62" y="395" font-size="11.5" fill="#222222" text-anchor="start">Two lamps are off along the path.</text>
 <rect x="46" y="418" width="328" height="104" rx="10" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
 <text x="62" y="444" font-size="13.5" fill="#222222" text-anchor="start" font-weight="bold">Waste and illegal dumping</text>
@@ -29,9 +31,10 @@
 <text x="96.4" y="471.5" font-size="11" fill="#222222" text-anchor="middle">Resolved</text>
 <text x="62" y="496" font-size="11" fill="#6b6b6b" text-anchor="start">Ben Yehuda Street · 2 Nov 2026</text>
 <text x="62" y="513" font-size="11.5" fill="#222222" text-anchor="start">Building waste left on the pavement.</text>
-<text x="46" y="556" font-size="10" fill="#6b6b6b" text-anchor="start" font-style="italic">Newest first. Reports hidden by an Operator are not listed (FR-70).</text>
-<text x="46" y="574" font-size="10" fill="#6b6b6b" text-anchor="start" font-style="italic">Empty: a short message. No connection: an error with Retry.</text>
-<text x="46" y="592" font-size="10" fill="#6b6b6b" text-anchor="start" font-style="italic">Street names are illustrative.</text>
+<text x="46" y="556" font-size="11" fill="#4a4a4a" text-anchor="start" font-style="italic">Newest first. No hidden or withdrawn reports (FR-67, FR-70).</text>
+<text x="46" y="574" font-size="11" fill="#4a4a4a" text-anchor="start" font-style="italic">Empty: a short message. No connection: an error with Retry.</text>
+<text x="46" y="592" font-size="11" fill="#4a4a4a" text-anchor="start" font-style="italic">Map (Should, FR-76): one marker per report, at its street or area.</text>
+<text x="46" y="610" font-size="11" fill="#4a4a4a" text-anchor="start" font-style="italic">Street and neighbourhood names are illustrative.</text>
 <rect x="30" y="812" width="360" height="66" rx="0" fill="#f3f3f3" stroke="#222222" stroke-width="1.5"/>
 <rect x="176" y="823" width="68" height="44" rx="8" fill="#dcdcdc" stroke="#222222" stroke-width="1.5"/>
 <text x="66" y="849" font-size="10.5" fill="#222222" text-anchor="middle">Home</text>

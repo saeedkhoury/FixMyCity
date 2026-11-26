@@ -36,9 +36,9 @@
 <text x="132" y="396" font-size="11" fill="#6b6b6b" text-anchor="start">Submitted 2 Nov 2026</text>
 <rect x="132" y="404" width="69" height="22" rx="11" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
 <text x="166.5" y="418.85" font-size="11" fill="#222222" text-anchor="middle">Resolved</text>
-<text x="46" y="462" font-size="10" fill="#6b6b6b" text-anchor="start" font-style="italic">Tap a report to open SCR-11; this clears its Updated marker.</text>
-<text x="46" y="480" font-size="10" fill="#6b6b6b" text-anchor="start" font-style="italic">With no reports: a short explanation and the New Report action.</text>
-<text x="46" y="498" font-size="10" fill="#6b6b6b" text-anchor="start" font-style="italic">The count on My Reports is the number of Updated reports.</text>
+<text x="46" y="462" font-size="11" fill="#4a4a4a" text-anchor="start" font-style="italic">Tap a report to open SCR-11; this clears its Updated marker.</text>
+<text x="46" y="480" font-size="11" fill="#4a4a4a" text-anchor="start" font-style="italic">With no reports: a short explanation and the New Report action.</text>
+<text x="46" y="498" font-size="11" fill="#4a4a4a" text-anchor="start" font-style="italic">The count on My Reports is the number of Updated reports.</text>
 <rect x="30" y="812" width="360" height="66" rx="0" fill="#f3f3f3" stroke="#222222" stroke-width="1.5"/>
 <rect x="176" y="823" width="68" height="44" rx="8" fill="#dcdcdc" stroke="#222222" stroke-width="1.5"/>
 <text x="66" y="849" font-size="10.5" fill="#222222" text-anchor="middle">Home</text>

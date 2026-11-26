@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 900" width="420" height="900" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="WF-14: low-fidelity wireframe of SCR-04 Settings">
+<title>WF-14: low-fidelity wireframe of SCR-04 Settings</title>
+<rect width="420" height="900" fill="#ffffff"/>
+<defs><clipPath id="phone"><rect x="30" y="78" width="360" height="800" rx="22"/></clipPath></defs>
+<text x="210" y="30" font-size="15" fill="#222222" text-anchor="middle" font-weight="bold">WF-14 · SCR-04 Settings</text>
+<text x="210" y="52" font-size="11" fill="#6b6b6b" text-anchor="middle">Resident view: language, display name, AI suggestions, account</text>
+<rect x="30" y="78" width="360" height="800" rx="22" fill="#ffffff"/>
+<g clip-path="url(#phone)">
+<rect x="30" y="78" width="360" height="64" rx="0" fill="#f3f3f3" stroke="#222222" stroke-width="1.5"/>
+<text x="46" y="121" font-size="17" fill="#222222" text-anchor="start" font-weight="bold">Settings</text>
+<text x="46" y="172" font-size="12" fill="#222222" text-anchor="start" font-weight="bold">Language</text>
+<rect x="46.0" y="180" width="109.33333333333333" height="32" rx="0" fill="#dcdcdc" stroke="#222222" stroke-width="1.5"/>
+<text x="100.66666666666666" y="201" font-size="12" fill="#222222" text-anchor="middle" font-weight="bold">English</text>
+<rect x="155.33333333333331" y="180" width="109.33333333333333" height="32" rx="0" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<text x="209.99999999999997" y="201" font-size="12" fill="#222222" text-anchor="middle">العربية</text>
+<rect x="264.66666666666663" y="180" width="109.33333333333333" height="32" rx="0" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<text x="319.3333333333333" y="201" font-size="12" fill="#222222" text-anchor="middle">עברית</text>
+<text x="46" y="230" font-size="11" fill="#4a4a4a" text-anchor="start" font-style="italic">Applies to every screen immediately (FR-07). Everyone sees this.</text>
+<text x="46" y="262" font-size="12" fill="#222222" text-anchor="start" font-weight="bold">Display name</text>
+<rect x="46" y="270" width="240" height="38" rx="8" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<text x="58" y="293" font-size="12" fill="#6b6b6b" text-anchor="start">Your display name</text>
+<rect x="296" y="270" width="78" height="38" rx="8" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<text x="335" y="293" font-size="12.5" fill="#222222" text-anchor="middle" font-weight="bold">Save</text>
+<text x="46" y="326" font-size="11" fill="#4a4a4a" text-anchor="start" font-style="italic">2 to 40 characters (FR-06).</text>
+<text x="46" y="358" font-size="12" fill="#222222" text-anchor="start" font-weight="bold">AI suggestions</text>
+<rect x="46" y="366" width="328" height="54" rx="8" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<text x="58" y="388" font-size="12" fill="#222222" text-anchor="start">Suggest a category from my first photo</text>
+<text x="58" y="406" font-size="10" fill="#6b6b6b" text-anchor="start">When off, no photo is sent for AI analysis.</text>
+<rect x="326" y="378" width="38" height="20" rx="10" fill="#dcdcdc" stroke="#222222" stroke-width="1.5"/>
+<circle cx="354" cy="388" r="7" fill="#222222"/>
+<text x="46" y="438" font-size="11" fill="#4a4a4a" text-anchor="start" font-style="italic">Resident only (FR-08). Switching on shows SCR-07 first (FR-23).</text>
+<rect x="46" y="458" width="328" height="46" rx="8" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<text x="210.0" y="486.0" font-size="14" fill="#222222" text-anchor="middle" font-weight="bold">Sign out</text>
+<text x="46" y="520" font-size="11" fill="#4a4a4a" text-anchor="start" font-style="italic">After signing out: SCR-17 Home as a Guest (FR-03).</text>
+<rect x="46" y="538" width="328" height="42" rx="8" fill="#ffffff" stroke="#222222" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="210" y="564" font-size="13" fill="#222222" text-anchor="middle" font-weight="bold">Delete account</text>
+<text x="46" y="598" font-size="11" fill="#4a4a4a" text-anchor="start" font-style="italic">Should-have (FR-75): confirm with the password; effects as FR-74.</text>
+<text x="46" y="614" font-size="11" fill="#4a4a4a" text-anchor="start" font-style="italic">Until then, deletion is requested through the contact</text>
+<text x="46" y="630" font-size="11" fill="#4a4a4a" text-anchor="start" font-style="italic">below and carried out by the team (FR-74).</text>
+<rect x="46" y="650" width="328" height="44" rx="8" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<text x="58" y="668" font-size="12" fill="#222222" text-anchor="start" font-weight="bold">Privacy and account deletion requests</text>
+<text x="58" y="685" font-size="11" fill="#6b6b6b" text-anchor="start">Contact: the team's project address</text>
+<text x="46" y="712" font-size="11" fill="#4a4a4a" text-anchor="start" font-style="italic">A Guest sees Language, the privacy contact and Sign In.</text>
+<rect x="30" y="812" width="360" height="66" rx="0" fill="#f3f3f3" stroke="#222222" stroke-width="1.5"/>
+<rect x="176" y="823" width="68" height="44" rx="8" fill="#dcdcdc" stroke="#222222" stroke-width="1.5"/>
+<text x="66" y="849" font-size="10.5" fill="#222222" text-anchor="middle">Home</text>
+<text x="138" y="849" font-size="10.5" fill="#222222" text-anchor="middle">City Reports</text>
+<text x="210" y="849" font-size="10.5" fill="#222222" text-anchor="middle" font-weight="bold">+ New</text>
+<text x="282" y="849" font-size="10.5" fill="#222222" text-anchor="middle">My Reports</text>
+<text x="354" y="849" font-size="10.5" fill="#222222" text-anchor="middle" font-weight="bold">Settings</text>
+<line x1="324" y1="860" x2="384" y2="860" stroke="#222222" stroke-width="2.5"/>
+</g>
+<rect x="30" y="78" width="360" height="800" rx="22" fill="none" stroke="#222222" stroke-width="2.5"/>
+</svg>

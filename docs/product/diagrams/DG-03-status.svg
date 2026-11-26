@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 600" width="880" height="600" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="DG-03 status diagram">
+<title>DG-03: status diagram of a FixMyCity report</title>
+<rect width="880" height="600" fill="#ffffff"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#222222"/></marker></defs>
+<circle cx="290" cy="22" r="9" fill="#222222"/>
+<polyline points="290,31 290,66.0" fill="none" stroke="#222222" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="302" y="56" font-size="13" text-anchor="start" fill="#555555">Resident submits</text>
+<polyline points="290,113.0 290,206.0" fill="none" stroke="#222222" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="302" y="165" font-size="13" text-anchor="start" fill="#555555">Operator starts review</text>
+<polyline points="290,253.0 290,346.0" fill="none" stroke="#222222" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="302" y="305" font-size="13" text-anchor="start" fill="#555555">Operator</text>
+<polyline points="290,393.0 290,486.0" fill="none" stroke="#222222" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="302" y="445" font-size="13" text-anchor="start" fill="#555555">Operator</text>
+<polyline points="205.0,230 145.0,230 145.0,510 204.0,510" fill="none" stroke="#222222" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="135.0" y="375" font-size="13" text-anchor="end" fill="#555555">Operator</text>
+<polyline points="375.0,370 604.0,370" fill="none" stroke="#222222" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="387.0" y="360" font-size="13" text-anchor="start" fill="#555555">Operator, reason required</text>
+<polyline points="355.0,253.0 660,346.0" fill="none" stroke="#222222" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="520" y="290" font-size="13" text-anchor="start" fill="#555555">Operator, reason required</text>
+<polyline points="375.0,90 604.0,90" fill="none" stroke="#222222" stroke-width="1.6" stroke-dasharray="7 5" marker-end="url(#a)"/>
+<text x="387.0" y="80" font-size="13" text-anchor="start" fill="#555555">Resident withdraws (Should)</text>
+<polyline points="375.0,230 604.0,230" fill="none" stroke="#222222" stroke-width="1.6" stroke-dasharray="7 5" marker-end="url(#a)"/>
+<text x="387.0" y="220" font-size="13" text-anchor="start" fill="#555555">Operator links a report (Should)</text>
+<rect x="205.0" y="67.0" width="170" height="46" rx="12" fill="#f3f3f3" stroke="#222222" stroke-width="1.6"/>
+<text x="290" y="95" font-size="15" font-weight="bold" text-anchor="middle" fill="#222222">Submitted</text>
+<rect x="205.0" y="207.0" width="170" height="46" rx="12" fill="#f3f3f3" stroke="#222222" stroke-width="1.6"/>
+<text x="290" y="235" font-size="15" font-weight="bold" text-anchor="middle" fill="#222222">In Review</text>
+<rect x="205.0" y="347.0" width="170" height="46" rx="12" fill="#f3f3f3" stroke="#222222" stroke-width="1.6"/>
+<text x="290" y="375" font-size="15" font-weight="bold" text-anchor="middle" fill="#222222">In Progress</text>
+<rect x="205.0" y="487.0" width="170" height="46" rx="12" fill="#f3f3f3" stroke="#222222" stroke-width="2.6"/>
+<text x="290" y="515" font-size="15" font-weight="bold" text-anchor="middle" fill="#222222">Resolved</text>
+<rect x="605.0" y="67.0" width="170" height="46" rx="12" fill="#f3f3f3" stroke="#222222" stroke-width="2.6" stroke-dasharray="6 4"/>
+<text x="690" y="95" font-size="15" font-weight="bold" text-anchor="middle" fill="#222222">Withdrawn</text>
+<rect x="605.0" y="207.0" width="170" height="46" rx="12" fill="#f3f3f3" stroke="#222222" stroke-width="2.6" stroke-dasharray="6 4"/>
+<text x="690" y="235" font-size="15" font-weight="bold" text-anchor="middle" fill="#222222">Duplicate</text>
+<rect x="605.0" y="347.0" width="170" height="46" rx="12" fill="#f3f3f3" stroke="#222222" stroke-width="2.6"/>
+<text x="690" y="375" font-size="15" font-weight="bold" text-anchor="middle" fill="#222222">Rejected</text>
+<polyline points="775.0,90 813.0,90" fill="none" stroke="#222222" stroke-width="1.6" marker-end="url(#a)"/>
+<circle cx="825.0" cy="90" r="10" fill="#ffffff" stroke="#222222" stroke-width="1.6"/>
+<circle cx="825.0" cy="90" r="5.5" fill="#222222"/>
+<polyline points="775.0,230 813.0,230" fill="none" stroke="#222222" stroke-width="1.6" marker-end="url(#a)"/>
+<circle cx="825.0" cy="230" r="10" fill="#ffffff" stroke="#222222" stroke-width="1.6"/>
+<circle cx="825.0" cy="230" r="5.5" fill="#222222"/>
+<polyline points="775.0,370 813.0,370" fill="none" stroke="#222222" stroke-width="1.6" marker-end="url(#a)"/>
+<circle cx="825.0" cy="370" r="10" fill="#ffffff" stroke="#222222" stroke-width="1.6"/>
+<circle cx="825.0" cy="370" r="5.5" fill="#222222"/>
+<polyline points="375.0,510 413.0,510" fill="none" stroke="#222222" stroke-width="1.6" marker-end="url(#a)"/>
+<circle cx="425.0" cy="510" r="10" fill="#ffffff" stroke="#222222" stroke-width="1.6"/>
+<circle cx="425.0" cy="510" r="5.5" fill="#222222"/>
+<line x1="40" y1="572" x2="80" y2="572" stroke="#222222" stroke-width="1.6"/>
+<text x="88" y="576" font-size="12.5" fill="#222222">Must-have change (FR-46)</text>
+<line x1="270" y1="572" x2="310" y2="572" stroke="#222222" stroke-width="1.6" stroke-dasharray="7 5"/>
+<text x="318" y="576" font-size="12.5" fill="#222222">Should-have change (FR-40, FR-55)</text>
+<rect x="560" y="561" width="34" height="22" rx="6" fill="#f3f3f3" stroke="#222222" stroke-width="2.6"/>
+<text x="602" y="576" font-size="12.5" fill="#222222">Final status (FR-49)</text>
+</svg>
