@@ -12,10 +12,10 @@ Submit on Moodle before 00:00 on 28 November (midnight between 27 and 28 Novembe
 |---|---|
 | Course proposal approval (Dr. Adnan Agbaria) | **NOT CONFIRMED** (pending) |
 | PRD assignment (Khalid Zoabi) | Submission closes at **00:00 on 28 November 2026** (midnight between 27 and 28 November) |
-| PRD | `docs/product/PRD.md` **v1.3** (27 November: Section 10.3 adds the mockups; nothing else changed; no v1.3 PDF): 15 sections + Appendices A–C, FR-01 to FR-76, US-01 to US-30 (168 acceptance criteria, each story with happy-path, error and edge cases), 59 NFRs, WF-01 to WF-17, DG-01 to DG-05. DP-14, DP-15 and NFR-C3 confirmed on 26 November. PDF: 66 pages, contents with page numbers and bookmarks, checked page by page |
+| PRD | `docs/product/PRD.md` **v1.2**: 15 sections + Appendices A–C, FR-01 to FR-76, US-01 to US-30 (168 acceptance criteria, each story with happy-path, error and edge cases), 59 NFRs, WF-01 to WF-17, DG-01 to DG-05. DP-14, DP-15 and NFR-C3 confirmed on 26 November. PDF: 66 pages, contents with page numbers and bookmarks, checked page by page |
 | Diagrams | `docs/product/diagrams/`: all five diagrams as SVG (DG-01, DG-02 parts a and b, DG-03, DG-04 parts a to c, DG-05) |
 | Wireframes | Seventeen greyscale SVGs in `docs/product/wireframes/` (WF-01 to WF-17) |
-| Mockups | Seventeen high-fidelity SVGs in `docs/design/mockups/` (MK-01 to MK-17, 2026-11-27), same content as the wireframes in the concept-image style; embedded in PRD v1.3 Section 10.3 as illustrations; committed on `docs/mockups`, open as [PR #2](https://github.com/saeedkhoury/FixMyCity/pull/2) (stacked on PR #1) |
+| Mockups | Seventeen high-fidelity SVGs in `docs/design/mockups/` (MK-01 to MK-17, 2026-11-27), same content as the wireframes in the concept-image style; not part of the PRD (the brief requires uncoloured wireframes, so the team kept only the wireframes in the PRD); committed on `docs/mockups`, open as [PR #2](https://github.com/saeedkhoury/FixMyCity/pull/2) (stacked on PR #1) |
 | Decision register | `docs/product/DECISION-REGISTER.md`: up to "PRD version 1.2 (2026-11-26)" |
 | Application code | Unchanged default Flutter counter scaffold (`lib/main.dart`, `test/widget_test.dart`) |
 | Dependencies | None added (`pubspec.yaml` unchanged) |
