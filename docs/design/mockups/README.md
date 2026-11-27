@@ -1,12 +1,12 @@
 # FixMyCity high-fidelity mockups (MK-01 to MK-17)
 
-These 17 mockups show what the screens in PRD v1.2 look like in the Liquid Glass style of the
+These 17 mockups show what the screens in the PRD look like in the Liquid Glass style of the
 team's concept image. Each mockup MK-NN redraws wireframe WF-NN
 (`docs/product/wireframes/`) with the same screen text and controls. The wireframes stay the
 requirement. The mockups add colour, type, icons and depth.
 
-- **Not part of PRD v1.2.** The PRD, its PDF and its wireframes are unchanged and do not
-  refer to these files.
+- **Included in PRD v1.3, Section 10.3**, as illustrations. The wireframes stay the
+  requirement; the submitted PDF of v1.2 does not contain the mockups.
 - **Illustrative only.** Sample report content, dates and street names are the wireframes'
   illustrative data.
 - **Self-contained files.** Each file is a self-contained SVG: no raster images, no external

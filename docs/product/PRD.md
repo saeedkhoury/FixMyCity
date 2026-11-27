@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Document status** | **Final version for submission** |
-| **Version / date** | 1.2 · 26 November 2026 |
+| **Version / date** | 1.3 · 27 November 2026 |
 | **Course** | Developing Smart Mobile Apps with AI · Kinneret College · academic year 5787 (תשפ״ז), Semester A |
 | **Assignment** | "Product Requirements Document (PRD)", set by Khalid Zoabi [S1] |
 | **Course lecturer** | Dr. Adnan Agbaria |
@@ -18,6 +18,7 @@
 | 1.0 | 23 November 2026 | Team decisions of 17 November: responsibility split, guest access and the public City Reports list. Design decisions DP-01 to DP-10 confirmed. |
 | 1.1 | 24 November 2026 | A wireframe for every Must-have screen (WF-01 to WF-17). Goals G-1 to G-8 rewritten with measurable targets and stages. Existing-solutions review extended and corrected. Address lookup (EXT-10), retention and privacy-law requirements added. New Should-have feature: AI-suggested priority (C-27, FR-73). Section 12 decisions and Section 15 made consistent. Appendix C (optional interview guide) added. The team confirmed DP-11 to DP-13, checked the Arabic wording of the wireframes, and decided not to hold interviews (the assignment brief does not ask for them). |
 | 1.2 | 26 November 2026 | Consistency pass before submission (Section 15.4): the AI priority suggestion now follows the Resident's AI consent and has its own rules (FR-73, DP-15); the outcome of deleting an account is defined (FR-74, DP-14); requirements written for self-service account deletion (FR-75) and the City Reports map (FR-76); an unconfirmed submission, including a connection lost after sending, is reported honestly (FR-20); consent for the priority suggestion is checked again when the photo is sent; access criteria AC-19.1 and AC-19.2 narrowed to private data; the data model records every AI decision time; every user story covers the happy path, an error state and an edge case; wireframes WF-03, WF-04, WF-07, WF-09 to WF-12 and WF-14 completed; planned weeks added to the milestones; cross-references corrected. On 26 November the team confirmed DP-14, DP-15 and NFR-C3, and recorded the submission closing time (OQ-02). |
+| 1.3 | 27 November 2026 | High-fidelity mockups MK-01 to MK-17 added (Section 10.3): one for each wireframe, with the same screen text, in the team's Liquid Glass visual style. No requirement, wireframe or diagram changed (Section 15.5). |
 
 **At a glance**
 
@@ -27,7 +28,7 @@
 | **Who uses it** | Guest (browses Home and the public City Reports), Resident (reports and follows reports) and Municipal Operator (handles all reports). Three interface languages: English, Arabic and Hebrew, with right-to-left layout. |
 | **What this version is** | A course project with one **simulated municipality**: the team plays the Operator, and no report is sent to any real authority. |
 | **Scope (Section 7)** | The MVP is 16 Must-have features. Should-have and Could-have features start only after the MVP works end to end. |
-| **Size of the specification** | 76 functional requirements (60 Must, 12 Should, 4 Could) · 30 user stories with 168 acceptance criteria · 59 non-functional requirements · 18 screens, 15 of them for the MVP, with 17 wireframes · 5 diagrams · 13 risks |
+| **Size of the specification** | 76 functional requirements (60 Must, 12 Should, 4 Could) · 30 user stories with 168 acceptance criteria · 59 non-functional requirements · 18 screens, 15 of them for the MVP, with 17 wireframes and 17 high-fidelity mockups · 5 diagrams · 13 risks |
 | **How success is judged (Section 6)** | Eight goals: report in 90 seconds or less (G-1), complete reports (G-2), visible follow-up (G-3), three languages (G-4), accessibility (G-5), AI suggestion correct on at least 80 of 100 photographs (G-6), 4 of 5 new users report unaided (G-7), SUS usability score of at least 68 (G-8). Nothing has been measured yet. |
 | **Responsible AI** | The AI output is a suggestion with a label; only the first photo is sent, without its location data, and only with the Resident's agreement; manual reporting always works; AI-suggested priorities and AI duplicate proposals are only ever shown to the Operator, who decides. |
 | **Not decided yet** | Approval of the proposal by the lecturer (OQ-19); the services to use (OQ-04, OQ-05). All 19 open questions are in Section 15.2. |
@@ -68,6 +69,7 @@ This document includes every diagram type the assignment lists.
 | DG-04 | User Flow | Section 10.1 | Movement between the 18 screens, starting from Home without an account |
 | DG-05 | ERD | Section 11.2 | The four entities, their attributes and relationships |
 | WF-01 to WF-17 | Wireframes (mandatory) | Section 10.2 | Seventeen greyscale sketches: one for each of the 15 Must-have screens, plus a second state of New Report and its Arabic right-to-left version |
+| MK-01 to MK-17 | High-fidelity mockups (additional) | Section 10.3 | The same seventeen screens in colour, in the product's visual style; illustrations, not requirements |
 
 All diagrams (DG-01 to DG-05) and the wireframes are drawn as SVG vector images in one visual
 style (Appendix B, use of AI tools). In the submitted PDF each one appears as a rendered image. Two-way arrows mean that the user can go
@@ -1174,6 +1176,50 @@ status Submitted and its first history entry (FR-18), with View report and Done.
 
 ![WF-17: wireframe of SCR-10 Report Submitted](wireframes/WF-17-report-submitted.svg)
 
+### 10.3 High-fidelity mockups
+
+The seventeen mockups MK-01 to MK-17 show how the screens of Section 10.2 are intended to look.
+Mockup MK-NN redraws wireframe WF-NN with the same screen text, controls and order, and adds
+colour, type, icons and depth in a Liquid Glass style: a lavender background, a purple primary
+action, opaque white cards and fields, and a translucent header and bottom bar. The style was
+taken from a concept image the team made with ChatGPT (Appendix B, use of AI tools).
+
+- **The wireframes remain the requirement.** The mockups illustrate the visual direction; if a
+  mockup and the text or a wireframe ever differ, the text and the wireframe apply.
+- **Where the concept image conflicted with this document, the mockups follow this document.**
+  Cards and fields behind text are opaque, because only navigation bars, sheets and the New
+  Report action may be translucent (NFR-U4). The AI suggestion shows no confidence value (FR-25).
+  Each screen keeps the bottom bar of its wireframe, and statuses use the seven names of DG-03.
+- **Accessibility was checked by script.** All text reaches a contrast of 4.5:1 (3:1 for large
+  text) against the colour actually behind it; control outlines, meaningful icons and state
+  indicators reach 3:1; every control has a touch area of at least 48 by 48 logical pixels
+  (NFR-A3); every status chip has a text label and an icon, not colour alone. MK-09 is
+  right-to-left, with the photos not mirrored (FR-62).
+- **Illustrative content.** Sample reports, dates and street names are the wireframes'
+  illustrative data. Should-have elements keep the dashed outline of the wireframes and carry a
+  "Should" tag.
+
+The mockup files and a gallery that shows each mockup beside its wireframe are in the team's
+repository (`docs/design/mockups/`).
+
+![MK-01: mockup of SCR-01 Sign In (WF-01)](../design/mockups/MK-01-sign-in.svg)
+![MK-02: mockup of SCR-05 My Reports (WF-02)](../design/mockups/MK-02-my-reports.svg)
+![MK-03: mockup of SCR-06 New Report with an AI suggestion (WF-03)](../design/mockups/MK-03-new-report-ai-suggestion.svg)
+![MK-04: mockup of SCR-06 New Report when AI is unavailable (WF-04)](../design/mockups/MK-04-new-report-ai-unavailable.svg)
+![MK-05: mockup of SCR-11 Report Detail (WF-05)](../design/mockups/MK-05-report-detail.svg)
+![MK-06: mockup of SCR-12 Operator Reports (WF-06)](../design/mockups/MK-06-operator-reports.svg)
+![MK-07: mockup of SCR-13 Operator Report Detail (WF-07)](../design/mockups/MK-07-operator-report-detail.svg)
+![MK-08: mockup of SCR-14 Update Status (WF-08)](../design/mockups/MK-08-update-status.svg)
+![MK-09: mockup of SCR-06 New Report in Arabic, right-to-left (WF-09)](../design/mockups/MK-09-new-report-arabic-rtl.svg)
+![MK-10: mockup of SCR-17 Home for a Guest (WF-10)](../design/mockups/MK-10-home-guest.svg)
+![MK-11: mockup of SCR-18 City Reports (WF-11)](../design/mockups/MK-11-city-reports.svg)
+![MK-12: mockup of SCR-02 Create Account (WF-12)](../design/mockups/MK-12-create-account.svg)
+![MK-13: mockup of SCR-03 Reset Password (WF-13)](../design/mockups/MK-13-reset-password.svg)
+![MK-14: mockup of SCR-04 Settings (WF-14)](../design/mockups/MK-14-settings.svg)
+![MK-15: mockup of SCR-07 AI Explanation (WF-15)](../design/mockups/MK-15-ai-explanation.svg)
+![MK-16: mockup of SCR-08 Set Location (WF-16)](../design/mockups/MK-16-set-location.svg)
+![MK-17: mockup of SCR-10 Report Submitted (WF-17)](../design/mockups/MK-17-report-submitted.svg)
+
 ## 11. Data and External Interfaces
 
 This section describes data and interfaces logically. Section 11.3 lists candidate services
@@ -1538,7 +1584,8 @@ Listing these risks does not make the product ready for real use.
 | P-1 · 12 November 2026 | Requirements baseline approved by the team; first complete draft in the lecturer's 15-section structure | Version 0.9 |
 | P-2 · 13 to 23 November | Team decisions of 17 November (responsibility split, guest access, City Reports); corrections | Version 1.0 (23 November) |
 | P-3 · 24 November | Wireframes for every Must-have screen; goals, existing-solutions review and Section 15 revised | Version 1.1 (24 November) |
-| P-4 · 25 to 26 November | Independent review of version 1.1; consistency corrections (Section 15.4); PDF produced and checked | Version 1.2 (this document) |
+| P-4 · 25 to 26 November | Independent review of version 1.1; consistency corrections (Section 15.4); PDF produced and checked | Version 1.2 (26 November) |
+| P-4a · 27 November | High-fidelity mockups for the seventeen wireframes (Section 10.3) | Version 1.3 (this document) |
 | P-5 · 27 November | Team read-through; submission through Moodle before midnight | Submitted PDF |
 | 28 November 2026, 00:00 | Submission closes (OQ-02) | — |
 
@@ -1660,6 +1707,17 @@ brief. No Must-have feature was added; the MVP is still the 16 features of Secti
 | Time targets state the photo sizes they assume | Section 13, NFR-P3 |
 | Owners proposed for the shared foundations; the MVP definition names the NFRs it needs; DG-01 shows the AI review as an optional «extend»; DG-02(b), DG-03 and DG-04(b) and (c) redrawn as SVG in the style of the other figures, with Should-have changes dashed; the four longest requirements split into numbered clauses; the screen list names the wireframe of each screen; Section 5 opens with a positioning statement; week 1 of the plan is defined; wireframe annotations enlarged; the privacy and deletion contact is defined; DG-04(b) shows leaving New Report and returning from Possible Duplicates | Sections 1, 5, 6, 7.2 and 10.1, DG-01 to DG-04, FR-20, FR-23, FR-73, FR-74, WF-01 to WF-17 |
 
+### 15.5 Changes in version 1.3
+
+Version 1.3 adds the high-fidelity mockups MK-01 to MK-17 (Section 10.3). No functional or
+non-functional requirement, user story, acceptance criterion, wireframe, diagram or decision
+changed.
+
+| Change | Where |
+|---|---|
+| Seventeen high-fidelity mockups, one for each wireframe, with the same screen text; where the concept image conflicted with this document, the mockups follow this document | Section 10.3, MK-01 to MK-17 |
+| The overview tables, version history, milestones and the note on AI tools mention the mockups | At a glance, diagram list, Section 15.1, Appendix B |
+
 ---
 
 ## Appendix A — Traceability
@@ -1737,7 +1795,10 @@ and decisions, and with AI-assisted checks of consistency between sections. The 
 priorities and decisions are the team's; the team read the result and is responsible for its
 content. Versions 1.1 and 1.2 were revised with Claude's help after independent reviews of the
 previous version against the assignment's checklist; the reviews were made with a second AI
-model (OpenAI Codex) and, for version 1.2, also with a separate Claude reviewer. AI did not produce any interview, test result or lecturer
+model (OpenAI Codex) and, for version 1.2, also with a separate Claude reviewer. For version 1.3 the visual style of the
+mockups was taken from a concept image the team made with ChatGPT; Claude generated the mockups
+as vector drawings from the wireframes (they are not traced from the image), and Codex checked the
+plan and the result. AI did not produce any interview, test result or lecturer
 answer, and none is claimed here. The product itself uses an external AI service only for the
 suggestions described in Section 11.4. A log of significant AI assistance is kept in the team's
 repository and is available on request.
