@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 760" width="900" height="760" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="DG-01 use case diagram">
+<title>DG-01: use case diagram of FixMyCity (Must-have use cases)</title>
+<rect width="900" height="760" fill="#ffffff"/>
+<rect x="235" y="20" width="430" height="720" rx="10" fill="#fafafa" stroke="#222222" stroke-width="1.6"/>
+<text x="450" y="48" font-size="14" font-weight="bold" text-anchor="middle" fill="#222222">FixMyCity, first version (Must-have use cases)</text>
+<line x1="113" y1="136" x2="260" y2="95" stroke="#666666" stroke-width="1"/>
+<line x1="113" y1="136" x2="260" y2="177" stroke="#666666" stroke-width="1"/>
+<line x1="113" y1="376" x2="260" y2="95" stroke="#666666" stroke-width="1"/>
+<line x1="113" y1="376" x2="260" y2="177" stroke="#666666" stroke-width="1"/>
+<line x1="113" y1="376" x2="260" y2="259" stroke="#666666" stroke-width="1"/>
+<line x1="113" y1="376" x2="260" y2="341" stroke="#666666" stroke-width="1"/>
+<line x1="113" y1="376" x2="260" y2="423" stroke="#666666" stroke-width="1"/>
+<line x1="113" y1="616" x2="260" y2="95" stroke="#666666" stroke-width="1"/>
+<line x1="113" y1="616" x2="260" y2="177" stroke="#666666" stroke-width="1"/>
+<line x1="113" y1="616" x2="260" y2="505" stroke="#666666" stroke-width="1"/>
+<line x1="113" y1="616" x2="260" y2="587" stroke="#666666" stroke-width="1"/>
+<line x1="113" y1="616" x2="260" y2="669" stroke="#666666" stroke-width="1"/>
+<line x1="640" y1="341" x2="792" y2="376" stroke="#666666" stroke-width="1"/>
+<line x1="450" y1="311" x2="450" y2="291" stroke="#222222" stroke-width="1.2" stroke-dasharray="4 3"/>
+<path d="M445,298 L455,298 L450,290 Z" fill="#222222"/>
+<text x="458" y="304" font-size="11" font-style="italic" fill="#666666">«extend»</text>
+<ellipse cx="450" cy="95" rx="190" ry="30" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<text x="450" y="92" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#222222">UC-0 Browse Home and City Reports</text>
+<text x="450" y="109" font-size="10.5" text-anchor="middle" fill="#666666">FR-65, FR-67, FR-71</text>
+<ellipse cx="450" cy="177" rx="190" ry="30" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<text x="450" y="174" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#222222">UC-1 Sign in, create an account, settings</text>
+<text x="450" y="191" font-size="10.5" text-anchor="middle" fill="#666666">FR-01 to FR-08, FR-66, FR-72, FR-74</text>
+<ellipse cx="450" cy="259" rx="190" ry="30" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<text x="450" y="256" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#222222">UC-2 Create and submit a report</text>
+<text x="450" y="273" font-size="10.5" text-anchor="middle" fill="#666666">FR-09 to FR-20, FR-68, FR-69</text>
+<ellipse cx="450" cy="341" rx="190" ry="30" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<text x="450" y="338" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#222222">UC-3 Review an AI category suggestion</text>
+<text x="450" y="355" font-size="10.5" text-anchor="middle" fill="#666666">FR-23 to FR-32</text>
+<ellipse cx="450" cy="423" rx="190" ry="30" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<text x="450" y="420" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#222222">UC-4 Follow own reports</text>
+<text x="450" y="437" font-size="10.5" text-anchor="middle" fill="#666666">FR-34 to FR-38</text>
+<ellipse cx="450" cy="505" rx="190" ry="30" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<text x="450" y="502" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#222222">UC-5 View all reports</text>
+<text x="450" y="519" font-size="10.5" text-anchor="middle" fill="#666666">FR-43 to FR-45</text>
+<ellipse cx="450" cy="587" rx="190" ry="30" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<text x="450" y="584" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#222222">UC-6 Change status, add a note, reject</text>
+<text x="450" y="601" font-size="10.5" text-anchor="middle" fill="#666666">FR-46 to FR-51</text>
+<ellipse cx="450" cy="669" rx="190" ry="30" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<text x="450" y="666" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#222222">UC-7 Hide a report from City Reports</text>
+<text x="450" y="683" font-size="10.5" text-anchor="middle" fill="#666666">FR-70</text>
+<circle cx="95" cy="112" r="11" fill="#fff" stroke="#222222" stroke-width="1.8"/>
+<line x1="95" y1="123" x2="95" y2="155" stroke="#222222" stroke-width="1.8"/>
+<line x1="79" y1="136" x2="111" y2="136" stroke="#222222" stroke-width="1.8"/>
+<line x1="95" y1="155" x2="82" y2="177" stroke="#222222" stroke-width="1.8"/>
+<line x1="95" y1="155" x2="108" y2="177" stroke="#222222" stroke-width="1.8"/>
+<text x="95" y="196" font-size="13" font-weight="bold" text-anchor="middle" fill="#222222">Guest</text>
+<circle cx="95" cy="352" r="11" fill="#fff" stroke="#222222" stroke-width="1.8"/>
+<line x1="95" y1="363" x2="95" y2="395" stroke="#222222" stroke-width="1.8"/>
+<line x1="79" y1="376" x2="111" y2="376" stroke="#222222" stroke-width="1.8"/>
+<line x1="95" y1="395" x2="82" y2="417" stroke="#222222" stroke-width="1.8"/>
+<line x1="95" y1="395" x2="108" y2="417" stroke="#222222" stroke-width="1.8"/>
+<text x="95" y="436" font-size="13" font-weight="bold" text-anchor="middle" fill="#222222">Resident</text>
+<circle cx="95" cy="592" r="11" fill="#fff" stroke="#222222" stroke-width="1.8"/>
+<line x1="95" y1="603" x2="95" y2="635" stroke="#222222" stroke-width="1.8"/>
+<line x1="79" y1="616" x2="111" y2="616" stroke="#222222" stroke-width="1.8"/>
+<line x1="95" y1="635" x2="82" y2="657" stroke="#222222" stroke-width="1.8"/>
+<line x1="95" y1="635" x2="108" y2="657" stroke="#222222" stroke-width="1.8"/>
+<text x="95" y="676" font-size="13" font-weight="bold" text-anchor="middle" fill="#222222">Municipal Operator</text>
+<circle cx="810" cy="352" r="11" fill="#fff" stroke="#222222" stroke-width="1.8"/>
+<line x1="810" y1="363" x2="810" y2="395" stroke="#222222" stroke-width="1.8"/>
+<line x1="794" y1="376" x2="826" y2="376" stroke="#222222" stroke-width="1.8"/>
+<line x1="810" y1="395" x2="797" y2="417" stroke="#222222" stroke-width="1.8"/>
+<line x1="810" y1="395" x2="823" y2="417" stroke="#222222" stroke-width="1.8"/>
+<text x="810" y="436" font-size="13" font-weight="bold" text-anchor="middle" fill="#222222">External AI service</text>
+</svg>

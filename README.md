@@ -15,10 +15,10 @@ and a timestamped status history for every report.
 ![Dart](https://img.shields.io/badge/Dart-3.13-0175C2?logo=dart&logoColor=white)
 ![Platforms](https://img.shields.io/badge/platforms-Android%20%7C%20iOS-lightgrey)
 ![Languages](https://img.shields.io/badge/languages-English%20%7C%20Arabic%20%7C%20Hebrew-blueviolet)
-![PRD](https://img.shields.io/badge/PRD-v1.0-success)
+![PRD](https://img.shields.io/badge/PRD-v1.2-success)
 ![Status](https://img.shields.io/badge/status-requirements%20phase-orange)
 
-[**Product Requirements (PDF)**](docs/product/FixMyCity-PRD-v1.0.pdf) ·
+[**Product Requirements (PDF)**](docs/product/FixMyCity-PRD-v1.2.pdf) ·
 [PRD source](docs/product/PRD.md) ·
 [Wireframes](docs/product/wireframes) ·
 [Decision register](docs/product/DECISION-REGISTER.md) ·
@@ -30,7 +30,7 @@ and a timestamped status history for every report.
 
 > [!NOTE]
 > **Project status: requirements phase.** The Product Requirements Document is final
-> (version 1.0) and the course proposal is awaiting approval. The application code is still
+> (version 1.2) and the course proposal is awaiting approval. The application code is still
 > the default Flutter scaffold; no features are implemented yet. Everything below describes
 > the approved product design, not working software.
 
@@ -40,8 +40,8 @@ and a timestamped status history for every report.
 |---|---|
 | **Users** | Guest (no account) · Resident · Municipal Operator |
 | **MVP** | 16 Must-have features |
-| **Requirements** | 72 functional requirements · 27 user stories with Given / When / Then acceptance criteria |
-| **Design** | 18 screens · 11 greyscale wireframes · 5 diagrams (use case, flowchart, status, user flow, ERD) |
+| **Requirements** | 76 functional requirements · 30 user stories with 168 Given / When / Then acceptance criteria · 59 non-functional requirements |
+| **Design** | 18 screens · 17 greyscale wireframes (every Must-have screen) · 5 diagrams (use case, flowchart, status, user flow, ERD) |
 | **Languages** | English, Arabic and Hebrew, with full right-to-left layout |
 | **AI** | Category suggestion from the first photo; the resident always decides |
 
@@ -179,7 +179,7 @@ change is recorded with who made it and when, in a history that cannot be edited
 
 ## Screens
 
-Low-fidelity wireframes from the PRD. All eleven are in
+Low-fidelity wireframes from the PRD. All seventeen are in
 [`docs/product/wireframes`](docs/product/wireframes).
 
 <p align="center">
@@ -224,7 +224,7 @@ Prioritised with MoSCoW. See [PRD Section 7](docs/product/PRD.md#7-product-scope
 
 - [x] Project foundation and documentation
 - [x] Requirements discovery and approved requirements baseline
-- [x] PRD v1.0: 15 sections, 72 functional requirements, 27 user stories, 11 wireframes, PDF
+- [x] PRD v1.2: 15 sections, 76 functional requirements, 30 user stories, 17 wireframes, PDF
 - [ ] PRD submission on Moodle
 - [ ] Choose backend, AI provider and libraries (recorded as decisions)
 - [ ] Accounts, roles and guest access
@@ -277,9 +277,9 @@ FixMyCity/
 
 | Document | What it contains |
 |---|---|
-| [PRD, PDF](docs/product/FixMyCity-PRD-v1.0.pdf) · [PRD, Markdown](docs/product/PRD.md) | Problem, users, scope, requirements, user stories, screens, data, NFRs, risks, milestones |
+| [PRD, PDF](docs/product/FixMyCity-PRD-v1.2.pdf) · [PRD, Markdown](docs/product/PRD.md) | Problem, users, scope, requirements, user stories, screens, data, NFRs, risks, milestones |
 | [Decision register](docs/product/DECISION-REGISTER.md) | Every product decision with its status |
-| [Wireframes](docs/product/wireframes) | Eleven greyscale sketches of the main screens |
+| [Wireframes](docs/product/wireframes) · [Diagrams](docs/product/diagrams) | Seventeen greyscale sketches, one for every Must-have screen; all five diagrams DG-01 to DG-05 as SVG |
 | [Architecture](docs/architecture/ARCHITECTURE.md) | Layering, AI boundary, backend options (undecided) |
 | [Design system](docs/design/DESIGN-SYSTEM.md) | Visual direction, motion, accessibility, RTL |
 | [Git workflow](docs/process/GIT-WORKFLOW.md) | Branching, reviews and CI for a two-person team |
@@ -290,7 +290,7 @@ FixMyCity/
 
 | Member | Responsibility |
 |---|---|
-| **Fadel Abu Shaen** | Resident side: sign-up and sign-in, creating a report, My Reports, report detail and tracking |
+| **Fdl Abo Shaheen** | Resident side: sign-up and sign-in, creating a report, My Reports, report detail and tracking |
 | **Saeed Khoury** | Municipal Operator side: report queue, operator detail, status updates, notes, history |
 | **Both** | Testing, and translations into English, Arabic and Hebrew |
 

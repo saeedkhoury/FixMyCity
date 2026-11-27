@@ -2,8 +2,8 @@
 <title>WF-07: low-fidelity wireframe of SCR-13 Operator Report Detail</title>
 <rect width="420" height="900" fill="#ffffff"/>
 <defs><clipPath id="phone"><rect x="30" y="78" width="360" height="800" rx="22"/></clipPath></defs>
-<text x="210.0" y="30" font-size="15" font-weight="bold" text-anchor="middle" fill="#222222">WF-07 · SCR-13 Operator Report Detail</text>
-<text x="210.0" y="52" font-size="11" text-anchor="middle" fill="#6b6b6b">What an operator sees: no resident contact details</text>
+<text x="210" y="30" font-size="15" fill="#222222" text-anchor="middle" font-weight="bold">WF-07 · SCR-13 Operator Report Detail</text>
+<text x="210" y="52" font-size="11" fill="#6b6b6b" text-anchor="middle">What an Operator sees: display name only, no account details</text>
 <rect x="30" y="78" width="360" height="800" rx="22" fill="#ffffff"/>
 <g clip-path="url(#phone)">
 <rect x="30" y="78" width="360" height="64" rx="0" fill="#f3f3f3" stroke="#222222" stroke-width="1.5"/>
@@ -21,26 +21,35 @@
 <text x="46" y="258" font-size="11" fill="#6b6b6b" text-anchor="start">Category</text>
 <text x="46" y="275" font-size="13" fill="#222222" text-anchor="start">Road and potholes</text>
 <rect x="280" y="260" width="94" height="22" rx="11" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
-<text x="327.0" y="274.85" font-size="11" fill="#222222" text-anchor="middle">AI Suggested</text>
-<text x="46" y="302" font-size="11" fill="#6b6b6b" text-anchor="start">Reported by</text>
-<text x="46" y="319" font-size="13" fill="#222222" text-anchor="start">Display name only</text>
-<text x="46" y="346" font-size="11" fill="#6b6b6b" text-anchor="start">Location</text>
-<text x="46" y="363" font-size="13" fill="#222222" text-anchor="start">Text, plus coordinates when available</text>
-<text x="46" y="390" font-size="11" fill="#6b6b6b" text-anchor="start">Description</text>
-<text x="46" y="407" font-size="13" fill="#222222" text-anchor="start">Deep pothole next to the bus stop.</text>
-<text x="46" y="440" font-size="11" fill="#6b6b6b" text-anchor="start">Status</text>
-<rect x="46" y="448" width="75" height="22" rx="11" fill="#222222" stroke="#222222" stroke-width="1.5"/>
-<text x="83.5" y="462.85" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="bold">Submitted</text>
-<text x="46" y="502" font-size="13" fill="#222222" text-anchor="start" font-weight="bold">History</text>
-<circle cx="52" cy="528" r="5" fill="#222222" stroke="#222222" stroke-width="1.5"/>
-<text x="68" y="532" font-size="12.5" fill="#222222" text-anchor="start" font-weight="bold">Submitted</text>
-<text x="374" y="532" font-size="11" fill="#6b6b6b" text-anchor="end">13 Nov 2026, 10:05</text>
-<rect x="46" y="562" width="328" height="48" rx="8" fill="#dcdcdc" stroke="#222222" stroke-width="1.5"/>
-<text x="210.0" y="590.9" font-size="14" fill="#222222" text-anchor="middle" font-weight="bold">Update status</text>
-<rect x="46" y="628" width="328" height="40" rx="6" fill="#ffffff" stroke="#222222" stroke-width="1.5" stroke-dasharray="5 4"/>
-<text x="210.0" y="652.025" font-size="11.5" fill="#222222" text-anchor="middle">Correct category · Set priority · Link duplicate</text>
-<text x="46" y="688" font-size="10" fill="#6b6b6b" text-anchor="start" font-style="italic">Dashed actions are Should-have; available from In Review.</text>
-<text x="46" y="706" font-size="10" fill="#6b6b6b" text-anchor="start" font-style="italic">Opening this screen never changes the status.</text>
+<text x="327" y="275" font-size="11" fill="#222222" text-anchor="middle">AI Suggested</text>
+<text x="46" y="300" font-size="11" fill="#6b6b6b" text-anchor="start">Reported by</text>
+<text x="46" y="317" font-size="13" fill="#222222" text-anchor="start">Display name only</text>
+<text x="46" y="342" font-size="11" fill="#6b6b6b" text-anchor="start">Location</text>
+<text x="46" y="359" font-size="13" fill="#222222" text-anchor="start">Text, plus coordinates when available</text>
+<text x="46" y="384" font-size="11" fill="#6b6b6b" text-anchor="start">Description</text>
+<text x="46" y="401" font-size="13" fill="#222222" text-anchor="start">Deep pothole next to the bus stop.</text>
+<text x="46" y="428" font-size="11" fill="#6b6b6b" text-anchor="start">Status</text>
+<rect x="46" y="436" width="82" height="22" rx="11" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<text x="87" y="451" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="bold">Submitted</text>
+<text x="170" y="428" font-size="11" fill="#6b6b6b" text-anchor="start">Public in City Reports</text>
+<rect x="170" y="436" width="50" height="22" rx="11" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<text x="195" y="451" font-size="11" fill="#222222" text-anchor="middle">Yes</text>
+<text x="46" y="486" font-size="13" fill="#222222" text-anchor="start" font-weight="bold">History</text>
+<circle cx="52" cy="506" r="5" fill="#222222"/>
+<text x="68" y="510" font-size="12.5" fill="#222222" text-anchor="start" font-weight="bold">Submitted</text>
+<text x="374" y="510" font-size="11" fill="#6b6b6b" text-anchor="end">13 Nov 2026, 10:05</text>
+<rect x="46" y="528" width="328" height="46" rx="8" fill="#ffffff" stroke="#222222" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="58" y="547" font-size="12.5" fill="#222222" text-anchor="start" font-weight="bold">AI suggested priority: High</text>
+<text x="58" y="564" font-size="10" fill="#6b6b6b" text-anchor="start">Suggestion only. The Operator decides (FR-73).</text>
+<rect x="46" y="588" width="328" height="46" rx="8" fill="#dcdcdc" stroke="#222222" stroke-width="1.5"/>
+<text x="210.0" y="616.0" font-size="14" fill="#222222" text-anchor="middle" font-weight="bold">Update status</text>
+<rect x="46" y="646" width="328" height="46" rx="8" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<text x="210.0" y="674.0" font-size="14" fill="#222222" text-anchor="middle" font-weight="bold">Hide from City Reports</text>
+<text x="46" y="708" font-size="11" fill="#4a4a4a" text-anchor="start" font-style="italic">Hide needs a reason (1 to 500 characters); Show undoes it (FR-70).</text>
+<rect x="46" y="722" width="328" height="38" rx="6" fill="#ffffff" stroke="#222222" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="210" y="746" font-size="11.5" fill="#222222" text-anchor="middle">Correct category · Set priority · Link duplicate</text>
+<text x="46" y="780" font-size="11" fill="#4a4a4a" text-anchor="start" font-style="italic">Dashed items are Should-have; actions are available from In Review.</text>
+<text x="46" y="796" font-size="11" fill="#4a4a4a" text-anchor="start" font-style="italic">Opening this screen never changes the status (FR-45).</text>
 </g>
 <rect x="30" y="78" width="360" height="800" rx="22" fill="none" stroke="#222222" stroke-width="2.5"/>
 </svg>

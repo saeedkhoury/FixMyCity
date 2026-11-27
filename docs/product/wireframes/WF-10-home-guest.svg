@@ -10,38 +10,45 @@
 <text x="46" y="121" font-size="17" fill="#222222" text-anchor="start" font-weight="bold">FixMyCity</text>
 <rect x="300" y="94" width="76" height="34" rx="8" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
 <text x="338" y="116" font-size="12" fill="#222222" text-anchor="middle" font-weight="bold">Sign In</text>
-<rect x="46" y="158" width="328" height="74" rx="8" fill="#f3f3f3" stroke="#222222" stroke-width="1.5"/>
-<text x="58" y="180" font-size="12" fill="#222222" text-anchor="start" font-weight="bold">Course project: a simulated municipality.</text>
-<text x="58" y="199" font-size="11.5" fill="#222222" text-anchor="start">Reports are not sent to any real authority.</text>
-<text x="58" y="217" font-size="11.5" fill="#222222" text-anchor="start">Team members acting as Operators see them.</text>
-<text x="46" y="262" font-size="14" fill="#222222" text-anchor="start" font-weight="bold">How it works</text>
-<circle cx="62" cy="292" r="12" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
-<text x="62" y="296" font-size="11" fill="#222222" text-anchor="middle" font-weight="bold">1</text>
-<text x="84" y="297" font-size="12.5" fill="#222222" text-anchor="start">Take or choose a photo</text>
-<circle cx="62" cy="332" r="12" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
-<text x="62" y="336" font-size="11" fill="#222222" text-anchor="middle" font-weight="bold">2</text>
-<text x="84" y="337" font-size="12.5" fill="#222222" text-anchor="start">Confirm the category and the location</text>
-<circle cx="62" cy="372" r="12" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
-<text x="62" y="376" font-size="11" fill="#222222" text-anchor="middle" font-weight="bold">3</text>
-<text x="84" y="377" font-size="12.5" fill="#222222" text-anchor="start">Follow the status of your report</text>
-<text x="46" y="420" font-size="14" fill="#222222" text-anchor="start" font-weight="bold">Categories</text>
-<rect x="46" y="434" width="160" height="40" rx="20" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
-<text x="126" y="459" font-size="10.5" fill="#222222" text-anchor="middle">Road and potholes</text>
-<rect x="214" y="434" width="160" height="40" rx="20" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
-<text x="294" y="459" font-size="10.5" fill="#222222" text-anchor="middle">Streetlights</text>
-<rect x="46" y="484" width="160" height="40" rx="20" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
-<text x="126" y="509" font-size="10.5" fill="#222222" text-anchor="middle">Sidewalks</text>
-<rect x="214" y="484" width="160" height="40" rx="20" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
-<text x="294" y="509" font-size="10.5" fill="#222222" text-anchor="middle">Waste and illegal dumping</text>
-<rect x="46" y="534" width="160" height="40" rx="20" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
-<text x="126" y="559" font-size="10.5" fill="#222222" text-anchor="middle">Damaged public property</text>
-<rect x="214" y="534" width="160" height="40" rx="20" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
-<text x="294" y="559" font-size="10.5" fill="#222222" text-anchor="middle">Other</text>
-<rect x="46" y="600" width="328" height="48" rx="8" fill="#dcdcdc" stroke="#222222" stroke-width="1.5"/>
-<text x="210" y="629" font-size="14" fill="#222222" text-anchor="middle" font-weight="bold">See City Reports</text>
-<text x="46" y="676" font-size="10" fill="#6b6b6b" text-anchor="start" font-style="italic">Opens without an account (FR-65).</text>
-<text x="46" y="694" font-size="10" fill="#6b6b6b" text-anchor="start" font-style="italic">+ New asks a Guest to sign in or create an account (FR-66).</text>
-<text x="46" y="712" font-size="10" fill="#6b6b6b" text-anchor="start" font-style="italic">My Reports asks a Guest to sign in; Settings offers the language.</text>
+<rect x="46.0" y="154" width="109.33333333333333" height="32" rx="0" fill="#dcdcdc" stroke="#222222" stroke-width="1.5"/>
+<text x="100.66666666666666" y="175" font-size="12" fill="#222222" text-anchor="middle" font-weight="bold">English</text>
+<rect x="155.33333333333331" y="154" width="109.33333333333333" height="32" rx="0" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<text x="209.99999999999997" y="175" font-size="12" fill="#222222" text-anchor="middle">العربية</text>
+<rect x="264.66666666666663" y="154" width="109.33333333333333" height="32" rx="0" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<text x="319.3333333333333" y="175" font-size="12" fill="#222222" text-anchor="middle">עברית</text>
+<text x="46" y="198" font-size="11" fill="#4a4a4a" text-anchor="start" font-style="italic">Language: applies immediately, no account needed (FR-07).</text>
+<rect x="46" y="210" width="328" height="70" rx="8" fill="#f3f3f3" stroke="#222222" stroke-width="1.5"/>
+<text x="58" y="231" font-size="12" fill="#222222" text-anchor="start" font-weight="bold">Course project: a simulated municipality.</text>
+<text x="58" y="250" font-size="11.5" fill="#222222" text-anchor="start">Reports are not sent to any real authority.</text>
+<text x="58" y="268" font-size="11.5" fill="#222222" text-anchor="start">Team members acting as Operators see them.</text>
+<text x="46" y="308" font-size="14" fill="#222222" text-anchor="start" font-weight="bold">How it works</text>
+<circle cx="62" cy="334" r="12" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<text x="62" y="338" font-size="11" fill="#222222" text-anchor="middle" font-weight="bold">1</text>
+<text x="84" y="339" font-size="12.5" fill="#222222" text-anchor="start">Take or choose a photo</text>
+<circle cx="62" cy="370" r="12" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<text x="62" y="374" font-size="11" fill="#222222" text-anchor="middle" font-weight="bold">2</text>
+<text x="84" y="375" font-size="12.5" fill="#222222" text-anchor="start">Confirm the category and the location</text>
+<circle cx="62" cy="406" r="12" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<text x="62" y="410" font-size="11" fill="#222222" text-anchor="middle" font-weight="bold">3</text>
+<text x="84" y="411" font-size="12.5" fill="#222222" text-anchor="start">Follow the status of your report</text>
+<text x="46" y="450" font-size="14" fill="#222222" text-anchor="start" font-weight="bold">Categories</text>
+<rect x="46" y="462" width="160" height="38" rx="19" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<text x="126" y="486" font-size="10.5" fill="#222222" text-anchor="middle">Road and potholes</text>
+<rect x="214" y="462" width="160" height="38" rx="19" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<text x="294" y="486" font-size="10.5" fill="#222222" text-anchor="middle">Streetlights</text>
+<rect x="46" y="508" width="160" height="38" rx="19" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<text x="126" y="532" font-size="10.5" fill="#222222" text-anchor="middle">Sidewalks</text>
+<rect x="214" y="508" width="160" height="38" rx="19" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<text x="294" y="532" font-size="10.5" fill="#222222" text-anchor="middle">Waste and illegal dumping</text>
+<rect x="46" y="554" width="160" height="38" rx="19" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<text x="126" y="578" font-size="10.5" fill="#222222" text-anchor="middle">Damaged public property</text>
+<rect x="214" y="554" width="160" height="38" rx="19" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<text x="294" y="578" font-size="10.5" fill="#222222" text-anchor="middle">Other</text>
+<rect x="46" y="608" width="328" height="46" rx="8" fill="#dcdcdc" stroke="#222222" stroke-width="1.5"/>
+<text x="210.0" y="636.0" font-size="14" fill="#222222" text-anchor="middle" font-weight="bold">See City Reports</text>
+<text x="46" y="676" font-size="11" fill="#4a4a4a" text-anchor="start" font-style="italic">Opens without an account (FR-65).</text>
+<text x="46" y="692" font-size="11" fill="#4a4a4a" text-anchor="start" font-style="italic">+ New asks a Guest to sign in or create an account (FR-66).</text>
+<text x="46" y="708" font-size="11" fill="#4a4a4a" text-anchor="start" font-style="italic">My Reports asks a Guest to sign in; Settings offers the language.</text>
 <rect x="30" y="812" width="360" height="66" rx="0" fill="#f3f3f3" stroke="#222222" stroke-width="1.5"/>
 <rect x="176" y="823" width="68" height="44" rx="8" fill="#dcdcdc" stroke="#222222" stroke-width="1.5"/>
 <text x="66" y="849" font-size="10.5" fill="#222222" text-anchor="middle" font-weight="bold">Home</text>

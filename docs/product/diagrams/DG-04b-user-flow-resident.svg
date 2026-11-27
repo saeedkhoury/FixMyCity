@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 480" width="900" height="480" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="DG-04 part (b) user flow">
+<title>DG-04 part (b): Resident, reporting and following a report</title>
+<rect width="900" height="480" fill="#fff"/>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#222222"/></marker></defs>
+<polyline points="455,45 330,45 330,142" fill="none" stroke="#222222" stroke-width="1.4" marker-end="url(#ah)" marker-start="url(#ah)"/>
+<text x="338" y="92.0" font-size="12.5" font-style="italic" fill="#555555" text-anchor="start">New Report /</text>
+<text x="338" y="106.5" font-size="12.5" font-style="italic" fill="#555555" text-anchor="start">leave (warning, DP-06)</text>
+<polyline points="655,45 780,45 780,142" fill="none" stroke="#222222" stroke-width="1.4" marker-end="url(#ah)" marker-start="url(#ah)"/>
+<text x="772" y="100.0" font-size="12.5" font-style="italic" fill="#555555" text-anchor="end">open a report</text>
+<text x="772" y="114.5" font-size="12.5" font-style="italic" fill="#555555" text-anchor="end">/ back</text>
+<polyline points="235,165 110,165 110,232" fill="none" stroke="#222222" stroke-width="1.4" marker-end="url(#ah)" marker-start="url(#ah)"/>
+<text x="118" y="198.0" font-size="12.5" font-style="italic" fill="#555555" text-anchor="start">first AI use /</text>
+<text x="118" y="212.5" font-size="12.5" font-style="italic" fill="#555555" text-anchor="start">Accept or Decline</text>
+<polyline points="260,188 260,345 196,345" fill="none" stroke="#222222" stroke-width="1.4" marker-end="url(#ah)" marker-start="url(#ah)"/>
+<text x="252" y="300.0" font-size="12.5" font-style="italic" fill="#555555" text-anchor="end">Enter manually /</text>
+<text x="252" y="314.5" font-size="12.5" font-style="italic" fill="#555555" text-anchor="end">Confirm or Cancel</text>
+<polyline points="330,188 330,407" fill="none" stroke="#222222" stroke-width="1.4" marker-end="url(#ah)"/>
+<text x="338" y="395.0" font-size="12.5" font-style="italic" fill="#555555" text-anchor="start">Submit succeeds</text>
+<polyline points="380,188 380,300 449,300" fill="none" stroke="#222222" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#ah)" marker-start="url(#ah)"/>
+<text x="388" y="240.0" font-size="12.5" font-style="italic" fill="#555555" text-anchor="start">Should: duplicates</text>
+<text x="388" y="254.5" font-size="12.5" font-style="italic" fill="#555555" text-anchor="start">/ back</text>
+<polyline points="560,323 560,420 446,420" fill="none" stroke="#222222" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#ah)"/>
+<text x="568" y="380.0" font-size="12.5" font-style="italic" fill="#555555" text-anchor="start">Should: Submit anyway</text>
+<polyline points="446,440 780,440 780,188" fill="none" stroke="#222222" stroke-width="1.4" marker-end="url(#ah)"/>
+<text x="613" y="458.0" font-size="12.5" font-style="italic" fill="#555555" text-anchor="middle">View the report</text>
+<polyline points="215,430 15,430 15,25 454,25" fill="none" stroke="#222222" stroke-width="1.4" marker-end="url(#ah)"/>
+<text x="115" y="448.0" font-size="12.5" font-style="italic" fill="#555555" text-anchor="middle">Done</text>
+<polyline points="685,165 426,165" fill="none" stroke="#222222" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#ah)"/>
+<text x="555" y="157.0" font-size="12.5" font-style="italic" fill="#555555" text-anchor="middle">Should: Edit</text>
+<rect x="455.0" y="23.0" width="200" height="44" rx="5" fill="#f2f2f2" stroke="#222222" stroke-width="1.4"/>
+<text x="555" y="49.9" font-size="14" text-anchor="middle" fill="#222222">SCR-05 My Reports</text>
+<rect x="235.0" y="143.0" width="190" height="44" rx="5" fill="#f2f2f2" stroke="#222222" stroke-width="1.4"/>
+<text x="330" y="169.9" font-size="14" text-anchor="middle" fill="#222222">SCR-06 New Report</text>
+<rect x="685.0" y="143.0" width="190" height="44" rx="5" fill="#f2f2f2" stroke="#222222" stroke-width="1.4"/>
+<text x="780" y="169.9" font-size="14" text-anchor="middle" fill="#222222">SCR-11 Report Detail</text>
+<rect x="25.0" y="233.0" width="170" height="44" rx="5" fill="#f2f2f2" stroke="#222222" stroke-width="1.4"/>
+<text x="110" y="259.9" font-size="14" text-anchor="middle" fill="#222222">SCR-07 AI Explanation</text>
+<rect x="25.0" y="323.0" width="170" height="44" rx="5" fill="#f2f2f2" stroke="#222222" stroke-width="1.4"/>
+<text x="110" y="349.9" font-size="14" text-anchor="middle" fill="#222222">SCR-08 Set Location</text>
+<rect x="450.0" y="278.0" width="220" height="44" rx="5" fill="#f2f2f2" stroke="#222222" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="560" y="304.9" font-size="14" text-anchor="middle" fill="#222222">SCR-09 Possible Duplicates</text>
+<rect x="215.0" y="408.0" width="230" height="44" rx="5" fill="#f2f2f2" stroke="#222222" stroke-width="1.4"/>
+<text x="330" y="434.9" font-size="14" text-anchor="middle" fill="#222222">SCR-10 Report Submitted</text>
+</svg>
