@@ -47,7 +47,7 @@ decided: Firebase (ADR-0001). Pro-build state: [`BUILD-STATE.md`](BUILD-STATE.md
 
 - Follow the workflow in `CLAUDE.md`: plan → test → implement → review → verify → remember → improve.
 - PRD v1.2 and `docs/product/DECISION-REGISTER.md` are the source of truth; specs govern implementation; feature PRDs are kept aligned.
-- Feature PRD workflow: ECC `plan-prd` for the readable PRD, `/speckit-specify` for the spec in `specs/<ID>-<slug>/`; set `.specify/feature.json` to that folder; quotes are checked word for word against PRD v1.2 by a script (kept in the session scratchpad; rebuild if missing).
+- Feature PRD workflow: ECC `plan-prd` for the readable PRD, `/speckit-specify` for the spec in `specs/<ID>-<slug>/`; set `.specify/feature.json` to that folder; run `tools/prd_check/prd_check.py` (`coverage`, `drift <files>`, `index`) and its tests (`python3 -m unittest discover -s tools/prd_check`) before asking for approval.
 - Append to `docs/course/AI-USAGE-LOG.md` and `CHANGELOG.md` when work is done.
 - The default `test/widget_test.dart` breaks once `main.dart` is replaced; handle it in the first implementation step.
 - Reinstalling ECC for Codex may regenerate `AGENTS.md`; restore the pointer version if so.

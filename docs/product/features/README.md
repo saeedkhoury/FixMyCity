@@ -17,6 +17,17 @@ cross-cutting document (decisions D-136 to D-139 in the decision register).
 Requirements only: technical plans and tasks start after the technical-plan stage (backend:
 Firebase, ADR-0001; AI provider and libraries still open).
 
+## Checking
+
+`tools/prd_check/` checks this index and every feature document against PRD v1.2:
+
+```bash
+python3 tools/prd_check/prd_check.py coverage
+python3 tools/prd_check/prd_check.py drift docs/product/features/*/PRD.md specs/*/spec.md
+python3 tools/prd_check/prd_check.py index        # add --write to regenerate this file
+python3 -m unittest discover -s tools/prd_check
+```
+
 ## Features
 
 | ID | Feature | Priority | Owned FRs | Owned ACs | Folder |
@@ -94,6 +105,7 @@ Totals: 76 functional requirements and 168 acceptance criteria, each owned once.
 
 ## Known gaps carried from PRD v1.2
 
-- Features with requirements but no acceptance criteria in PRD v1.2: C-07, C-31, C-32, C-11, C-23, C-26, C-30. Their specifications
-  need acceptance scenarios written and approved by the team before they are planned; none are invented.
+- Features with requirements but no acceptance criteria in PRD v1.2: C-07, C-31, C-32, C-11, C-23, C-26, C-30.
+  Their specifications need acceptance scenarios written and approved by the team before
+  they are planned; none are invented.
 - C-32 (Liquid Glass) is defined by NFR-U4 only and owns no functional requirement.
