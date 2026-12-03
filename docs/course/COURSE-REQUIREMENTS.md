@@ -10,6 +10,7 @@ assignment text, or the professor.
 |---|---|---|
 | Course | Developing Smart Mobile Apps with AI | Team |
 | Instructor | Dr. Adnan Agbaria | Team |
+| PRD assignment | Given by Khalid Zoabi; PRD v1.2 submitted on Moodle before the 28 November 2026 deadline | Team (2026-12-03) |
 | Team | Two Software Engineering students | Team |
 | Technology | Flutter / Dart mobile application | Team |
 | Planning assumption | 13-week university course | Team |
