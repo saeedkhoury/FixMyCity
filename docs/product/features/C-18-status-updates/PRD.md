@@ -1,0 +1,207 @@
+# C-18 Operator status updates — Feature PRD
+
+| Item | Value |
+|---|---|
+| Feature | C-18 — Operator status updates with optional notes |
+| Priority | Must (MVP feature, PRD v1.2 Section 7.2) |
+| Owned requirements | FR-46, FR-47, FR-49, FR-50, FR-51 |
+| Owned acceptance criteria (D-137) | AC-16.1 to AC-16.4, AC-17.3, AC-18.1 to AC-18.4 (9) |
+| Referenced, owned elsewhere | FR-48 rejection reason (C-19); FR-58 history entry saved with the change, FR-59 and FR-60 (C-29); FR-36 "Updated" marker (C-10); FR-44 Operator report detail (C-17); FR-40 Withdraw (C-09, Should); FR-55 In Review to Duplicate (C-22, Should) |
+| Screens and wireframes | SCR-13 Operator Report Detail (WF-07), SCR-14 Update Status (WF-08) |
+| Lead | Saeed Khoury (Municipal Operator side: status updates and notes) — PRD Section 1 |
+| Specification | [`specs/C-18-status-updates/spec.md`](../../../../specs/C-18-status-updates/spec.md) — governs implementation |
+| Source of truth | [PRD v1.2](../../PRD.md) and the [decision register](../../DECISION-REGISTER.md); this document restates them for one feature and adds nothing new |
+| Status | DRAFT — requirements only; technical plan pending |
+
+## Problem
+
+Residents call back because they cannot see whether anything is happening (PRD Section 3). The
+Operator therefore records each step of handling as a status — Submitted, In Review, In Progress,
+Resolved or Rejected — optionally with a note the Resident reads. To keep the record trustworthy,
+only sensible transitions are allowed, final statuses cannot be reopened, two Operators can never
+overwrite each other's change, and Operators cannot delete reports or alter what the Resident
+wrote. C-18 delivers this controlled workflow.
+
+## Evidence
+
+- Assumption — needs validation via the end-to-end scenario at stage I-10. No interviews were held
+  (OQ-20); the need comes from PRD Section 3, DG-03 (report lifecycle) and stories US-16 to US-18.
+
+## Users
+
+- **Municipal Operator** — chooses the next status, optionally adds a note, and saves on Update
+  Status (SCR-14).
+- **Resident** — sees the new status, the note and an "Updated" marker (C-08, C-10); cannot change
+  status except Withdraw (C-09, Should).
+- **Not for:** Guests.
+
+## Hypothesis
+
+We believe **a controlled status workflow with optional notes and conflict protection** will **make
+every handling step visible and trustworthy** for **Residents and Operators**.
+We'll know we're right when **all nine owned acceptance criteria pass and 100% of Operator status
+changes are recorded in the history and visible to the owner with date and time (G-3)**.
+
+## Success metrics
+
+| Metric | Target | How measured | Source |
+|---|---|---|---|
+| Owned acceptance criteria passing | 9 of 9 | Acceptance tests | D-137 |
+| Status changes recorded and visible to the owner | 100% with date and time | Test after Operator changes | G-3 |
+| Disallowed transitions that are saved | 0 | Direct requests in tests (AC-16.4) | FR-46, NFR-S1 |
+| Concurrent changes that overwrite an earlier change | 0 | AC-18.1, AC-18.2 | FR-50 |
+
+## Functional requirements (owned)
+
+Quoted from PRD v1.2 Section 8.5. The wording of the PRD is authoritative.
+
+| ID | Requirement | Users |
+|---|---|---|
+| FR-46 | An Operator can change a report's status only along these transitions: Submitted to In Review; In Review to In Progress, Resolved or Rejected; In Progress to Resolved or Rejected. Any other change is refused. (In Review to Duplicate is added by FR-55.) | Operator |
+| FR-47 | With a status change the Operator can add a note of at most 500 characters, which the report's owner sees in the history. A note cannot be added without a status change. | Operator |
+| FR-49 | A report whose status is Resolved, Rejected, Duplicate or Withdrawn cannot be moved to any other status. | Both |
+| FR-50 | If a report has changed since the Operator opened it, the Operator's status change is refused; the Operator is told that the report has changed and is shown its current state before trying again. An earlier change is never overwritten. | Operator |
+| FR-51 | An Operator cannot delete a report and cannot change a report's photos or description. | Operator |
+
+**Referenced, owned elsewhere:** FR-48 (C-19) — the mandatory reason for Rejected on the same
+screen; FR-58 (C-29) — the history entry saved together with each change, and FR-59 and FR-60 —
+history integrity and server-side checks; FR-36 (C-10) — the owner's "Updated" marker; FR-44 (C-17)
+— the screen Update Status is opened from; FR-40 (C-09, Should) — the Resident's Withdraw; FR-55
+(C-22, Should) — In Review to Duplicate.
+
+## User stories and acceptance criteria
+
+Type: H = happy path, E = error, X = edge case. Criteria are quoted from PRD v1.2 Section 9.6.
+
+**US-16 — Move a report through its statuses** · FR-46, FR-47, FR-58 · SCR-13, SCR-14
+*As a Municipal Operator, I want to record each step of handling, so that the Resident can see
+progress.*
+
+| AC | Type | Given | When | Then | Owner |
+|---|:---:|---|---|---|---|
+| AC-16.1 | H | A report has the status Submitted | The Operator chooses In Review and saves | The status is In Review; the history has a new entry with the Operator as actor, Submitted as previous and In Review as new status, and the date and time; the owner sees In Review with an "Updated" marker | C-18 |
+| AC-16.2 | H | A report is In Review | The Operator chooses In Progress, adds a note of up to 500 characters and saves | The owner sees the note in the history | C-18 |
+| AC-16.3 | E | The Operator is writing a note | They type a 501st character | The character is not accepted | C-18 |
+| AC-16.4 | X | A report has the status Submitted | The Operator opens Update Status | Only In Review is offered; a request to move it directly to Resolved is refused and nothing is saved | C-18 |
+| AC-16.5 | — | Save fails part-way | — | (see C-29) | C-29 |
+
+**US-17 — Reject a report with a reason** · FR-48, FR-49 · SCR-14
+*As a Municipal Operator, I want to give a reason when I reject a report, so that the Resident
+understands the decision.*
+
+| AC | Type | Given | When | Then | Owner |
+|---|:---:|---|---|---|---|
+| AC-17.1, AC-17.2 | — | Rejection reason | — | (see C-19) | C-19 |
+| AC-17.3 | X | A report is Rejected | The Operator opens it | No status change is offered | C-18 |
+
+**US-18 — Not overwrite another Operator's change** · FR-49, FR-50 · SCR-13, SCR-14
+*As a Municipal Operator, I want to be stopped when a report has changed under me, so that two
+people never record conflicting steps.*
+
+| AC | Type | Given | When | Then | Owner |
+|---|:---:|---|---|---|---|
+| AC-18.1 | X | Two Operators have the same Submitted report open, and the first saves In Review | The second saves a status change | The second change is refused; the Operator is told the report has changed and sees its current state | C-18 |
+| AC-18.2 | X | A report was Resolved by one Operator while another had it open as In Progress | The other tries to save Rejected | The change is refused and the status stays Resolved | C-18 |
+| AC-18.3 | H | Two Operators have different reports open | Each saves an allowed status change | Both changes are saved, each with its own history entry | C-18 |
+| AC-18.4 | E | An Operator's change was refused because the report had changed | They review the current state and save an allowed change | The new change is saved; the earlier change by the other Operator is unchanged | C-18 |
+
+**Criteria owned elsewhere that also verify C-18:** AC-16.5 (a status change and its history entry
+saved together or not at all, C-29); AC-19.2 (a Resident's status-change request refused, C-29);
+AC-19.4 (an Operator's request to delete a report or change a photo or description refused, C-29 —
+verifies FR-51); AC-14.2 and AC-14.3 (the owner sees the history and the marker, C-08, C-10);
+AC-15.3 (opening without acting changes nothing, C-17).
+
+## Screens
+
+| Screen | C-18 content | Wireframe |
+|---|---|---|
+| SCR-13 Operator Report Detail | Update status, offered only while the status is not final (AC-17.3); no delete action and no way to change photos or description (FR-51) | WF-07 |
+| SCR-14 Update Status | Only the allowed next statuses (FR-46); an optional note with the count "N / 500"; Save and Cancel; the message that the report has changed, with its current state, when a conflict is detected (FR-50); error with Retry if saving fails (AC-16.5, C-29). Owned elsewhere: the reason field for Rejected (C-19) | WF-08 |
+
+## Data touched
+
+From PRD Section 11.1 and DG-05 (logical entities; no schema):
+
+- **Report:** status (one of Submitted, In Review, In Progress, Resolved, Rejected; Duplicate and
+  Withdrawn only with C-22 and C-09).
+- **Report History Entry:** the Operator as actor, previous and new status, the note, date and time,
+  saved together with the status (FR-58, NFR-R2; C-29).
+- Photos and description are never written by an Operator (FR-51).
+
+## Non-functional requirements that apply
+
+Owned by the cross-cutting document X-01 (D-139); listed here by reference.
+
+| Area | Requirements |
+|---|---|
+| Performance | NFR-P4, NFR-P5 (the owner sees the new status within 5 seconds of refreshing) |
+| Reliability | NFR-R2 (status and history entry saved together), NFR-R4 (15-second limit with Retry) |
+| Security | NFR-S1 (disallowed transitions and FR-51 actions refused where the data is held), NFR-S8 (notes of at most 500 characters checked where the data is held) |
+| Accessibility | NFR-A6 (status changes announced), NFR-A7, NFR-A8, NFR-A10 (focus in the Update Status dialog) |
+| Languages | FR-61 to FR-64 (C-28): status names in three languages; notes shown as written (FR-63) |
+
+## Edge cases (from the acceptance criteria and the requirements above)
+
+- Submitted offers only In Review; a direct request for Resolved is refused (AC-16.4).
+- A 501st note character is not accepted (AC-16.3); a note without a status change cannot be saved
+  (FR-47).
+- Final statuses (Resolved, Rejected, Duplicate, Withdrawn) offer no change (AC-17.3, FR-49).
+- Two Operators on the same report: the second save is refused and shows the current state
+  (AC-18.1, AC-18.2); after review an allowed change succeeds (AC-18.4).
+- Two Operators on different reports: both changes saved (AC-18.3).
+- The save fails part-way: neither status nor history changes (AC-16.5, C-29).
+- An Operator tries to delete a report or edit its photos or description by any means: refused
+  (FR-51, AC-19.4).
+
+## Scope
+
+**In scope (Must):** the allowed status transitions (FR-46), optional notes (FR-47), final statuses
+(FR-49), conflict protection between Operators (FR-50), and the limits on Operator actions (FR-51).
+
+**Out of scope**
+- The mandatory rejection reason — C-19 (FR-48).
+- History storage and atomic saving — C-29 (FR-58 to FR-60).
+- Withdraw by the Resident — C-09 (Should); Duplicate status — C-22 (Should).
+- Reopening a final report, assigning reports, deadlines — not in PRD v1.2 (no guaranteed response
+  time, PRD Section 7.5).
+
+## Dependencies
+
+- **C-17** (opens Update Status); **C-19** (reason on the same screen); **C-29** (history, atomic
+  save, server-side checks); **C-08**, **C-10** (the owner sees the change); **C-28** (three
+  languages and right-to-left).
+
+## Delivery milestones
+
+| # | Milestone | Outcome | Status | Plan |
+|---|---|---|---|---|
+| 1 | Allowed transitions | Update Status offers only the allowed next statuses; final statuses offer none; other changes are refused | pending | — |
+| 2 | Notes | An Operator adds an optional note of up to 500 characters that the owner sees | pending | — |
+| 3 | Conflict protection | A change to a report that changed meanwhile is refused and shows the current state | pending | — |
+
+## Open questions
+
+- None specific to C-18.
+
+## Risks
+
+| Risk | Likelihood | Impact | Mitigation |
+|---|---|---|---|
+| Two Operators record conflicting steps | Medium | High | FR-50 refusal with the current state; AC-18.1, AC-18.2 |
+| A disallowed transition is saved through a direct request | Low | High | Transitions enforced where the data is held (FR-60, NFR-S1); AC-16.4 |
+| A note contains wording that confuses or upsets the Resident | Low | Medium | Notes are optional and shown as written; team guidance for Operators during the demo |
+
+## Traceability
+
+| Item | Links |
+|---|---|
+| Goals | G-3 (follow-up is visible) |
+| Requirements | FR-46, FR-47, FR-49, FR-50, FR-51 (owned); FR-36, FR-40, FR-44, FR-48, FR-55, FR-58 to FR-60 (referenced) |
+| Stories | US-16 (shared with C-29), US-17 (shared with C-19), US-18 |
+| Acceptance criteria | AC-16.1 to AC-16.4, AC-17.3, AC-18.1 to AC-18.4 |
+| Screens / wireframes | SCR-13 / WF-07; SCR-14 / WF-08 |
+| Decisions | D-137 (criterion ownership) |
+| Open questions | — |
+
+---
+*Status: DRAFT — requirements only. Technical plan pending (`/speckit-plan` after stage 2).*
