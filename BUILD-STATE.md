@@ -3,8 +3,8 @@
 - Project type(s): App (Flutter, iOS and Android) + System (Firebase backend)
 - Track: Existing project (joined at stage 1)
 - Stage: 1 Product: feature PRDs and spec-kit specifications
-- Next step: Fdl reviews the groundwork PR and the C-01 PR; draft the next Must features (C-02 onwards) and X-01
-- Last updated: 2026-12-03
+- Next step: Fdl reviews PR #3 (groundwork), then the feature PRs #4 to #36; the team answers the open decisions below; then Codex + Claude review to 100/100 and the combined PDF
+- Last updated: 2026-12-07
 - Brief: [docs/company/00-brief.md](docs/company/00-brief.md)
 - Model policy: auto routing (haiku / sonnet / opus) · Fable: off
 - Main-session model: sonnet recommended for drafting
@@ -29,18 +29,22 @@
 
 ## Decisions
 - 2026-12-03: Feature PRDs for all 32 features, Must first; ECC feature PRD plus spec-kit spec per feature; the spec governs implementation; requirements only for now; English; Codex + Claude review to 100/100 and a combined PDF.
+- 2026-12-03: Operators may change their own display name (D-140).
+- 2026-12-07: Language switch on Sign In and Settings only, not Home (D-141); a Resident's own Withdraw adds no "Updated" marker (D-142); C-13 leads Saeed FR-65/67/70, Fdl FR-66/68/69 (D-143). D-141 and D-142 are built in the MVP demo (feat/mvp-demo, not committed).
 - 2026-12-03: Backend is Firebase (Authentication, Cloud Firestore, Cloud Storage, Cloud Functions); Blaze plan required, set up later by the team (ADR-0001, D-135).
 
 ## Backlog
 ### Now
-- [ ] Feature PRDs and specs for the 16 Must features
+- [ ] Fdl reviews and approves PR #3 and feature PRs #4 to #36; Saeed approves each merge
+- [ ] Team decisions raised by the PRs: MVP duplicate flow vs FR-22/FR-55 (C-12 #24, C-22 #29); MVP automatic priority vs FR-54 (C-21 #28); combined filters (C-16 #26); priority history entry (C-21); description-suggestion details (C-25 #30); NFR-U4 verification (C-32 #32)
+- [ ] Acceptance criteria to write when scheduled: C-07, C-31, C-32 (Should); C-11, C-23, C-26 (needs OQ-18), C-30 (needs NFR-C4/NFR-V6 revised)
 ### Next
-- [ ] Feature PRDs and specs for the 12 Should and 4 Could features
 - [ ] Codex + Claude review to 100/100; combined PDF
 ### Later
 - Stage 2: AI provider, libraries, technical plans (`/speckit-plan`), tasks
 ### Done
 - [x] PRD v1.2 submitted on Moodle (PR #1 merged 2026-11-27)
+- [x] Feature PRDs and specs for all 32 features and X-01, one PR each (#4 to #36), quotes checked against PRD v1.2 with tools/prd_check (2026-12-07)
 
 ## Services
 | Service | Status | Environments |
@@ -56,6 +60,9 @@
 |---|---|---|---|
 | 2026-12-03 | Kickoff brief, track and model policy | docs/company/00-brief.md | "approved" |
 | 2026-12-03 | Firebase as backend (Auth, Firestore, Storage, Functions; Blaze later by the team) | ADR-0001, D-135 | "the database we will use firebase add it also" |
+| 2026-12-03 | C-02 approved; D-140 (Operators may change their display name); v1.0 PDF restored | C-02 folders; register | "Approved — open the PR" · "Operators can too" · "Restore it" |
+| 2026-12-06 | Remaining features drafted, committed and opened as PRs without waiting for approval; review at the end | all feature PRs | "commit and open PR for my partner and then continue to the next feature without waiting for my approval" |
+| 2026-12-07 | D-141, D-142, D-143; update the MVP where necessary | register, C-10, C-13, C-28; MVP code (not committed) | "Confirm the following decisions" · "Sign In and Settings only" |
 | 2026-12-03 | C-01 pilot approved; commit, push and PR with Fdl as reviewer; groundwork as its own PR first; PR #2 retargeted to main | C-01 folders; groundwork files; PR #2 base | "Approved — open the PR" · "Own PR first, features stacked" · "Yes, retarget to main" |
 
 ## Model log
