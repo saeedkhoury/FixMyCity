@@ -4,10 +4,10 @@
 |---|---|
 | Feature | C-28 — English, Arabic and Hebrew with right-to-left support |
 | Priority | Must (MVP feature, PRD v1.2 Section 7.2) |
-| Owned requirements | FR-07, FR-61, FR-62, FR-63, FR-64 (FR-07 owned here by team decision D-138) |
+| Owned requirements | FR-07, FR-61, FR-62, FR-63, FR-64 (FR-07 owned here by team decision D-138; switch placement narrowed by D-141) |
 | Owned acceptance criteria (D-137) | AC-04.1 to AC-04.8 (8) |
 | Referenced, owned elsewhere | FR-06 profile and the stored preferred language (C-02); FR-65 Home for Guests (C-13); FR-02 Sign In (C-01); every Must-have screen of the other features |
-| Screens and wireframes | All Must-have screens; the language switch on SCR-17 Home (WF-10), SCR-01 Sign In (WF-01) and SCR-04 Settings (WF-14); right-to-left example SCR-06 in Arabic (WF-09) |
+| Screens and wireframes | All Must-have screens; the language switch on SCR-01 Sign In (WF-01) and SCR-04 Settings (WF-14), not on SCR-17 Home (D-141); right-to-left example SCR-06 in Arabic (WF-09) |
 | Lead | Both team members (translations and right-to-left layout) — PRD Section 1 |
 | Specification | [`specs/C-28-languages-rtl/spec.md`](../../../../specs/C-28-languages-rtl/spec.md) — governs implementation |
 | Source of truth | [PRD v1.2](../../PRD.md) and the [decision register](../../DECISION-REGISTER.md); this document restates them for one feature and adds nothing new |
@@ -62,8 +62,14 @@ Quoted from PRD v1.2 Sections 8.1 and 8.7. The wording of the PRD is authoritati
 | FR-64 | Numbers use the digits 0 to 9 in all three languages. Dates and times follow the format of the selected language. | All |
 
 **Referenced, owned elsewhere:** FR-06 (C-02) — the signed-in user's profile keeps the preferred
-language (PRD Section 11.1, D-138); FR-65 (C-13) and FR-02 (C-01) — Home and Sign In, where the
-switch also appears. Every other feature's screens must satisfy FR-61 to FR-64.
+language (PRD Section 11.1, D-138); FR-02 (C-01) — Sign In, where the switch also appears; FR-65 (C-13) — Home, which has
+no switch (D-141). Every other feature's screens must satisfy FR-61 to FR-64.
+
+**Team decision D-141 (2026-12-07):** the language switch is offered on **Sign In and Settings
+only**, not on Home. Both use one app-wide setting, so a change in either place applies to every
+screen at once. This narrows FR-07 as quoted above ("on Home, on Sign In and in Settings"); PRD
+v1.2 is not edited, and this document and the spec follow D-141. The first-launch default and the
+immediate change without signing out are unchanged.
 
 ## User stories and acceptance criteria
 
@@ -91,7 +97,7 @@ directions, X-01); AC-26.1 (descriptions in City Reports shown as written, C-13)
 
 | Screen | C-28 content | Wireframe |
 |---|---|---|
-| SCR-17 Home, SCR-01 Sign In, SCR-04 Settings | The language switch: English, Arabic, Hebrew; a change applies to every screen immediately, without signing out, and needs no connection | WF-10, WF-01, WF-14 |
+| SCR-01 Sign In, SCR-04 Settings | The language switch (D-141): English, Arabic, Hebrew; one app-wide setting, so a change in either place applies to every screen immediately, without signing out, and needs no connection | WF-01, WF-14 |
 | All Must-have screens | All labels, messages, errors, category and status names and the AI explanation in the selected language; in Arabic and Hebrew the layout, alignment, navigation order, back indicators and status history mirrored; photos, maps and the logo not mirrored; digits 0 to 9; dates and times in the selected language's format | WF-09 (SCR-06 in Arabic) |
 
 ## Data touched
@@ -142,23 +148,22 @@ digits, dates and times (FR-64).
 ## Dependencies
 
 - **All features with Must-have screens** (each provides its texts); **C-02** (preferred language in
-  the profile); **C-13**, **C-01** (Home and Sign In, where the switch appears); native-speaker
+  the profile); **C-01** (Sign In, where the switch appears); **C-13** (Home, without a switch); native-speaker
   review of the Arabic and Hebrew texts (team).
 
 ## Delivery milestones
 
 | # | Milestone | Outcome | Status | Plan |
 |---|---|---|---|---|
-| 1 | Language choice | Anyone chooses the language on Home, Sign In or Settings; first launch follows the device language | pending | — |
+| 1 | Language choice | Anyone chooses the language on Sign In or in Settings (D-141); first launch follows the device language | pending | — |
 | 2 | Complete translations | Every interface text on Must-have screens exists in the three languages (G-4) | pending | — |
 | 3 | Right-to-left and user text | Arabic and Hebrew are mirrored correctly; user text, digits and dates display correctly | pending | — |
 
 ## Open questions
 
-- [ ] **Language switch on Home and Sign In.** The MVP demonstration built on 3 December 2026
-  (branch `feat/mvp-demo`) shows the switch in Settings only, while FR-07 lists Home, Sign In and
-  Settings. It is listed as an open team decision in the `HANDOFF.md` of that branch (not yet committed). This spec follows FR-07 until
-  the team decides; a change would need a decision-register entry and an update here.
+- [x] **Where is the language switch?** Decided by the team on 2026-12-07 (D-141): on Sign In and
+  in Settings, not on Home, with one app-wide setting. The MVP demonstration (branch
+  `feat/mvp-demo`) was updated to match.
 - [ ] Who reviews the Arabic and Hebrew texts as native speakers before the MVP review?
 
 ## Risks
@@ -178,8 +183,8 @@ digits, dates and times (FR-64).
 | Stories | US-04 |
 | Acceptance criteria | AC-04.1 to AC-04.8 |
 | Screens / wireframes | All Must-have screens; WF-01, WF-09, WF-10, WF-14 |
-| Decisions | D-137 (criterion ownership), D-138 (FR-07 owned by C-28), DP-11 (portrait phones only) |
-| Open questions | Switch placement in the MVP demo (open team decision); native-speaker review |
+| Decisions | D-137 (criterion ownership), D-138 (FR-07 owned by C-28), D-141 (switch on Sign In and Settings only), DP-11 (portrait phones only) |
+| Open questions | Native-speaker review |
 
 ---
 *Status: DRAFT — requirements only. Technical plan pending (`/speckit-plan` after stage 2).*

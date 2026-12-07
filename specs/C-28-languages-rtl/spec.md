@@ -6,7 +6,7 @@
 
 **Status**: Draft
 
-**Input**: User description: "C-28 English, Arabic and Hebrew with right-to-left support for FixMyCity. Source of truth: PRD v1.2 FR-07 (owned here, D-138), FR-61 to FR-64 and the owned acceptance criteria AC-04.1 to AC-04.8 (D-137)."
+**Input**: User description: "C-28 English, Arabic and Hebrew with right-to-left support for FixMyCity. Source of truth: PRD v1.2 FR-07 (owned here, D-138; switch on Sign In and Settings only, D-141), FR-61 to FR-64 and the owned acceptance criteria AC-04.1 to AC-04.8 (D-137)."
 
 **Sources**: [PRD v1.2](../../docs/product/PRD.md) (authoritative) · [Feature PRD](../../docs/product/features/C-28-languages-rtl/PRD.md) (readable companion, kept aligned with this spec) · [Constitution](../../.specify/memory/constitution.md)
 
@@ -41,6 +41,7 @@ check digits, photos and the logo in Arabic; trigger a connection error in Hebre
 
 ### Edge Cases
 
+- Home shows no language switch; Sign In and Settings both change the same app-wide setting (D-141).
 - Mixed text (Hebrew with numbers or an English street name) keeps each part in its own reading direction (FR-63).
 - Maps are not mirrored (FR-62), once a map is built (C-07, C-31, Should).
 - Translated text 30 to 40% longer must not clip essential text at 320 pixels wide or at 200% text size (NFR-U3, NFR-U5, NFR-A4).
@@ -50,7 +51,8 @@ check digits, photos and the logo in Arabic; trigger a connection error in Hebre
 
 ### Functional Requirements
 
-Quoted from PRD v1.2 Sections 8.1 and 8.7 (owned by C-28; FR-07 by team decision D-138).
+Quoted from PRD v1.2 Sections 8.1 and 8.7 (owned by C-28; FR-07 by team decision D-138). FR-07 is
+narrowed by team decision D-141: the switch is on Sign In and in Settings only, not on Home.
 
 - **FR-07**: A user, including a Guest, can choose English, Arabic or Hebrew on Home, on Sign In and in Settings. The first launch uses the device language when it is one of the three, and English otherwise. A change applies to every screen immediately, without signing out.
 - **FR-61**: Every interface text (labels, messages, errors, category and status names, the AI explanation) is available in English, Arabic and Hebrew.
@@ -77,5 +79,5 @@ Quoted from PRD v1.2 Sections 8.1 and 8.7 (owned by C-28; FR-07 by team decision
 
 ## Assumptions
 
-- The language switch appears on Home, Sign In and Settings as FR-07 states. The MVP demonstration (branch `feat/mvp-demo`) shows it in Settings only; this is an open team decision, and this spec follows FR-07 until it is decided.
+- The language switch appears on Sign In and in Settings, not on Home, by team decision D-141 (2026-12-07), which narrows FR-07; PRD v1.2 is not edited. Both places change one app-wide setting.
 - Arabic and Hebrew texts are reviewed by native speakers before the MVP review.

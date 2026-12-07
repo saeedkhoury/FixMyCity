@@ -36,5 +36,6 @@
   criteria match PRD v1.2.
 - FR-07 is verified by AC-04.1, AC-04.2, AC-04.3, AC-04.7; FR-61 by AC-04.8 and the NFR-L1 check;
   FR-62 by AC-04.1, AC-04.6, AC-04.8; FR-63 by AC-04.4; FR-64 by AC-04.5.
-- One open team decision (not a PRD inconsistency): the MVP demo shows the language switch in
-  Settings only, while FR-07 lists Home, Sign In and Settings; the spec follows FR-07.
+- Team decision D-141 (2026-12-07): the language switch is on Sign In and in Settings only, not on
+  Home; FR-07 stays quoted verbatim and the deviation is stated next to it. Re-validated after the
+  change: all items pass.
