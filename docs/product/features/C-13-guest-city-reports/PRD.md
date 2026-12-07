@@ -6,9 +6,9 @@
 | Priority | Must (MVP feature, PRD v1.2 Section 7.2) |
 | Owned requirements | FR-65, FR-66, FR-67, FR-68, FR-69, FR-70 |
 | Owned acceptance criteria (D-137) | AC-25.1 to AC-25.7, AC-26.1 to AC-26.7, AC-27.1 to AC-27.6 (20) |
-| Referenced, owned elsewhere | FR-71 simulation notice and privacy contact (C-01); FR-01, FR-02 Create Account and Sign In (C-01); FR-07 language switch on Home (C-28); FR-17 submission refused without a street or area (C-03); FR-14 the position used for the address lookup (C-05); FR-15 typed location (C-06); FR-58 history entries and FR-60 server-side checks (C-29); FR-44 Operator report detail (C-17); FR-76 City Reports map (C-31, Should) |
+| Referenced, owned elsewhere | FR-71 simulation notice and privacy contact (C-01); FR-01, FR-02 Create Account and Sign In (C-01); FR-07 language switch on Sign In and in Settings, not on Home (C-28, D-141); FR-17 submission refused without a street or area (C-03); FR-14 the position used for the address lookup (C-05); FR-15 typed location (C-06); FR-58 history entries and FR-60 server-side checks (C-29); FR-44 Operator report detail (C-17); FR-76 City Reports map (C-31, Should) |
 | Screens and wireframes | SCR-17 Home (WF-10), SCR-18 City Reports (WF-11), SCR-06 New Report — street or area and public-fields notice (WF-03, WF-04), SCR-13 Operator Report Detail — Hide from City Reports (WF-07), SCR-05 My Reports and SCR-04 Settings for a Guest (WF-02, WF-14) |
-| Lead | Saeed Khoury (Guest Home and City Reports with hiding, FR-65, FR-67, FR-70; proposed, confirmed at stage I-1) and Fdl Abo Shaheen (sign-in hand-over and the report form, FR-66, FR-68, FR-69) — PRD Section 1 |
+| Lead | Saeed Khoury: FR-65, FR-67, FR-70 (Guest Home, City Reports, hiding). Fdl Abo Shaheen: FR-66, FR-68, FR-69 (sign-in hand-over, public street or area, public-fields notice). Confirmed by the team on 2026-12-07 (D-143); completes the proposal in PRD Section 1 |
 | Specification | [`specs/C-13-guest-city-reports/spec.md`](../../../../specs/C-13-guest-city-reports/spec.md) — governs implementation |
 | Source of truth | [PRD v1.2](../../PRD.md) and the [decision register](../../DECISION-REGISTER.md); this document restates them for one feature and adds nothing new |
 | Status | DRAFT — requirements only; technical plan pending |
@@ -73,7 +73,7 @@ Quoted from PRD v1.2 Section 8.8. The wording of the PRD is authoritative.
 
 **Referenced, owned elsewhere:** FR-71 (C-01) — the simulation notice on Home and the privacy
 contact in Settings; FR-01 and FR-02 (C-01) — Create Account and Sign In reached from FR-66; FR-07
-(C-28) — the language switch on Home and in Settings; FR-17 (C-03) — refusing submission while the
+(C-28) — the language switch on Sign In and in Settings, not on Home (D-141); FR-17 (C-03) — refusing submission while the
 street or area is missing; FR-14 (C-05) and FR-15 (C-06) — the position or typed location that
 FR-68 starts from; FR-58 and FR-60 (C-29) — history entries for hiding and showing, and server-side
 enforcement of FR-67 and FR-70; FR-44 (C-17) — the Operator report detail that holds the hide
@@ -126,14 +126,14 @@ person, so that City Reports does not harm anyone.*
 
 **Criteria owned elsewhere that also verify C-13:** AC-19.8 (City Reports data contains only the
 FR-67 fields, C-29); AC-07.5 (the street or area filled in from a detected position, C-05); AC-02.6
-(session end returns to Sign In, C-01); AC-04.1 and AC-04.2 (language choice on Home and Sign In,
+(session end returns to Sign In, C-01); AC-04.1 and AC-04.2 (first-launch language shown on Home,
 C-28); AC-20.2 (a withdrawn report leaves City Reports, C-09, Should).
 
 ## Screens
 
 | Screen | C-13 content | Wireframe |
 |---|---|---|
-| SCR-17 Home | The first screen for everyone not signed in as an Operator: how reporting works, the six categories, access to City Reports, New Report (sends a Guest to Sign In) and Sign In. Owned elsewhere: the simulation notice (C-01, FR-71) and the language switch (C-28) | WF-10 |
+| SCR-17 Home | The first screen for everyone not signed in as an Operator: how reporting works, the six categories, access to City Reports, New Report (sends a Guest to Sign In) and Sign In. Owned elsewhere: the simulation notice (C-01, FR-71). No language switch on Home (D-141): the language is chosen on Sign In or in Settings (C-28), and a first launch follows the device language | WF-10 |
 | SCR-18 City Reports | All Residents' reports, newest first, each with category, status, submission date, street or area and description only; Refresh; empty, loading and connection-error states; the next 20 reports load at the end of the list (NFR-P8). A tab for Guests and Residents, reached with back from Operator Reports. The map switch is Should-have (C-31) | WF-11 |
 | SCR-06 New Report — public parts | The public street or area (filled in from a position, or entered; no house number; correctable) and the notice of what will and will not be public, with the request not to include names, contact details or a house number | WF-03, WF-04 |
 | SCR-13 Operator Report Detail — visibility | Whether the report is public; Hide from City Reports with a reason of 1 to 500 characters, or Show in City Reports when hidden | WF-07 |
@@ -234,7 +234,7 @@ street or area (FR-68), the public-fields notice (FR-69) and Operator hiding and
 | Stories | US-25, US-26, US-27 |
 | Acceptance criteria | AC-25.1 to AC-25.7, AC-26.1 to AC-26.7, AC-27.1 to AC-27.6 |
 | Screens / wireframes | SCR-17 / WF-10; SCR-18 / WF-11; SCR-06 / WF-03, WF-04; SCR-13 / WF-07; SCR-05 / WF-02; SCR-04 / WF-14 |
-| Decisions | D-130 to D-133 (guest access, sign-in on New Report, public City Reports and its fields); D-137 (criterion ownership) |
+| Decisions | D-130 to D-133 (guest access, sign-in on New Report, public City Reports and its fields); D-137 (criterion ownership); D-141 (no language switch on Home); D-143 (leads) |
 | Open questions | EXT-10 provider (OQ-04 to OQ-07), OQ-10 |
 
 ---

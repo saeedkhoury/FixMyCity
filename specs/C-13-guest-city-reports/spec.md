@@ -93,6 +93,7 @@ telephone number and hide it.
 - City Reports with 500 reports shows the first 20 within 3 seconds and loads the next 20 at the end of the list (NFR-P8).
 - The returned City Reports data contains only the FR-67 fields (AC-19.8, owned by C-29).
 - Descriptions and street names are shown as written in every interface language (FR-63, owned by C-28).
+- Home has no language switch; a Guest chooses the language on Sign In or in Settings (D-141, owned by C-28).
 
 ## Requirements *(mandatory)*
 
