@@ -112,6 +112,8 @@ Owned by the cross-cutting document X-01 (D-139); listed here by reference.
   on any device, because the last-viewed time is stored with the report (PRD Section 11.1).
 - No connection: no marker or count is presented as current (NFR-C1).
 - With notifications refused or not built, the markers work unchanged (FR-41, C-11).
+- The Resident withdraws their own report (C-09, Should): no marker, because only Operator status
+  changes create one (D-142).
 
 ## Scope
 
@@ -137,10 +139,10 @@ and removing the marker when the report is opened (FR-36).
 
 ## Open questions
 
-- [ ] **Does a status change made by the Resident themself create a marker?** In PRD v1.2 the only
-  such change is Withdraw (FR-40, C-09, Should). FR-36 says "a report whose status has changed";
-  AC-14.3 covers only Operator changes. To be decided by the team before C-09 is built; no effect on
-  the Must scope.
+- [x] **Does a status change made by the Resident themself create a marker?** No — decided by the
+  team on 2026-12-07 (D-142): a Resident's own Withdraw (FR-40, C-09) does not create an "Updated"
+  marker; the marker is reserved for status changes made by an Operator. The MVP demonstration
+  (branch `feat/mvp-demo`) was updated to match.
 
 ## Risks
 
@@ -158,8 +160,8 @@ and removing the marker when the report is opened (FR-36).
 | Stories | US-14 (shared with C-08) |
 | Acceptance criteria | AC-14.3 |
 | Screens / wireframes | SCR-05 / WF-02; SCR-11 / WF-05 |
-| Decisions | D-137 (criterion ownership: AC-14.3 assigned to C-10) |
-| Open questions | Marker for the Resident's own Withdraw (team decision before C-09) |
+| Decisions | D-137 (criterion ownership: AC-14.3 assigned to C-10), D-142 (no marker for the Resident's own Withdraw) |
+| Open questions | — |
 
 ---
 *Status: DRAFT — requirements only. Technical plan pending (`/speckit-plan` after stage 2).*

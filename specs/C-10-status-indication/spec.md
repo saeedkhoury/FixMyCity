@@ -39,6 +39,7 @@ count is 1.
 - Notifications refused or not built: markers work unchanged (FR-41, owned by C-11, Could).
 - After an Operator saves In Review, the owner sees an "Updated" marker (AC-16.1, owned by C-18).
 - Changes other than a status change do not create a marker (FR-36 names status changes only).
+- The Resident's own Withdraw (C-09, Should) creates no marker; only Operator status changes do (D-142).
 
 ## Requirements *(mandatory)*
 
@@ -66,5 +67,5 @@ Quoted from PRD v1.2 Section 8.4 (owned by C-10).
 
 ## Assumptions
 
-- The marker reflects status changes made by Operators (AC-14.3). Whether the Resident's own Withdraw (C-09, Should) creates a marker is an open team question with no effect on the Must scope.
+- The marker reflects status changes made by Operators only (AC-14.3). A Resident's own Withdraw (C-09, Should) creates no marker (team decision D-142, 2026-12-07).
 - The last-viewed time is stored with the report, so the marker state is the same on every device (PRD Section 11.1).

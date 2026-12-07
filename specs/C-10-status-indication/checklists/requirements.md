@@ -34,5 +34,5 @@
 - Validation run 2026-12-06, one iteration, all items pass.
 - Verbatim check (`tools/prd_check/prd_check.py drift`): FR-36 and AC-14.3 match PRD v1.2.
 - FR-36 is fully verified by AC-14.3 (marker, count, removal on opening).
-- One open point (not a PRD inconsistency): whether the Resident's own Withdraw (C-09, Should)
-  creates a marker; recorded in the feature PRD's Open questions for a team decision before C-09.
+- Team decision D-142 (2026-12-07): a Resident's own Withdraw creates no marker; only Operator status
+  changes do. Re-validated after the change: all items pass.
