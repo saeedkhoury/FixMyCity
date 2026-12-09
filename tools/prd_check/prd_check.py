@@ -3,6 +3,7 @@
 Run from the repository root:
     python3 tools/prd_check/prd_check.py coverage          # every FR and criterion owned once
     python3 tools/prd_check/prd_check.py drift FILE...     # quoted FR/AC text matches PRD v1.2
+    python3 tools/prd_check/prd_check.py inventory         # each document quotes what it owns
     python3 tools/prd_check/prd_check.py index [--write]   # features index is up to date
 """
 
@@ -31,6 +32,10 @@ QUOTE_PATTERNS = (
         r"\d+\. \*\*(AC-\d\d\.\d+)\*\* — \*\*Given\*\* (.+?), \*\*When\*\* (.+?), \*\*Then\*\* (.+)$"
     )),
 )
+
+
+# A row that only points to another owner, e.g. "| AC-05.5 | X | — | — | (see C-04) | C-04 |".
+CROSS_REFERENCE_ROW = re.compile(r"\(see [CX]-\d\d\) \| [CX]-\d\d \|\s*$")
 
 
 def requirement_owners(prd: Prd) -> dict[str, list[str]]:
@@ -85,7 +90,7 @@ def drift(prd: Prd, paths: list[Path]) -> tuple[int, list[str]]:
             mismatches.append(f"{path}: file not found")
             continue
         for number, line in enumerate(Path(path).read_text(encoding="utf-8").splitlines(), 1):
-            if "(see " in line:
+            if CROSS_REFERENCE_ROW.search(line):
                 continue
             for kind, pattern in QUOTE_PATTERNS:
                 match = pattern.match(line)
@@ -100,6 +105,44 @@ def drift(prd: Prd, paths: list[Path]) -> tuple[int, list[str]]:
                     mismatches.append(f"{path}:{number}: {item} differs from PRD v1.2")
                 break
     return checked, mismatches
+
+
+def _feature_paths(root: Path, feature: str) -> list[Path]:
+    folder = f"{feature}-{SLUG[feature]}"
+    return [root / "docs/product/features" / folder / "PRD.md", root / "specs" / folder / "spec.md"]
+
+
+def present_features(prd: Prd, root: Path) -> list[str]:
+    """Features with at least one of their two documents in this tree (inventory reports the other)."""
+    return [f for f in [*prd.features, CROSS_CUTTING]
+            if any(path.is_file() for path in _feature_paths(root, f))]
+
+
+def inventory(prd: Prd, root: Path, only: list[str] | None = None) -> list[str]:
+    """Report missing documents and owned FRs or criteria that a feature's documents do not quote."""
+    fr_owner = {fr: o[0] for fr, o in requirement_owners(prd).items()}
+    ac_owner = criterion_owner(prd)
+    problems = []
+    for feature in only or [*prd.features, CROSS_CUTTING]:
+        owned = [fr for fr, o in fr_owner.items() if o == feature]
+        owned += [ac for ac, o in ac_owner.items() if o == feature]
+        for path in _feature_paths(root, feature):
+            if not path.is_file():
+                problems.append(f"{feature}: {path.relative_to(root)} is missing")
+                continue
+            quoted = set()
+            for line in path.read_text(encoding="utf-8").splitlines():
+                if CROSS_REFERENCE_ROW.search(line):
+                    continue
+                for _, pattern in QUOTE_PATTERNS:
+                    match = pattern.match(line)
+                    if match:
+                        quoted.add(match.group(1))
+                        break
+            missing = [item for item in owned if item not in quoted]
+            if missing:
+                problems.append(f"{feature}: {path.relative_to(root)} does not quote {', '.join(missing)}")
+    return problems
 
 
 def _ranges(ids: list[str]) -> str:
@@ -133,7 +176,7 @@ def render_index(prd: Prd) -> str:
     lines = [
         "# Feature PRDs and specifications", "",
         "One readable feature PRD and one spec-kit specification for each feature of PRD v1.2, plus one",
-        "cross-cutting document (decisions D-136 to D-139 in the decision register).", "",
+        "cross-cutting document (decisions D-136 to D-139 and later entries in the decision register).", "",
         "## How the documents relate", "",
         "1. **PRD v1.2** (`docs/product/PRD.md`, submitted) and the **decision register** are the source of truth.",
         "2. The **specification** (`specs/<ID>-<slug>/spec.md`) governs implementation.",
@@ -150,6 +193,7 @@ def render_index(prd: Prd) -> str:
         "```bash",
         "python3 tools/prd_check/prd_check.py coverage",
         "python3 tools/prd_check/prd_check.py drift docs/product/features/*/PRD.md specs/*/spec.md",
+        "python3 tools/prd_check/prd_check.py inventory",
         "python3 tools/prd_check/prd_check.py index        # add --write to regenerate this file",
         "python3 -m unittest discover -s tools/prd_check",
         "```", "",
@@ -173,7 +217,7 @@ def render_index(prd: Prd) -> str:
         lines.append(f"| {story.id} {story.title} | {story.priority} | {cell} |")
     without = [c for c in order if c != CROSS_CUTTING and not owned_ac[c]]
     lines += ["", "## Known gaps carried from PRD v1.2", "",
-              f"- Features with requirements but no acceptance criteria in PRD v1.2: {', '.join(without)}.",
+              f"- Features with no acceptance criteria in PRD v1.2: {', '.join(without)}.",
               "  Their specifications need acceptance scenarios written and approved by the team before",
               "  they are planned; none are invented.",
               "- C-32 (Liquid Glass) is defined by NFR-U4 only and owns no functional requirement."]
@@ -186,6 +230,7 @@ def main(argv: list[str]) -> int:
     commands.add_parser("coverage")
     drift_cmd = commands.add_parser("drift")
     drift_cmd.add_argument("files", nargs="+", type=Path)
+    commands.add_parser("inventory")
     index_cmd = commands.add_parser("index")
     index_cmd.add_argument("--write", action="store_true")
     args = parser.parse_args(argv)
@@ -200,6 +245,10 @@ def main(argv: list[str]) -> int:
         checked, mismatches = drift(prd, args.files)
         print("\n".join(mismatches + [f"{checked} quoted items checked, {len(mismatches)} mismatches"]))
         return 1 if mismatches or not checked else 0
+    if args.command == "inventory":
+        problems = inventory(prd, ROOT)
+        print("\n".join(problems) or "OK: every feature document quotes all the FRs and criteria it owns")
+        return 1 if problems else 0
     expected, index = render_index(prd), ROOT / INDEX_PATH
     if args.write:
         index.write_text(expected, encoding="utf-8")

@@ -1,7 +1,7 @@
 # Feature PRDs and specifications
 
 One readable feature PRD and one spec-kit specification for each feature of PRD v1.2, plus one
-cross-cutting document (decisions D-136 to D-139 in the decision register).
+cross-cutting document (decisions D-136 to D-139 and later entries in the decision register).
 
 ## How the documents relate
 
@@ -24,6 +24,7 @@ Firebase, ADR-0001; AI provider and libraries still open).
 ```bash
 python3 tools/prd_check/prd_check.py coverage
 python3 tools/prd_check/prd_check.py drift docs/product/features/*/PRD.md specs/*/spec.md
+python3 tools/prd_check/prd_check.py inventory
 python3 tools/prd_check/prd_check.py index        # add --write to regenerate this file
 python3 -m unittest discover -s tools/prd_check
 ```
@@ -105,7 +106,7 @@ Totals: 76 functional requirements and 168 acceptance criteria, each owned once.
 
 ## Known gaps carried from PRD v1.2
 
-- Features with requirements but no acceptance criteria in PRD v1.2: C-07, C-31, C-32, C-11, C-23, C-26, C-30.
+- Features with no acceptance criteria in PRD v1.2: C-07, C-31, C-32, C-11, C-23, C-26, C-30.
   Their specifications need acceptance scenarios written and approved by the team before
   they are planned; none are invented.
 - C-32 (Liquid Glass) is defined by NFR-U4 only and owns no functional requirement.

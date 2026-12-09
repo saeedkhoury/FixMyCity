@@ -58,6 +58,74 @@ class DriftTest(unittest.TestCase):
         self.assertEqual((checked, len(mismatches)), (1, 1))
 
 
+class DriftScopeTest(unittest.TestCase):
+    _write = DriftTest._write
+
+    def test_quote_containing_a_see_reference_is_still_checked(self):
+        prd = parse_prd(PRD)
+        changed = prd.requirements["FR-41"].text.replace("notification", "message", 1)
+        checked, mismatches = prd_check.drift(prd, [self._write(f"- **FR-41**: {changed} (see C-10)\n")])
+        self.assertEqual((checked, len(mismatches)), (1, 1))
+
+    def test_cross_reference_rows_are_not_counted(self):
+        row = "| AC-05.5 | X | — | — | (see C-04) | C-04 |\n"
+        self.assertEqual(prd_check.drift(parse_prd(PRD), [self._write(row)]), (0, []))
+
+
+class InventoryTest(unittest.TestCase):
+    def test_documents_on_this_branch_quote_everything_they_own(self):
+        # Feature documents live on their own branches until they are merged, so check the ones present.
+        prd = parse_prd(PRD)
+        present = prd_check.present_features(prd, ROOT)
+        if not present:
+            self.skipTest("no feature documents on this branch")
+        self.assertEqual(prd_check.inventory(prd, ROOT, only=present), [])
+
+    def _root_with(self, tmp, rel):
+        target = Path(tmp) / rel
+        target.parent.mkdir(parents=True)
+        target.write_text("# placeholder\n", encoding="utf-8")
+        return Path(tmp)
+
+    def test_feature_with_only_a_prd_is_selected_and_its_spec_reported(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = self._root_with(tmp, "docs/product/features/C-11-push-notifications/PRD.md")
+            prd = parse_prd(PRD)
+            self.assertEqual(prd_check.present_features(prd, root), ["C-11"])
+            problems = prd_check.inventory(prd, root, only=["C-11"])
+            self.assertTrue(any("spec.md is missing" in p for p in problems))
+
+    def test_feature_with_only_a_spec_is_selected_and_its_prd_reported(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = self._root_with(tmp, "specs/C-11-push-notifications/spec.md")
+            prd = parse_prd(PRD)
+            self.assertEqual(prd_check.present_features(prd, root), ["C-11"])
+            problems = prd_check.inventory(prd, root, only=["C-11"])
+            self.assertTrue(any("PRD.md is missing" in p for p in problems))
+
+    def test_missing_owned_quote_is_reported(self):
+        if not (ROOT / "specs/C-19-rejection-reason/spec.md").is_file():
+            self.skipTest("C-19 documents are not on this branch")
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for rel in ("docs/product/features/C-19-rejection-reason/PRD.md",
+                        "specs/C-19-rejection-reason/spec.md"):
+                target = root / rel
+                target.parent.mkdir(parents=True)
+                text = (ROOT / rel).read_text(encoding="utf-8")
+                if rel.startswith("specs"):
+                    text = "\n".join(l for l in text.splitlines() if not l.startswith("- **FR-48**"))
+                target.write_text(text, encoding="utf-8")
+            problems = prd_check.inventory(parse_prd(PRD), root, only=["C-19"])
+            self.assertEqual(len(problems), 1)
+            self.assertIn("FR-48", problems[0])
+
+    def test_missing_feature_folder_is_reported(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            problems = prd_check.inventory(parse_prd(PRD), Path(tmp), only=["C-11"])
+            self.assertEqual(len(problems), 2)
+
+
 class IndexTest(unittest.TestCase):
     def test_committed_index_is_up_to_date(self):
         expected = prd_check.render_index(parse_prd(PRD))
