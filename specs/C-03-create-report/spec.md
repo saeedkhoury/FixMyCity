@@ -61,8 +61,8 @@ three missing; add the missing photo and submit again.
 *PRD US-13.* A failed or unconfirmed submission keeps the form, says honestly whether the report was
 not submitted or could not be confirmed, and a retry never creates a second report.
 
-**Why this priority**: Mobile connections fail; a lost or doubled report breaks trust and Operator
-workload (NFR-R3, NFR-C2).
+**Why this priority**: US-13 asks that a failed submission keeps the Resident's work and never creates
+two reports (FR-19, FR-20, NFR-R3, NFR-C2).
 
 **Independent Test**: Submit with the connection off; press Submit twice quickly; force a stored
 submission whose confirmation is lost, then Retry; delay the response beyond 15 seconds; leave the
@@ -124,7 +124,7 @@ Quoted from PRD v1.2 Section 8.2 (owned by C-03).
 - **SC-003**: Median time from opening New Report to the confirmation is 90 seconds or less over 10 timed trials (G-1, NFR-U1).
 - **SC-004**: A report with one photo is confirmed within 10 seconds of pressing Submit, and one with three photos within 20 seconds (40 seconds at the NFR-P7 maximum), on the reference network (NFR-P2, NFR-P3).
 - **SC-005**: Zero duplicate reports or duplicate first history entries across repeated presses, retries and lost confirmations (NFR-R3).
-- **SC-006**: In 100% of scripted failure runs, the message matches the case — "not submitted" only when nothing was sent or the service refused, otherwise "could not confirm" — and the form keeps all data (FR-20).
+- **SC-006**: In 100% of scripted failure runs, the message matches the case — "not submitted" only when nothing was sent or the service refused, otherwise "could not confirm" — and the form keeps all data (FR-20). Runs where the sign-in session has ended are excluded: they follow FR-72 and AC-02.6 instead (Sign In opens and the message says the form content was lost).
 
 ## Assumptions
 
@@ -132,3 +132,4 @@ Quoted from PRD v1.2 Section 8.2 (owned by C-03).
 - The public street or area and the public-fields notice are part of the same form but are specified by C-13 (FR-68, FR-69); C-03 only refuses submission while the street or area is missing.
 - The first history entry's content follows FR-58 (C-29).
 - No offline drafts in this version (NFR-C4); offline drafts are C-30 (Could).
+- The photo-upload limits of NFR-R4 are open (OQ-13); how exactly-once submission is achieved technically is decided in the technical plan (OQ-24).

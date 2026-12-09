@@ -15,13 +15,14 @@
 
 ## Problem
 
-Today a resident who sees a broken streetlight or a pothole has to call the municipal hotline or
-write a free-text message, and the municipality often receives reports without a photo or an exact
-place (PRD Section 3). Incomplete reports cost Operators a call-back or are not acted on. C-03 is
-the single form in which a Resident creates one complete report — one to three photos, exactly one
-of six categories, one location and an optional description — and is told exactly what is missing
-before anything is sent. Because phones lose connection, C-03 also guarantees that a submission is
-never lost silently and never stored twice.
+PRD Section 3.1 describes residents who "must find the right channel for their local authority,
+describe the place and the defect in words", and call-centre staff who "receive reports whose
+location or nature is unclear". Section 3.3 states the need: a way to send a report "that is
+complete the first time", and reports that "arrive with a photo, a location and a category". C-03 is
+the one form in which a Resident creates such a report — one to three photos, exactly one of six
+categories, one location and an optional description — and is told what is missing before anything
+is sent (US-05, US-06). Because a connection can fail, C-03 also keeps the form and never creates a
+second report on retry (US-13).
 
 ## Evidence
 
@@ -218,6 +219,10 @@ reports (FR-17), storing a submitted report with its first history entry and the
   real photos? (Affects AC-05.6.)
 - [ ] The 15-second limit of NFR-R4 and the time targets NFR-P2 and NFR-P3 are *provisional*;
   they are confirmed by timed runs before the MVP review.
+- [ ] OQ-13 — Are the photo-upload limits of NFR-R4 (30 seconds without progress, 120 seconds in
+  total) confirmed by tests with real photos and networks?
+- [ ] OQ-24 — Technical design questions that affect exactly-once submission (FR-19), such as how a
+  report is identified before it is submitted; answered in the technical plan.
 
 ## Risks
 
@@ -232,13 +237,13 @@ reports (FR-17), storing a submitted report with its first history entry and the
 
 | Item | Links |
 |---|---|
-| Goals | G-1 (a report takes 90 seconds or less), G-2 (reports arrive complete), G-7, G-8 |
+| Goals | G-1, G-2, G-7, G-8 (PRD v1.2 Appendix A; G-7 and G-8 through the reporting flow) |
 | Requirements | FR-09, FR-13, FR-16 to FR-20 (owned); FR-10 to FR-12, FR-14, FR-15, FR-22 to FR-33, FR-58, FR-68, FR-69, FR-72 (referenced) |
 | Stories | US-05 (shared with C-04), US-06 (shared with C-06), US-13 |
 | Acceptance criteria | AC-05.1 to AC-05.4, AC-05.6, AC-06.1, AC-06.2, AC-06.4, AC-06.5, AC-13.1 to AC-13.7 |
 | Screens / wireframes | SCR-06 / WF-03, WF-04, WF-09; SCR-10 / WF-17 |
 | Decisions | D-137 (criterion ownership), DP-06 (warning before leaving) |
-| Open questions | OQ-11 |
+| Open questions | OQ-11, OQ-13, OQ-24; 1 open team question without a PRD number (listed under Open questions) |
 
 ---
 *Status: DRAFT — requirements only. Technical plan pending (`/speckit-plan` after stage 2).*
