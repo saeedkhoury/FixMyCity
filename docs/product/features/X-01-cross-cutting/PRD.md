@@ -3,7 +3,7 @@
 | Item | Value |
 |---|---|
 | Feature | X-01 — Cross-cutting: accessibility (US-24) and the non-functional requirements of PRD Section 13 |
-| Priority | Must (applies to every feature; NFR-U4 is Should and belongs with C-32) |
+| Priority | Must (applies to every feature; NFR-U4 is Should: owned by X-01 under D-139 and delivered by C-32) |
 | Owned requirements | All 59 non-functional requirements of PRD Section 13 (NFR-P1 to NFR-P8, NFR-R1 to NFR-R5, NFR-C1 to NFR-C5, NFR-S1 to NFR-S9, NFR-V1 to NFR-V9, NFR-A1 to NFR-A13, NFR-U1 to NFR-U7, NFR-L1, NFR-Q1, NFR-Q2); no functional requirement (team decision D-139) |
 | Owned acceptance criteria (D-137) | AC-24.1 to AC-24.6 (6) |
 | Referenced, owned elsewhere | Every feature PRD lists the NFRs that apply to it and references this document |
@@ -15,12 +15,10 @@
 
 ## Problem
 
-Some qualities cannot belong to one feature: how fast screens respond, what happens on a weak
-connection, how data is protected, what stays private, whether people with large text or a screen
-reader can use the application, and how the work is tested. If each feature restated them, they
-would drift apart. X-01 holds them in one place — the 59 non-functional requirements of PRD
-Section 13 and the accessibility story US-24 — so every feature points to the same targets and the
-team verifies them once, consistently.
+Some qualities apply to every feature: response times, behaviour on a weak connection, security,
+privacy, accessibility, languages and testing. PRD Section 13 defines them as 59 non-functional
+requirements, and US-24 covers accessibility. X-01 holds them in one place (D-139), so every
+feature refers to the same targets.
 
 ## Evidence
 
@@ -208,9 +206,8 @@ working, so that I can report like anyone else.*
 | AC-24.5 | X | Colours cannot be distinguished | A status, warning or error is shown | It is identified by text or an icon with a label, not by colour alone | X-01 |
 | AC-24.6 | E | A screen reader is on | A submission fails | The error message is announced, says what happened and how to correct it, and Retry can be reached (NFR-A6, NFR-A8) | X-01 |
 
-**Criteria owned elsewhere that also verify X-01:** AC-13.2, AC-13.3 (NFR-R3, C-03); AC-16.5
-(NFR-R2, C-29); AC-19.1 to AC-19.8 (NFR-S1, NFR-V8, C-29); AC-09.6 (NFR-V2, C-24); AC-11.3 (NFR-S4,
-C-24); AC-14.5 and AC-15.6 (NFR-C1, C-08, C-15); AC-13.5 (NFR-C4, C-03).
+**Criteria owned elsewhere that also verify X-01** (taken from the "How it is verified" column of
+PRD Section 13): NFR-R2: AC-16.5 (C-29); NFR-R3: AC-13.2, AC-13.3 (C-03); NFR-C1: AC-14.5, AC-15.6 (C-08, C-15); NFR-C2: AC-13.1, AC-13.2, AC-13.3, AC-13.4, AC-13.7, AC-02.6 (C-01, C-03); NFR-C4: AC-13.5 (C-03); NFR-C5: AC-11.5 (C-24); NFR-S1 (criteria named in its requirement text): AC-19.1 to AC-19.7 (C-29), AC-27.4 (C-13), AC-28.4 (C-27); NFR-S2: AC-19.3 (C-29); NFR-S4: AC-11.3, AC-23.2, AC-28.3 (C-24, C-25, C-27); NFR-S5: AC-19.5 (C-29); NFR-V2: AC-09.6 (C-24); NFR-V3: AC-15.2 (C-17); NFR-V4: AC-09.3, AC-09.4, AC-28.5, AC-28.8 (C-24, C-27); NFR-V7: AC-01.7, AC-01.8 (C-01); NFR-V8: AC-19.8 (C-29).
 
 ## Screens
 
@@ -264,6 +261,10 @@ C-24); AC-14.5 and AC-15.6 (NFR-C1, C-08, C-15); AC-13.5 (NFR-C4, C-03).
 
 - [ ] OQ-23 — Are physical Android and iOS devices available for testing?
 - [ ] OQ-11 — Photo formats and confirmation of the NFR-P7 limits.
+- [ ] OQ-13 — Are the photo-upload limits of NFR-R4 (30 seconds without progress, 120 seconds in
+  total) confirmed by tests with real photos and networks?
+- [ ] OQ-09 — Must faces, number plates or similar details be hidden before a photo is sent for
+  analysis or stored? (Relates to the privacy scope of NFR-V1 and NFR-V2.)
 - [ ] OQ-24 — Whether 20 analyses per day (NFR-S9) suits the chosen AI service.
 - [ ] OQ-05 — Whether the AI service's terms satisfy NFR-V5.
 
@@ -286,7 +287,7 @@ C-24); AC-14.5 and AC-15.6 (NFR-C1, C-08, C-15); AC-13.5 (NFR-C4, C-03).
 | Acceptance criteria | AC-24.1 to AC-24.6 |
 | Screens / wireframes | All Must-have screens |
 | Decisions | D-137 (criterion ownership), D-139 (X-01 owns US-24 and the NFRs), DP-08 (protected in transit), DP-11 (portrait phones), DP-12 (retention) |
-| Open questions | OQ-05, OQ-11, OQ-23, OQ-24 |
+| Open questions | OQ-05, OQ-09, OQ-11, OQ-13, OQ-23, OQ-24 |
 
 ---
 *Status: DRAFT — requirements only. Technical plan pending (`/speckit-plan` after stage 2).*
