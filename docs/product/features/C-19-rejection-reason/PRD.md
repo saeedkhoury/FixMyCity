@@ -15,10 +15,9 @@
 
 ## Problem
 
-A rejection without an explanation leaves the Resident confused and likely to report again or to
-call the municipality (PRD Section 3). Rejected is also a final status (FR-49), so the Resident has
-no other chance to learn why. C-19 requires the Operator to give a reason of 1 to 500 characters
-whenever a report is rejected, and shows that reason to the report's owner in the history.
+US-17 asks the Operator to give a reason when rejecting "so that the Resident understands the
+decision". Rejected is a final status (FR-49). C-19 requires a reason of 1 to 500 characters and
+shows it to the report's owner in the history (FR-48).
 
 ## Evidence
 
@@ -138,13 +137,13 @@ Owned by the cross-cutting document X-01 (D-139); listed here by reference.
 
 | Risk | Likelihood | Impact | Mitigation |
 |---|---|---|---|
-| Reasons are too short to help the Resident | Medium | Low | Team guidance for Operators in the demonstration; the field allows up to 500 characters |
+| Reasons are too short to help the Resident | Medium | Low | The field allows up to 500 characters (FR-48); PRD v1.2 sets no minimum quality, so the remaining risk is accepted |
 
 ## Traceability
 
 | Item | Links |
 |---|---|
-| Goals | G-3 |
+| Goals | G-3 (PRD v1.2 Appendix A) |
 | Requirements | FR-48 (owned); FR-35, FR-46, FR-49, FR-55, FR-58, FR-67 (referenced) |
 | Stories | US-17 (shared with C-18) |
 | Acceptance criteria | AC-17.1, AC-17.2 |

@@ -33,6 +33,8 @@
 
 - Validation run 2026-12-06, one iteration, all items pass.
 - Verbatim check (`tools/prd_check/prd_check.py drift`): FR-48, AC-17.1 and AC-17.2 match PRD v1.2.
-- FR-48 is fully verified by AC-17.1 (reason stored and visible to the owner) and AC-17.2 (empty or
-  blank refused); the 500-character limit by the NFR-S8 server-side check.
+- FR-48 is verified by AC-17.1 (reason stored and visible to the owner) and AC-17.2 (empty or
+  blank refused). Coverage gaps recorded honestly: the 500-character limit and rejection from In
+  Progress have no criterion of their own in PRD v1.2; they are checked through NFR-S8 and the FR-46
+  transitions, with tests derived from FR-48 at planning.
 - No inconsistency inside PRD v1.2 was found for this feature.
