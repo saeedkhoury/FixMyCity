@@ -15,10 +15,10 @@
 
 ## Problem
 
-Reports that arrive by telephone and free-text messages are scattered, so an Operator cannot see
-what is waiting (PRD Section 3). C-15 gives the (simulated) municipal Operator one list with the
-reports of all residents, newest first, each with category, status, submission date and location,
-so they can decide what to handle next. It is the Operator's home screen after sign-in.
+PRD Section 3.1 says call-centre staff "receive reports whose location or nature is unclear, and must
+record them, route them and follow them up". US-15 asks to see all reports "so that I can decide what
+to handle". C-15 gives the (simulated) municipal Operator one list with the reports of all residents,
+newest first, each with category, status, submission date and location (FR-43).
 
 ## Evidence
 
@@ -45,7 +45,7 @@ We'll know we're right when **all three owned acceptance criteria pass and the l
 |---|---|---|---|
 | Owned acceptance criteria passing | 3 of 3 | Acceptance tests | D-137 |
 | First page of the list | First 20 reports within 3 seconds, next 20 at the end of the list, for 500 reports | Timed runs with seeded data | NFR-P8 |
-| List requests by non-Operators that succeed | 0 | Authorisation tests (C-29) | FR-60, NFR-S1 |
+| List requests by non-Operators that succeed | 0 | Authorisation tests (C-29) | FR-60; NFR-S1 through AC-19.1 |
 
 ## Functional requirements (owned)
 
@@ -154,7 +154,7 @@ submission date and location, and its empty and error states (FR-43).
 
 | Item | Links |
 |---|---|
-| Goals | G-3 |
+| Goals | G-3 (PRD v1.2 Appendix A) |
 | Requirements | FR-43 (owned); FR-02, FR-44, FR-45, FR-52, FR-54, FR-56, FR-60 (referenced) |
 | Stories | US-15 (shared with C-17) |
 | Acceptance criteria | AC-15.1, AC-15.5, AC-15.6 |

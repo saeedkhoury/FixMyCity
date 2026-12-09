@@ -61,7 +61,7 @@ Quoted from PRD v1.2 Section 8.5 (owned by C-15).
 
 - **SC-001**: All three owned acceptance criteria pass.
 - **SC-002**: The first 20 of 500 reports appear within 3 seconds of opening (NFR-P8).
-- **SC-003**: 0 list requests from non-Operator accounts succeed in authorisation tests (FR-60, NFR-S1).
+- **SC-003**: 0 list requests from non-Operator accounts succeed in authorisation tests (FR-60; NFR-S1 through AC-19.1, since the list contains other residents' reports).
 
 ## Assumptions
 
