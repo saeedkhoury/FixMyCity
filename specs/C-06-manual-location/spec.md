@@ -35,8 +35,8 @@ area, and submit.
 *PRD US-07 (C-06 part).* A Resident who judges the detected position wrong types the location; the
 text is stored and shown as text, and Operators see no coordinates for a typed-only report.
 
-**Why this priority**: A wrong location sends a crew to the wrong place; typed text must never look
-like a verified address.
+**Why this priority**: PRD Section 3.1 names reports whose location is unclear as a problem for
+municipal staff; typed text must never be presented as coordinates or a verified address (FR-15).
 
 **Independent Test**: With a detected position, choose Enter manually and type a location; submit a
 typed-only report and open it as an Operator.

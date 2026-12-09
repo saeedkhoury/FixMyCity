@@ -15,12 +15,11 @@
 
 ## Problem
 
-Some Residents do not want to share their device's position, some devices find no position, and
-sometimes the detected position is wrong (PRD Section 12). Without another way to say where the
-issue is, these Residents could not report at all. C-06 lets a Resident type the location — a
-street, an address, a landmark or a named public place — instead of, or in addition to, the
-detected position, without granting location access. Because typed text is not verified, it is
-always stored and shown as text, never presented as coordinates or a verified address.
+A Resident may refuse location access, no position may be found, or the detected position may be
+wrong (PRD Section 12; AC-07.1 to AC-07.3). US-07 asks to type the location "so that I can report
+without sharing my device's position or when it cannot be found". C-06 lets a Resident type a street,
+an address, a landmark or a named public place, and keeps typed text as text, never presented as
+coordinates or a verified address (FR-15).
 
 ## Evidence
 
@@ -166,20 +165,20 @@ without location access; refusing empty or blank text; storing and showing typed
 
 | Risk | Likelihood | Impact | Mitigation |
 |---|---|---|---|
-| Typed locations are too vague for an Operator to find the place | Medium | Medium | Guidance names street, address, landmark or public place (FR-15); Operators can ask through status notes (C-18) |
+| Typed locations are too vague for an Operator to find the place | Medium | Medium | Guidance names street, address, landmark or public place (FR-15). PRD v1.2 has no channel for an Operator to ask the Resident (chat is Won't, Section 7.5), so the remaining risk is accepted |
 | Typed text is mistaken for a verified address | Low | Medium | Shown as typed text only, never as coordinates or a verified address (FR-15, AC-07.4) |
 
 ## Traceability
 
 | Item | Links |
 |---|---|
-| Goals | G-1, G-2 |
+| Goals | G-1, G-2 (PRD v1.2 Appendix A) |
 | Requirements | FR-15 (owned); FR-14, FR-17, FR-21, FR-44, FR-68 (referenced) |
 | Stories | US-06 (shared with C-03), US-07 (shared with C-05) |
 | Acceptance criteria | AC-06.3, AC-07.1, AC-07.3, AC-07.4 |
 | Screens / wireframes | SCR-06 / WF-03, WF-04; SCR-08 / WF-16 |
 | Decisions | D-137 (criterion ownership) |
-| Open questions | — |
+| Open questions | OQ-10 |
 
 ---
 *Status: DRAFT — requirements only. Technical plan pending (`/speckit-plan` after stage 2).*
