@@ -49,7 +49,7 @@ Quoted from PRD v1.2 Section 8.4 (owned by C-10).
 
 - **FR-36**: A report whose status has changed since the Resident last opened it carries an "Updated" marker in My Reports, and the My Reports navigation item shows the number of such reports. Opening a report removes its marker.
 
-**Referenced, owned by other features**: FR-34, FR-35, FR-37 (C-08), FR-46 to FR-51 (C-18), FR-58 (C-29), FR-41 (C-11, Could), FR-61 to FR-64 (C-28).
+**Referenced, owned by other features**: FR-34, FR-35, FR-37 (C-08), FR-46, FR-47, FR-49 to FR-51 (C-18), FR-48 (C-19), FR-58 (C-29), FR-41 (C-11, Could), FR-61 to FR-64 (C-28).
 
 **Non-functional requirements that apply** (owned by X-01, D-139): NFR-P5, NFR-C1, NFR-A5, NFR-A6, NFR-A7.
 
@@ -63,7 +63,7 @@ Quoted from PRD v1.2 Section 8.4 (owned by C-10).
 
 - **SC-001**: AC-14.3 passes.
 - **SC-002**: 100% of Operator status changes are marked for the owner until the owner opens the report.
-- **SC-003**: The marker and count appear within 5 seconds of opening or refreshing My Reports after a change (NFR-P5).
+- **SC-003**: The latest status is visible within 5 seconds of opening or refreshing My Reports after a change (NFR-P5); the marker and count, which derive from that status, are checked in the same timed runs.
 
 ## Assumptions
 

@@ -6,7 +6,7 @@
 | Priority | Must (MVP feature, PRD v1.2 Section 7.2) |
 | Owned requirements | FR-36 |
 | Owned acceptance criteria (D-137) | AC-14.3 (1) |
-| Referenced, owned elsewhere | FR-34, FR-35, FR-37 My Reports and Report Detail (C-08); FR-46 to FR-51 status changes (C-18); FR-41 push notifications (C-11, Could) |
+| Referenced, owned elsewhere | FR-34, FR-35, FR-37 My Reports and Report Detail (C-08); FR-46, FR-47, FR-49 to FR-51 status changes (C-18) and FR-48 rejection reason (C-19); FR-41 push notifications (C-11, Could) |
 | Screens and wireframes | SCR-05 My Reports and the My Reports navigation item (WF-02); SCR-11 Report Detail (WF-05) |
 | Lead | Fdl Abo Shaheen (Resident side: status tracking) — PRD Section 1 |
 | Specification | [`specs/C-10-status-indication/spec.md`](../../../../specs/C-10-status-indication/spec.md) — governs implementation |
@@ -15,11 +15,10 @@
 
 ## Problem
 
-A Resident with several reports cannot tell which of them an Operator has acted on without opening
-each one. Push notifications are only a Could-have (C-11) and need a permission many people refuse.
-C-10 marks every report whose status changed since the Resident last opened it with "Updated", and
-shows the number of such reports on the My Reports navigation item, so the Resident sees at a glance
-that something happened (G-3). Opening a report removes its marker.
+A Resident follows several reports in My Reports (C-08). FR-36 marks every report whose status has
+changed since the Resident last opened it with "Updated" and shows the number of such reports on the
+My Reports navigation item, so that changes are visible inside the application; push notifications
+are only a Could-have (C-11, FR-41). Opening a report removes its marker.
 
 ## Evidence
 
@@ -55,7 +54,7 @@ Quoted from PRD v1.2 Section 8.4. The wording of the PRD is authoritative.
 | FR-36 | A report whose status has changed since the Resident last opened it carries an "Updated" marker in My Reports, and the My Reports navigation item shows the number of such reports. Opening a report removes its marker. | Resident |
 
 **Referenced, owned elsewhere:** FR-34, FR-35 and FR-37 (C-08) — the list and detail on which the
-marker appears and the stored status shown on opening or refreshing; FR-46 to FR-51 (C-18) — the
+marker appears and the stored status shown on opening or refreshing; FR-46, FR-47, FR-49 to FR-51 (C-18), FR-48 (C-19) — the
 status changes that create markers; FR-41 (C-11, Could) — notifications, which do not replace the
 markers.
 
@@ -81,7 +80,7 @@ technology, X-01).
 | Screen | C-10 content | Wireframe |
 |---|---|---|
 | SCR-05 My Reports | An "Updated" marker on each report whose status changed since the Resident last opened it — a text label with an icon, never colour alone (NFR-A7) | WF-02 |
-| Bottom navigation — My Reports item | The number of reports that carry the marker; no number when there are none | WF-02 |
+| Bottom navigation — My Reports item | The number of reports that carry the marker (FR-36). What is shown when the number is zero is not stated in PRD v1.2 or WF-02; it is a design decision for planning | WF-02 |
 | SCR-11 Report Detail | Opening the report removes its marker and lowers the count by one | WF-05 |
 
 ## Data touched
@@ -141,8 +140,7 @@ and removing the marker when the report is opened (FR-36).
 
 - [x] **Does a status change made by the Resident themself create a marker?** No — decided by the
   team on 2026-12-07 (D-142): a Resident's own Withdraw (FR-40, C-09) does not create an "Updated"
-  marker; the marker is reserved for status changes made by an Operator. The MVP demonstration
-  (branch `feat/mvp-demo`) was updated to match.
+  marker; the marker is reserved for status changes made by an Operator.
 
 ## Risks
 
@@ -155,7 +153,7 @@ and removing the marker when the report is opened (FR-36).
 
 | Item | Links |
 |---|---|
-| Goals | G-3 (follow-up is visible) |
+| Goals | G-3 (PRD v1.2 Appendix A) |
 | Requirements | FR-36 (owned); FR-34, FR-35, FR-37, FR-41, FR-46 to FR-51 (referenced) |
 | Stories | US-14 (shared with C-08) |
 | Acceptance criteria | AC-14.3 |
