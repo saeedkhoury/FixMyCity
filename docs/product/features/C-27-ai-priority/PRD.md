@@ -15,11 +15,11 @@
 
 ## Problem
 
-Operators see many reports and must notice the urgent ones early. An AI looking at the first photo
-can suggest whether an issue looks Low, Medium or High priority. But the suggestion uses the
-Resident's photo for a second purpose, so it must respect the Resident's consent — checked at
-submission and again just before the photo is sent (DP-15). And it must never decide: it is shown
-only to Operators, separately from the priority they set themselves (C-21).
+US-28 asks the application to suggest how urgent a report is "so that I notice the most urgent
+reports first, while I still decide the priority". FR-73 uses the report's first photo for this
+second purpose only with the Resident's consent, checked at submission and again just before the
+photo is sent (DP-15), and shows the suggestion only to Operators, apart from the priority they set
+(C-21).
 
 ## Evidence
 
@@ -124,7 +124,8 @@ Owned by the cross-cutting document X-01 (D-139); listed here by reference.
 
 ## Dependencies
 
-- **C-24** (consent, relay, data rules), **C-21** (Operator priority), **C-09** (photo
+- **C-03** (the analysis runs after the report is stored), **C-17** (the Operator report detail
+  shows the suggestion), **C-24** (consent, relay, data rules), **C-21** (Operator priority), **C-09** (photo
   replacement), **C-29** (checks). Built only after the MVP works.
 
 ## Delivery milestones
@@ -150,13 +151,13 @@ Owned by the cross-cutting document X-01 (D-139); listed here by reference.
 
 | Item | Links |
 |---|---|
-| Goals | G-3 |
+| Goals | None in PRD v1.2 (Appendix A lists no goal for this feature) |
 | Requirements | FR-73 (owned); FR-08, FR-23, FR-31, FR-39, FR-54, FR-60, FR-67 (referenced) |
 | Stories | US-28 |
 | Acceptance criteria | AC-28.1 to AC-28.8 |
 | Screens / wireframes | SCR-13 / WF-07 |
 | Decisions | D-137, DP-13 (Should, Operator decides), DP-15 (double consent) |
-| Open questions | OQ-26; OQ-05, OQ-06, OQ-24 |
+| Open questions | OQ-05, OQ-06, OQ-24, OQ-26 |
 
 ---
 *Status: DRAFT — requirements only. Technical plan pending (`/speckit-plan` after stage 2).*
