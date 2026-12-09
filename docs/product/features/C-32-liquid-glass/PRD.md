@@ -6,7 +6,7 @@
 | Priority | Should (PRD v1.2 Section 7.3; D-084) |
 | Owned requirements | No functional requirement. Its requirement is NFR-U4 (*Should*), which is held in the cross-cutting document X-01 with the other NFRs (D-139) and delivered by this feature |
 | Owned acceptance criteria (D-137) | None — PRD v1.2 has no story or acceptance criteria for C-32 (Appendix A: "None yet"); NFR-U4 is verified by design review |
-| Referenced, owned elsewhere | NFR-A1, NFR-A2 contrast, NFR-A12 reduced motion, NFR-A13 reduced transparency, NFR-P4 feedback time (X-01); FR-62 right-to-left (C-28) |
+| Referenced, owned elsewhere | NFR-A1, NFR-A2 contrast, NFR-A12 reduced motion, NFR-A13 reduced transparency, NFR-A7 not by colour alone, NFR-P4 feedback time (X-01); FR-62 right-to-left (C-28) |
 | Screens and wireframes | All screens — navigation bars, sheets and the New Report action only |
 | Lead | Both team members (design and testing) — PRD Section 1 |
 | Specification | [`specs/C-32-liquid-glass/spec.md`](../../../../specs/C-32-liquid-glass/spec.md) — governs implementation |
@@ -15,11 +15,11 @@
 
 ## Problem
 
-The team wants FixMyCity to feel modern and polished, following the translucent "Liquid Glass"
-direction of recent Apple interfaces. Translucency easily lowers text contrast, distracts people who
-prefer reduced motion or transparency, and costs performance on mid-range phones. C-32 applies the
-glass style only where it helps — navigation bars, sheets and the New Report action — and never
-where it would break accessibility or the 300-millisecond feedback target.
+PRD Section 7.3 describes C-32 as a translucent, glass-like visual direction "as in recent Apple
+interfaces; a visual direction, never at the cost of accessibility or performance". NFR-U4 limits the
+effect to navigation bars, sheets and the New Report action and forbids it wherever it would break
+NFR-A1 to NFR-A13 or NFR-P4. The design system adds performance guidance (DESIGN-SYSTEM.md
+Section 7).
 
 ## Evidence
 
@@ -122,7 +122,7 @@ NFR-U4.
 | # | Milestone | Outcome | Status | Plan |
 |---|---|---|---|---|
 | 0 | Criteria (optional) | The team decides whether design review alone verifies NFR-U4 or writes acceptance criteria | pending | — |
-| 1 | Glass surfaces | Navigation bars, sheets and the New Report action use glass within NFR-U4 | pending (a floating glass navigation bar exists in the MVP demonstration, branch `feat/mvp-demo`) | — |
+| 1 | Glass surfaces | Navigation bars, sheets and the New Report action use glass within NFR-U4 | pending | — |
 
 ## Open questions
 
@@ -141,13 +141,13 @@ NFR-U4.
 
 | Item | Links |
 |---|---|
-| Goals | G-5 (accessible), G-8 (easy to use) |
-| Requirements | NFR-U4 (held in X-01); NFR-A1, NFR-A2, NFR-A12, NFR-A13, NFR-P4, FR-62 (referenced) |
+| Goals | None in PRD v1.2 (Appendix A lists no goal for this feature) |
+| Requirements | NFR-U4 (held in X-01); NFR-A1, NFR-A2, NFR-A7, NFR-A12, NFR-A13, NFR-P4, FR-62 (referenced) |
 | Stories | None yet |
 | Acceptance criteria | None yet |
 | Screens / wireframes | All screens |
 | Decisions | D-055, D-084, D-137, D-139 |
-| Open questions | Verification by review or criteria; target devices |
+| Open questions | none numbered in PRD v1.2; 2 open team questions without a PRD number (listed under Open questions) |
 
 ---
 *Status: DRAFT — requirements only; acceptance criteria pending team decision. Technical plan pending.*

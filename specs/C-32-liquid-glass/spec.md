@@ -55,4 +55,3 @@ C-32 has no functional requirement. Its requirement, quoted from PRD v1.2 Sectio
 ## Assumptions
 
 - D-084 and D-055 govern the visual direction; brand colours and tokens remain open in DESIGN-SYSTEM.md.
-- A floating glass navigation bar already exists in the MVP demonstration (branch `feat/mvp-demo`).
