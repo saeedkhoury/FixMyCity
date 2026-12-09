@@ -33,6 +33,8 @@ inspect the owner's and City Reports data.
 ### Edge Cases
 
 - Unset by default (FR-54).
+- History entry for a priority change: [NEEDS CLARIFICATION: FR-58 does not list FR-54, so PRD v1.2 does not say whether setting or changing a priority adds a history entry]
+- Changing or clearing a priority once set: [NEEDS CLARIFICATION: FR-54 says only that the priority is unset by default]
 - Not offered on a Submitted report; a request is refused (AC-22.3, owned by C-20).
 - An AI-suggested priority is shown separately and the report's own priority stays unset until an Operator sets it (AC-28.1, owned by C-27).
 
@@ -44,9 +46,9 @@ Quoted from PRD v1.2 Section 8.5 (owned by C-21).
 
 - **FR-54**: An Operator can set a priority of Low, Medium or High on a report that is In Review or In Progress. The priority is unset by default and is never shown to Residents.
 
-**Referenced, owned by other features**: FR-73 (C-27), FR-52 (C-16), FR-53 (C-20), FR-58 (C-29), FR-67 (C-13).
+**Referenced, owned by other features**: FR-73 (C-27), FR-52 (C-16), FR-53 (C-20), FR-58 and FR-60 (C-29), FR-67 (C-13).
 
-**Non-functional requirements that apply** (owned by X-01, D-139): NFR-V3, NFR-V8, NFR-S1, NFR-A5, NFR-A7.
+**Non-functional requirements that apply** (owned by X-01, D-139): NFR-V3, NFR-V8, NFR-A5, NFR-A7.
 
 ### Key Entities
 
@@ -62,4 +64,3 @@ Quoted from PRD v1.2 Section 8.5 (owned by C-21).
 ## Assumptions
 
 - The MVP demonstration ranks problems by an automatic priority from duplicate counts; that differs from FR-54 and is an open team decision. This spec follows FR-54.
-- Whether a priority change adds a history entry is not stated in PRD v1.2 (FR-58 does not list FR-54); the team decides before planning.

@@ -1,7 +1,7 @@
 # Specification Quality Checklist: C-21 Operator priority
 
 **Purpose**: Validate specification completeness and quality before proceeding to planning
-**Created**: 2026-12-06
+**Created**: 2026-12-07
 **Feature**: [spec.md](../spec.md)
 
 ## Content Quality
@@ -13,8 +13,8 @@
 
 ## Requirement Completeness
 
-- [x] No [NEEDS CLARIFICATION] markers remain
-- [x] Requirements are testable and unambiguous
+- [ ] No [NEEDS CLARIFICATION] markers remain
+- [ ] Requirements are testable and unambiguous
 - [x] Success criteria are measurable
 - [x] Success criteria are technology-agnostic (no implementation details)
 - [x] All acceptance scenarios are defined
@@ -31,8 +31,11 @@
 
 ## Notes
 
-- Validation run 2026-12-07, one iteration, all items pass.
+- Validation run 2026-12-07, one iteration; open items are explained below.
 - Verbatim check (`tools/prd_check/prd_check.py drift`): FR-54 and AC-22.2 match PRD v1.2.
 - FR-54 is verified by AC-22.2 (High set; owner sees none), AC-22.3 (owned by C-20) and SC-002.
 - Two open points (not PRD inconsistencies): the MVP's automatic duplicate-count priority differs
   from FR-54; whether a priority change adds a history entry (FR-58 does not list FR-54).
+- Re-validated 2026-12-09 after review: two [NEEDS CLARIFICATION] markers were added to the spec
+  (history entry for a priority change; changing or clearing a priority), so these two items stay
+  open until the team decides.

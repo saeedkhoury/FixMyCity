@@ -15,10 +15,9 @@
 
 ## Problem
 
-Not every report is equally urgent: a broken streetlight at a crossing matters more than a faded
-bench. Operators need to mark which reports to handle first. Showing that judgement to Residents
-would invite disputes, so the priority is internal. C-21 lets an Operator set Low, Medium or High on
-reports under review, unset by default and never shown to Residents.
+US-22 asks to set a priority "so that I can handle the most important reports first". C-21 lets an
+Operator set Low, Medium or High on a report that is In Review or In Progress; it is unset by default
+and never shown to Residents (FR-54).
 
 ## Evidence
 
@@ -98,7 +97,7 @@ Owned by the cross-cutting document X-01 (D-139); listed here by reference.
 | Area | Requirements |
 |---|---|
 | Privacy | NFR-V8 (no priority in public data), NFR-V3 |
-| Security | NFR-S1 |
+| Security | FR-60 (priority never returned to Residents or Guests, checked where the data is held, C-29) |
 | Accessibility | NFR-A7 (priority not by colour alone), NFR-A5 |
 
 ## Edge cases (from the acceptance criteria and the requirements above)
@@ -134,6 +133,7 @@ Owned by the cross-cutting document X-01 (D-139); listed here by reference.
   it. FR-54 defines a priority **set by an Operator** (Low, Medium or High, unset by default). Until
   the team records a decision, this PRD and the spec follow FR-54.
 - [ ] Does a priority change add a history entry? (FR-58 does not list FR-54.)
+- [ ] Can a priority, once set, be changed or cleared? (FR-54 says only "unset by default".)
 
 ## Risks
 
@@ -145,13 +145,13 @@ Owned by the cross-cutting document X-01 (D-139); listed here by reference.
 
 | Item | Links |
 |---|---|
-| Goals | G-3 |
+| Goals | None in PRD v1.2 (Appendix A lists no goal for this feature) |
 | Requirements | FR-54 (owned); FR-52, FR-53, FR-58, FR-67, FR-73 (referenced) |
 | Stories | US-22 (shared with C-16, C-20) |
 | Acceptance criteria | AC-22.2 |
 | Screens / wireframes | SCR-13 / WF-07 |
 | Decisions | D-137 (AC-22.2 assigned to C-21) |
-| Open questions | MVP priority deviation; history entry for priority |
+| Open questions | none numbered in PRD v1.2; 3 open team questions without a PRD number (listed under Open questions) |
 
 ---
 *Status: DRAFT — requirements only. Technical plan pending (`/speckit-plan` after stage 2).*
