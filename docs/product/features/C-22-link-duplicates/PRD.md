@@ -15,11 +15,10 @@
 
 ## Problem
 
-When several residents report the same issue, Operators may handle it twice, and each Resident sees
-their own report as if nothing happened. C-22 lets an Operator mark a report under review as a
-Duplicate of an existing report. Both reports keep their content and history, and the owner of the
-duplicate can follow the original's status and category — without learning anything about its
-owner.
+US-30 asks to link a duplicate report to the original "so that the same issue is not handled twice".
+C-22 lets an Operator move a report under review to Duplicate by selecting the original; both reports
+keep their content and history, and the owner of the duplicate sees only the original's status and
+category (FR-55).
 
 ## Evidence
 
@@ -81,6 +80,7 @@ report only through the limited fields of FR-55, C-29).
 
 | Screen | C-22 content | Wireframe |
 |---|---|---|
+| SCR-13 Operator Report Detail | Update status, from which the Operator chooses Duplicate | WF-07 |
 | SCR-14 Update Status | Duplicate offered only for In Review reports | WF-08 |
 | SCR-15 Link Duplicate | Select the existing report, confirm, cancel; refused when no report is selected | — (none in PRD v1.2) |
 | SCR-11 Report Detail (owner of the duplicate) | The linked report's current status and category only | WF-05 |
@@ -152,13 +152,13 @@ Owned by the cross-cutting document X-01 (D-139); listed here by reference.
 
 | Item | Links |
 |---|---|
-| Goals | G-3 |
+| Goals | None in PRD v1.2 (Appendix A lists no goal for this feature) |
 | Requirements | FR-55 (owned); FR-22, FR-38, FR-46, FR-49, FR-57, FR-58 (referenced) |
 | Stories | US-30 |
 | Acceptance criteria | AC-30.1, AC-30.2, AC-30.3 |
 | Screens / wireframes | SCR-14 / WF-08; SCR-15 / —; SCR-11 / WF-05 |
 | Decisions | D-137; MVP deviation pending |
-| Open questions | OQ-17; MVP deviation |
+| Open questions | OQ-17; 1 open team question without a PRD number (listed under Open questions) |
 
 ---
 *Status: DRAFT — requirements only. Technical plan pending (`/speckit-plan` after stage 2).*

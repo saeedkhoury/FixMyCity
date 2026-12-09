@@ -1,7 +1,7 @@
 # Specification Quality Checklist: C-22 Link duplicate reports
 
 **Purpose**: Validate specification completeness and quality before proceeding to planning
-**Created**: 2026-12-06
+**Created**: 2026-12-07
 **Feature**: [spec.md](../spec.md)
 
 ## Content Quality
@@ -38,3 +38,5 @@
   selected) and AC-30.3 (only from In Review). OQ-17 (selectable reports, chains) is open.
 - The MVP demonstration deviates (see the feature PRD); this is a pending team decision, not an
   inconsistency inside PRD v1.2.
+- "Testable and unambiguous" is ticked for the owned criteria; FR-55 itself defers which reports
+  may be selected to OQ-17, which must be answered before planning.
