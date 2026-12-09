@@ -1,7 +1,7 @@
 # Specification Quality Checklist: C-31 City Reports map
 
 **Purpose**: Validate specification completeness and quality before proceeding to planning
-**Created**: 2026-12-06
+**Created**: 2026-12-07
 **Feature**: [spec.md](../spec.md)
 
 ## Content Quality
@@ -14,7 +14,7 @@
 ## Requirement Completeness
 
 - [ ] No [NEEDS CLARIFICATION] markers remain
-- [x] Requirements are testable and unambiguous
+- [ ] Requirements are testable and unambiguous
 - [x] Success criteria are measurable
 - [x] Success criteria are technology-agnostic (no implementation details)
 - [ ] All acceptance scenarios are defined
@@ -37,3 +37,5 @@
   and the acceptance scenarios are not defined. They are not invented here.
 - Verbatim check (`tools/prd_check/prd_check.py drift`): FR-76 matches PRD v1.2.
 - All other items pass.
+- "Requirements are testable and unambiguous" stays open: the spec still carries a
+  [NEEDS CLARIFICATION] marker for a street or area without a centre.

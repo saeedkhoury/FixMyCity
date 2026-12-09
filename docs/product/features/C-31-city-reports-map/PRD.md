@@ -6,7 +6,7 @@
 | Priority | Should (PRD v1.2 Section 7.3; the list itself is Must, D-134) |
 | Owned requirements | FR-76 |
 | Owned acceptance criteria (D-137) | None — PRD v1.2 has no story or acceptance criteria for C-31 yet; they are written when the feature is scheduled (PRD Section 9) |
-| Referenced, owned elsewhere | FR-67 public fields and the City Reports list, FR-68 public street or area, FR-70 hiding (C-13); FR-40 withdrawn reports (C-09); FR-21 map pin sharing the map service (C-07) |
+| Referenced, owned elsewhere | FR-67 public fields and the City Reports list, FR-68 public street or area, FR-70 hiding (C-13); FR-40 withdrawn reports (C-09); FR-21 map pin sharing the map service (C-07); FR-62 maps not mirrored (C-28) |
 | Screens and wireframes | SCR-18 City Reports — "switch to the map" (dashed Map action in WF-11) |
 | Lead | Saeed Khoury (City Reports, FR-65, FR-67, FR-70, D-143) — not assigned for FR-76 in PRD v1.2; to be confirmed when scheduled |
 | Specification | [`specs/C-31-city-reports-map/spec.md`](../../../../specs/C-31-city-reports-map/spec.md) — governs implementation |
@@ -15,11 +15,9 @@
 
 ## Problem
 
-A list of reports does not show where problems cluster. A map makes it easy to see whether a street
-already has a reported pothole. But exact positions could identify a Resident's home or routine, so
-C-31 places each report only at the centre of its public street or area — never at its own
-coordinates — shows only the public fields, and keeps the list as the accessible way to reach every
-report.
+FR-76 adds a map view of City Reports. To keep exact locations private (NFR-V8), it places each report
+only at the centre of its public street or area — never at its own coordinates — shows only the
+public fields, and keeps the list as a way to reach every report without dragging (NFR-A11).
 
 ## Evidence
 
@@ -150,13 +148,13 @@ Owned by the cross-cutting document X-01 (D-139); listed here by reference.
 
 | Item | Links |
 |---|---|
-| Goals | G-3 |
-| Requirements | FR-76 (owned); FR-21, FR-40, FR-67, FR-68, FR-70 (referenced) |
+| Goals | None in PRD v1.2 (Appendix A lists no goal for this feature) |
+| Requirements | FR-76 (owned); FR-21, FR-40, FR-62, FR-67, FR-68, FR-70 (referenced) |
 | Stories | None yet |
 | Acceptance criteria | None yet |
 | Screens / wireframes | SCR-18 / WF-11 |
 | Decisions | D-134 (map stays Should), D-137 |
-| Open questions | Criteria for FR-76; missing centre; OQ-04, OQ-16; lead |
+| Open questions | OQ-04, OQ-16; 3 open team questions without a PRD number (listed under Open questions) |
 
 ---
 *Status: DRAFT — requirements only; acceptance criteria pending team approval. Technical plan pending.*
