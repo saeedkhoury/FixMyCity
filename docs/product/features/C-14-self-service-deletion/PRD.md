@@ -15,11 +15,10 @@
 
 ## Problem
 
-In the MVP a Resident can delete their account only by writing to the team's privacy contact
-address (FR-74, C-01). People expect to remove their personal details themselves, at once and
-without explaining why. C-14 adds Delete account to Settings, protected by a confirmation and the
-password, with exactly the effects already defined by FR-74: personal details go at once, while
-reports stay as "Deleted account" until their own retention period ends (DP-14).
+In the MVP an account is deleted on its owner's request to the privacy contact address (FR-74,
+C-01). US-29 asks to delete one's account from Settings "so that my personal details are removed
+without having to ask anyone". C-14 adds Delete account to Settings, protected by a confirmation and
+the password, with exactly the effects of FR-74 (DP-14).
 
 ## Evidence
 
@@ -85,8 +84,10 @@ deletion on request, C-01).
 
 From PRD Section 11.1 and DG-05 (logical entities; no schema):
 
-- **Account credentials and User Profile:** sign-in, email address and display name deleted at once;
-  when the account was deleted recorded (FR-74 (1)).
+- **Account credentials:** the sign-in and the email address are deleted at once (FR-74 (1)).
+- **User Profile:** the display name is deleted at once; the profile stays only as an anonymous
+  marker with the time the account was deleted, so that its reports and history keep a valid owner
+  and actor (FR-74, PRD Sections 11.1 and 11.2).
 - **Report, Report Photo, Report History Entry:** kept until their own retention period; owner shown
   as "Deleted account" and history actor as "Resident (deleted account)" (FR-74 (2)).
 
@@ -97,7 +98,7 @@ Owned by the cross-cutting document X-01 (D-139); listed here by reference.
 | Area | Requirements |
 |---|---|
 | Privacy | NFR-V7 (retention), NFR-V9 |
-| Security | NFR-S1 (only the account itself can delete itself), NFR-S7 |
+| Security | FR-60 (only the account itself may delete itself; checked where the data is held, C-29), NFR-S7 |
 | Accessibility | NFR-A8, NFR-A10 (confirmation dialog) |
 
 ## Edge cases (from the acceptance criteria and the requirements above)
@@ -145,8 +146,8 @@ Owned by the cross-cutting document X-01 (D-139); listed here by reference.
 
 | Item | Links |
 |---|---|
-| Goals | — (privacy, NFR-V9) |
-| Requirements | FR-75 (owned); FR-65, FR-71, FR-74 (referenced) |
+| Goals | None in PRD v1.2 (Appendix A lists no goal for this feature) |
+| Requirements | FR-75 (owned); FR-03, FR-60, FR-65, FR-71, FR-74 (referenced) |
 | Stories | US-29 |
 | Acceptance criteria | AC-29.1, AC-29.2, AC-29.3 |
 | Screens / wireframes | SCR-04 / WF-14 |

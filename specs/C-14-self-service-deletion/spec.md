@@ -46,13 +46,14 @@ Quoted from PRD v1.2 Section 8.1 (owned by C-14).
 
 - **FR-75**: A signed-in Resident can delete their own account in Settings, after confirming and entering their password. The effects are those of FR-74, and the application then returns to Home as a Guest.
 
-**Referenced, owned by other features**: FR-74, FR-71, FR-03 (C-01), FR-65 (C-13).
+**Referenced, owned by other features**: FR-74, FR-71, FR-03 (C-01), FR-65 (C-13), FR-60 (C-29).
 
-**Non-functional requirements that apply** (owned by X-01, D-139): NFR-V7, NFR-V9, NFR-S1, NFR-S7, NFR-A8, NFR-A10.
+**Non-functional requirements that apply** (owned by X-01, D-139): NFR-V7, NFR-V9, NFR-S7, NFR-A8, NFR-A10.
 
 ### Key Entities
 
-- **Account credentials and User Profile**: deleted at once (FR-74 (1)).
+- **Account credentials**: sign-in and email address deleted at once (FR-74 (1)).
+- **User Profile**: display name deleted at once; the profile stays only as an anonymous marker with the time of deletion, so that reports and history keep a valid owner and actor (PRD Section 11.2).
 - **Report, Report Photo, Report History Entry**: kept until their retention ends, shown as "Deleted account" (FR-74 (2), DP-14).
 
 ## Success Criteria *(mandatory)*
