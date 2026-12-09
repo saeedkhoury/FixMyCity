@@ -46,9 +46,9 @@ Quoted from PRD v1.2 Section 8.5 (owned by C-20).
 
 - **FR-53**: An Operator can correct the category of a report that is In Review or In Progress to another of the six values. The history records the previous and the new category; the owner sees the correction in the history; the category the Resident submitted stays recorded.
 
-**Referenced, owned by other features**: FR-13 (C-03), FR-32 (C-24), FR-58 (C-29), FR-35 (C-08), FR-52 (C-16), FR-54 (C-21).
+**Referenced, owned by other features**: FR-13 (C-03), FR-32 (C-24), FR-58 (C-29), FR-35 (C-08), FR-52 (C-16), FR-54 (C-21), FR-60 (C-29).
 
-**Non-functional requirements that apply** (owned by X-01, D-139): NFR-S1, NFR-S8, NFR-A8, NFR-A10.
+**Non-functional requirements that apply** (owned by X-01, D-139): NFR-S8, NFR-A8, NFR-A10.
 
 ### Key Entities
 
@@ -61,7 +61,7 @@ Quoted from PRD v1.2 Section 8.5 (owned by C-20).
 
 - **SC-001**: All three owned acceptance criteria pass.
 - **SC-002**: 100% of corrected reports keep the submitted category recorded (FR-53, FR-32).
-- **SC-003**: 0 corrections are saved on Submitted or final reports, including direct requests (NFR-S1).
+- **SC-003**: 0 corrections are saved on Submitted or final reports, including direct requests (FR-53, FR-60).
 
 ## Assumptions
 

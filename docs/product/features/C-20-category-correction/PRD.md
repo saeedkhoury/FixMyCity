@@ -15,11 +15,10 @@
 
 ## Problem
 
-Residents and the AI suggestion sometimes choose the wrong category, for example "Sidewalks" for a
-pothole in the road. A wrong category hides the report from the right team and distorts any counts.
-C-20 lets an Operator correct the category once review has started, records the change openly in the
-history, and keeps the category the Resident submitted, so the AI evaluation and the Resident's
-original choice are never overwritten.
+PRD Section 11.4 says that when the AI suggestion is wrong "the Resident chooses the right category
+instead" and that "an Operator can later correct a category". C-20 lets an Operator correct the
+category of a report under review; the history records the change, and the category the Resident
+submitted stays recorded (FR-53, FR-32).
 
 ## Evidence
 
@@ -46,7 +45,7 @@ stays recorded in 100% of corrected reports (FR-53, FR-32)**.
 |---|---|---|---|
 | Owned acceptance criteria passing | 3 of 3 | Acceptance tests | D-137 |
 | Corrected reports that lose the submitted category | 0 | Inspection after correction | FR-53, FR-32 |
-| Corrections on Submitted or final reports that are saved | 0 | AC-22.3 plus direct requests | FR-53, NFR-S1 |
+| Corrections on Submitted or final reports that are saved | 0 | AC-22.3 plus direct requests | FR-53, FR-60 |
 
 ## Functional requirements (owned)
 
@@ -98,8 +97,8 @@ Owned by the cross-cutting document X-01 (D-139); listed here by reference.
 
 | Area | Requirements |
 |---|---|
-| Security | NFR-S1 (refused where the data is held unless In Review or In Progress), NFR-S8 (category from the six) |
-| Reliability | NFR-R2 applies by analogy: the change and its history entry are saved together (FR-58) |
+| Security | FR-53 and FR-60 (refused where the data is held unless In Review or In Progress, C-29); NFR-S8 (category from the six) |
+| Reliability | FR-58: the change and its history entry are saved together or not at all |
 | Accessibility | NFR-A8, NFR-A10 |
 
 ## Edge cases (from the acceptance criteria and the requirements above)
@@ -143,7 +142,7 @@ Owned by the cross-cutting document X-01 (D-139); listed here by reference.
 
 | Item | Links |
 |---|---|
-| Goals | G-3, G-6 (the submitted category stays available for evaluation) |
+| Goals | None in PRD v1.2 (Appendix A lists no goal for this feature) |
 | Requirements | FR-53 (owned); FR-13, FR-32, FR-35, FR-52, FR-54, FR-58 (referenced) |
 | Stories | US-22 (shared with C-16, C-21) |
 | Acceptance criteria | AC-22.1, AC-22.3, AC-22.5 |
