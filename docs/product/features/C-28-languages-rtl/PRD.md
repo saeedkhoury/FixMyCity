@@ -15,12 +15,12 @@
 
 ## Problem
 
-Residents of Israeli cities read Hebrew, Arabic or English, and many are not comfortable in more
-than one of them (PRD Section 4). An application available in one language excludes people who
-most need to report, and a right-to-left language shown in a left-to-right layout is hard to use.
-C-28 makes every interface text available in all three languages, lets anyone — including a Guest —
-choose the language, mirrors the layout for Arabic and Hebrew, and shows user-entered text exactly
-as written, in its own direction, without translating it.
+PRD Section 4 describes the Resident as someone who "reads Arabic, Hebrew or English", and
+Section 3.2 records an audited city whose online complaint form "was available in Hebrew only, and
+not in Arabic". US-04 asks for the application in one's language "so that I can use every screen
+without guessing". C-28 makes every interface text available in the three languages, lets anyone
+choose the language, mirrors the layout for Arabic and Hebrew, and shows user-entered text as written
+(FR-07, FR-61 to FR-64).
 
 ## Evidence
 
@@ -70,6 +70,11 @@ only**, not on Home. Both use one app-wide setting, so a change in either place 
 screen at once. This narrows FR-07 as quoted above ("on Home, on Sign In and in Settings"); PRD
 v1.2 is not edited, and this document and the spec follow D-141. The first-launch default and the
 immediate change without signing out are unchanged.
+
+**Effective requirement for implementation (FR-07 as narrowed by D-141):** a user, including a
+Guest, can choose English, Arabic or Hebrew on Sign In and in Settings. The first launch uses the
+device language when it is one of the three, and English otherwise. A change applies to every screen
+immediately, without signing out.
 
 ## User stories and acceptance criteria
 
@@ -131,8 +136,9 @@ Owned by the cross-cutting document X-01 (D-139); listed here by reference.
   (FR-63).
 - Arabic interface: digits 0 to 9 (AC-04.5); photos and the logo are not mirrored (AC-04.6).
 - Error messages and Retry in Hebrew are right-to-left (AC-04.8).
-- Text expansion of 30 to 40% in translation must not clip essential text (NFR-U3; DESIGN-SYSTEM
-  guidance).
+- Translated text must not clip essential text in any of the three languages, at portrait widths of
+  320 to 430 pixels and at 200% text size (NFR-U3, NFR-U5, NFR-A4). The design system plans for
+  about 30 to 40% text expansion (DESIGN-SYSTEM.md Section 6; design guidance, not a requirement).
 
 ## Scope
 
@@ -148,8 +154,7 @@ digits, dates and times (FR-64).
 ## Dependencies
 
 - **All features with Must-have screens** (each provides its texts); **C-02** (preferred language in
-  the profile); **C-01** (Sign In, where the switch appears); **C-13** (Home, without a switch); native-speaker
-  review of the Arabic and Hebrew texts (team).
+  the profile); **C-01** (Sign In, where the switch appears); **C-13** (Home, without a switch).
 
 ## Delivery milestones
 
@@ -162,15 +167,13 @@ digits, dates and times (FR-64).
 ## Open questions
 
 - [x] **Where is the language switch?** Decided by the team on 2026-12-07 (D-141): on Sign In and
-  in Settings, not on Home, with one app-wide setting. The MVP demonstration (branch
-  `feat/mvp-demo`) was updated to match.
-- [ ] Who reviews the Arabic and Hebrew texts as native speakers before the MVP review?
+  in Settings, not on Home, with one app-wide setting.
 
 ## Risks
 
 | Risk | Likelihood | Impact | Mitigation |
 |---|---|---|---|
-| Translations are inaccurate or inconsistent | Medium | Medium | Review by both team members and native speakers; consistent terms for categories and statuses |
+| Translations are inaccurate or inconsistent | Medium | Medium | Review by both team members (G-4, NFR-L1); consistent terms for categories and statuses |
 | Mixed-direction text displays in the wrong order | Medium | Medium | FR-63 tests with street names and numbers inside Arabic and Hebrew |
 | Translated text is clipped at narrow widths or 200% text size | Medium | Medium | NFR-U3, NFR-U5 and NFR-A4 screen reviews in each language |
 
@@ -178,13 +181,13 @@ digits, dates and times (FR-64).
 
 | Item | Links |
 |---|---|
-| Goals | G-4 (all interface texts exist in three languages) |
+| Goals | G-4 (PRD v1.2 Appendix A) |
 | Requirements | FR-07, FR-61 to FR-64 (owned); FR-02, FR-06, FR-65 (referenced) |
 | Stories | US-04 |
 | Acceptance criteria | AC-04.1 to AC-04.8 |
 | Screens / wireframes | All Must-have screens; WF-01, WF-09, WF-10, WF-14 |
 | Decisions | D-137 (criterion ownership), D-138 (FR-07 owned by C-28), D-141 (switch on Sign In and Settings only), DP-11 (portrait phones only) |
-| Open questions | Native-speaker review |
+| Open questions | — |
 
 ---
 *Status: DRAFT — requirements only. Technical plan pending (`/speckit-plan` after stage 2).*

@@ -44,7 +44,7 @@ check digits, photos and the logo in Arabic; trigger a connection error in Hebre
 - Home shows no language switch; Sign In and Settings both change the same app-wide setting (D-141).
 - Mixed text (Hebrew with numbers or an English street name) keeps each part in its own reading direction (FR-63).
 - Maps are not mirrored (FR-62), once a map is built (C-07, C-31, Should).
-- Translated text 30 to 40% longer must not clip essential text at 320 pixels wide or at 200% text size (NFR-U3, NFR-U5, NFR-A4).
+- Translated text must not clip essential text in any of the three languages, at 320 to 430 pixels wide or at 200% text size (NFR-U3, NFR-U5, NFR-A4).
 - The selected language is kept on the device before sign-in (PRD Section 11.1, NFR-V6).
 
 ## Requirements *(mandatory)*
@@ -53,6 +53,8 @@ check digits, photos and the logo in Arabic; trigger a connection error in Hebre
 
 Quoted from PRD v1.2 Sections 8.1 and 8.7 (owned by C-28; FR-07 by team decision D-138). FR-07 is
 narrowed by team decision D-141: the switch is on Sign In and in Settings only, not on Home.
+
+**Effective requirement for implementation (FR-07 as narrowed by D-141):** a user, including a Guest, can choose English, Arabic or Hebrew on Sign In and in Settings. The first launch uses the device language when it is one of the three, and English otherwise. A change applies to every screen immediately, without signing out.
 
 - **FR-07**: A user, including a Guest, can choose English, Arabic or Hebrew on Home, on Sign In and in Settings. The first launch uses the device language when it is one of the three, and English otherwise. A change applies to every screen immediately, without signing out.
 - **FR-61**: Every interface text (labels, messages, errors, category and status names, the AI explanation) is available in English, Arabic and Hebrew.
@@ -80,4 +82,3 @@ narrowed by team decision D-141: the switch is on Sign In and in Settings only, 
 ## Assumptions
 
 - The language switch appears on Sign In and in Settings, not on Home, by team decision D-141 (2026-12-07), which narrows FR-07; PRD v1.2 is not edited. Both places change one app-wide setting.
-- Arabic and Hebrew texts are reviewed by native speakers before the MVP review.
