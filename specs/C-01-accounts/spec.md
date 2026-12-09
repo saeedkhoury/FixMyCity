@@ -1,6 +1,6 @@
 # Feature Specification: C-01 Accounts
 
-**Feature Branch**: `docs/feature-prds` (requirements only; implementation branch created at build time)
+**Feature Branch**: `docs/feature-C-01-accounts` (requirements only; implementation branch created at build time)
 
 **Created**: 2026-12-03
 
@@ -29,10 +29,10 @@ addresses.
 
 **Acceptance Scenarios**:
 
-1. **AC-01.1** — **Given** a visitor is on Create Account, **When** they enter a display name of 2 to 40 characters, a valid email address that has no account, and a password of at least 8 characters, and confirm, **Then** a Resident account is created; New Report opens if the visitor came from New Report, otherwise My Reports opens and shows that there are no reports yet.
-2. **AC-01.2** — **Given** a visitor is on Create Account, **When** the email address is not in a valid format, or the password has fewer than 8 characters, **Then** no account is created; a message next to each affected field says what to correct; the other fields keep their values.
-3. **AC-01.3** — **Given** an account already exists for the email address, **When** the visitor submits the form with that address, **Then** no second account is created; the visitor is told an account cannot be created with this address and is offered Sign In and Reset Password.
-4. **AC-01.4** — **Given** an account was just created, **When** the new user looks at the available screens, **Then** the role is Resident; no Operator screen or action is available.
+1. **AC-01.1** — **Given** A visitor is on Create Account, **When** They enter a display name of 2 to 40 characters, a valid email address that has no account, and a password of at least 8 characters, and confirm, **Then** A Resident account is created; New Report opens if the visitor came from New Report, otherwise My Reports opens and shows that there are no reports yet
+2. **AC-01.2** — **Given** A visitor is on Create Account, **When** The email address is not in a valid format, or the password has fewer than 8 characters, **Then** No account is created; a message next to each affected field says what to correct; the other fields keep their values
+3. **AC-01.3** — **Given** An account already exists for the email address, **When** The visitor submits the form with that address, **Then** No second account is created; the visitor is told an account cannot be created with this address and is offered Sign In and Reset Password
+4. **AC-01.4** — **Given** An account was just created, **When** The new user looks at the available screens, **Then** The role is Resident; no Operator screen or action is available
 
 ---
 
@@ -49,10 +49,10 @@ first screen and the offered actions; try a wrong password and no connection.
 
 **Acceptance Scenarios**:
 
-1. **AC-02.1** — **Given** a Resident account exists, **When** the user signs in with the correct email address and password, **Then** New Report (SCR-06) opens if they came from New Report, otherwise My Reports (SCR-05).
-2. **AC-02.2** — **Given** a Municipal Operator account exists, **When** the user signs in correctly, **Then** Operator Reports (SCR-12) opens; New Report and My Reports are not offered.
-3. **AC-02.3** — **Given** any account, **When** the password is wrong, **Then** the user stays on Sign In and sees that the email address or password is incorrect.
-4. **AC-02.4** — **Given** the device has no connection, **When** the user tries to sign in, **Then** a message says sign-in needs a connection and offers Retry.
+1. **AC-02.1** — **Given** A Resident account exists, **When** The user signs in with the correct email address and password, **Then** New Report (SCR-06) opens if they came from New Report, otherwise My Reports (SCR-05)
+2. **AC-02.2** — **Given** A Municipal Operator account exists, **When** The user signs in correctly, **Then** Operator Reports (SCR-12) opens; New Report and My Reports are not offered
+3. **AC-02.3** — **Given** Any account, **When** The password is wrong, **Then** The user stays on Sign In and sees that the email address or password is incorrect
+4. **AC-02.4** — **Given** The device has no connection, **When** The user tries to sign in, **Then** A message says sign-in needs a connection and offers Retry
 
 ---
 
@@ -61,16 +61,16 @@ first screen and the offered actions; try a wrong password and no connection.
 *PRD US-02 (FR-03, FR-72).* A signed-in user signs out and returns to Home as a Guest; if the session
 ends while the application is open, the next action that needs an account leads to Sign In.
 
-**Why this priority**: Prevents private data being shown after sign-out on a shared device and
-makes session loss understandable (FR-03, DP-07).
+**Why this priority**: Signing out and the end of a session decide what the device still shows and
+what the user is told when a session ends (FR-03, FR-72, DP-07).
 
 **Independent Test**: Sign out and use the back action; end a session while a New Report form has
 content and perform an action that needs an account.
 
 **Acceptance Scenarios**:
 
-1. **AC-02.5** — **Given** a user is signed in, **When** they sign out and then use the device's back action, **Then** Home (SCR-17) is shown as for a Guest; none of the account's reports or private data is visible.
-2. **AC-02.6** — **Given** a user is signed in and their session ends while the application is open, **When** they perform an action that needs an account, **Then** Sign In opens with a message that they must sign in again; if a New Report form with content was open, the message also says that its content was lost (FR-72).
+1. **AC-02.5** — **Given** A user is signed in, **When** They sign out and then use the device's back action, **Then** Home (SCR-17) is shown as for a Guest; none of the account's reports or private data is visible
+2. **AC-02.6** — **Given** A user is signed in and their session ends while the application is open, **When** They perform an action that needs an account, **Then** Sign In opens with a message that they must sign in again; if a New Report form with content was open, the message also says that its content was lost (FR-72)
 
 ---
 
@@ -87,10 +87,10 @@ password and sign in; request one for an unregistered address and compare the co
 
 **Acceptance Scenarios**:
 
-1. **AC-03.1** — **Given** a user with an account is on Reset Password, **When** they enter their email address and confirm, then follow the message they receive and set a new password, **Then** they can sign in with the new password and not with the old one.
-2. **AC-03.2** — **Given** a user is on Reset Password, **When** the email address is not in a valid format, **Then** the request is refused with a message next to the field.
-3. **AC-03.3** — **Given** a user is on Reset Password, **When** they enter a valid address that has no account, **Then** the screen shows the same confirmation as for a registered address (DP-04) and no message is sent.
-4. **AC-03.4** — **Given** the device has no connection, **When** they confirm, **Then** a message says the request was not sent and offers Retry.
+1. **AC-03.1** — **Given** A user with an account is on Reset Password, **When** They enter their email address and confirm, then follow the message they receive and set a new password, **Then** They can sign in with the new password and not with the old one
+2. **AC-03.2** — **Given** A user is on Reset Password, **When** The email address is not in a valid format, **Then** The request is refused with a message next to the field
+3. **AC-03.3** — **Given** A user is on Reset Password, **When** They enter a valid address that has no account, **Then** The screen shows the same confirmation as for a registered address (DP-04) and no message is sent
+4. **AC-03.4** — **Given** The device has no connection, **When** They confirm, **Then** A message says the request was not sent and offers Retry
 
 ---
 
@@ -109,8 +109,8 @@ Operator; try to sign in with the old credentials; register again with the same 
 
 **Acceptance Scenarios**:
 
-1. **AC-01.7** — **Given** a Resident's account with a report In Review is deleted on the owner's request (FR-74), **When** an Operator opens that report, **Then** the report, its photos and its history are shown unchanged, with the owner as "Deleted account" and no name or email address; the report is still listed in City Reports.
-2. **AC-01.8** — **Given** a Resident's account was deleted, **When** someone signs in with its former email address and password, **Then** sign-in fails as for an incorrect password (FR-02); creating a new account with that address works and shows no earlier report.
+1. **AC-01.7** — **Given** A Resident's account with a report In Review is deleted on the owner's request (FR-74), **When** An Operator opens that report, **Then** The report, its photos and its history are shown unchanged, with the owner as "Deleted account" and no name or email address; the report is still listed in City Reports
+2. **AC-01.8** — **Given** A Resident's account was deleted, **When** Someone signs in with its former email address and password, **Then** Sign-in fails as for an incorrect password (FR-02); creating a new account with that address works and shows no earlier report
 
 ---
 
@@ -177,7 +177,7 @@ Quoted from PRD v1.2 Section 8 (owned by C-01).
 - **SC-002**: At least 4 of 5 test users submit a report without help from the team, account creation included (G-7, NFR-U6; usability session at stage I-10).
 - **SC-003**: 100% of attempts to create, obtain or self-assign an Operator role through the application are refused (FR-05, NFR-S2; AC-01.4, AC-19.3).
 - **SC-004**: After sign-in, My Reports shows an account's reports within 3 seconds for an account with 20 reports (NFR-P1, *provisional*).
-- **SC-005**: After a deletion, the former email address and display name appear on no screen and in no data returned to any account, while 100% of that account's reports and history entries remain available to Operators (FR-74, DP-14).
+- **SC-005**: After a deletion, the account's sign-in, email address and display name are removed from its profile and from every place that shows the report owner or history actor, which show "Deleted account" and "Resident (deleted account)" instead; 100% of that account's reports and history entries remain available to Operators until their own retention period ends (FR-74, DP-14). Text the Resident typed into a report is kept as written (FR-74 (2)), and the email address may be used again for a new account (FR-74 (3)).
 
 ## Assumptions
 

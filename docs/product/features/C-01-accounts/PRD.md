@@ -15,14 +15,13 @@
 ## Problem
 
 Residents need a personal account so that their reports belong to them and they can follow
-what happens to them (US-01, US-14). Operators need a separate account that only the team can
-provide, so that only authorised people can change a report's status (FR-05, NFR-S2). Without
-accounts, reports cannot be followed, the queue cannot be protected, and a person's request to
-remove their data cannot be honoured (FR-74, NFR-V9).
+what happens to them (US-01, US-14). Operators need an account that only the team can provide, so
+that only authorised people can change a report's status (FR-05, NFR-S2). A person's request to
+remove their data must also be honoured (FR-74, NFR-V9).
 
 Because FixMyCity is a course project with a simulated municipality, every person who registers
-must be told, before they give any data, that reports go to no real authority, what is collected,
-for how long, and whom to contact (FR-71).
+must be told that reports go to no real authority, what is collected, for how long, and whom to
+contact (FR-71).
 
 ## Evidence
 
@@ -96,8 +95,8 @@ correct my name later, so that I can submit reports and follow them.*
 | AC-01.2 | E | A visitor is on Create Account | The email address is not in a valid format, or the password has fewer than 8 characters | No account is created; a message next to each affected field says what to correct; the other fields keep their values | C-01 |
 | AC-01.3 | X | An account already exists for the email address | The visitor submits the form with that address | No second account is created; the visitor is told an account cannot be created with this address and is offered Sign In and Reset Password | C-01 |
 | AC-01.4 | X | An account was just created | The new user looks at the available screens | The role is Resident; no Operator screen or action is available | C-01 |
-| AC-01.5 | H | A signed-in user is in Settings | They change the display name … | (see C-02) | C-02 |
-| AC-01.6 | E | A signed-in user is in Settings | They enter a display name of one character … | (see C-02) | C-02 |
+| AC-01.5 | H | A signed-in user is in Settings | They change the display name to another name of 2 to 40 characters and save | The new name is stored; Operators see it on that user's reports | C-02 |
+| AC-01.6 | E | A signed-in user is in Settings | They enter a display name of one character, or only spaces | The change is refused with a message next to the field; the previous name stays | C-02 |
 | AC-01.7 | X | A Resident's account with a report In Review is deleted on the owner's request (FR-74) | An Operator opens that report | The report, its photos and its history are shown unchanged, with the owner as "Deleted account" and no name or email address; the report is still listed in City Reports | C-01 |
 | AC-01.8 | E | A Resident's account was deleted | Someone signs in with its former email address and password | Sign-in fails as for an incorrect password (FR-02); creating a new account with that address works and shows no earlier report | C-01 |
 
@@ -205,7 +204,7 @@ request through the privacy contact address and after 24 months without sign-in.
 
 - **C-28** for every text in three languages; **C-29** for server-side enforcement of roles
   (FR-60); **C-13** for Home and the Guest flow that leads to Sign In; **C-02** shares SCR-04.
-- **EXT-1** account service — Firebase Authentication per ADR-0001 (architecture, not a requirement).
+- **EXT-1** account service — the provider is a technical decision (D-135, ADR-0001), not part of these requirements.
 - The shared team privacy contact address, created at stage I-2 (PRD Section 1) — needed before
   FR-71 and FR-74 can be completed.
 
@@ -239,14 +238,14 @@ request through the privacy contact address and after 24 months without sign-in.
 
 | Item | Links |
 |---|---|
-| Goals | G-7 (new users report without help); G-4 for language coverage via C-28 |
+| Goals | G-4, G-7 (PRD v1.2 Appendix A) |
 | Requirements | FR-01 to FR-05, FR-71, FR-72, FR-74 |
 | Stories | US-01, US-02, US-03 (US-01 shared with C-02) |
 | Acceptance criteria | AC-01.1 to AC-01.4, AC-01.7, AC-01.8, AC-02.1 to AC-02.6, AC-03.1 to AC-03.4 |
 | Screens / wireframes | SCR-01/WF-01, SCR-02/WF-12, SCR-03/WF-13, SCR-04/WF-14, SCR-17/WF-10 |
 | Decisions | DP-04, DP-07, DP-10, DP-12, DP-14, D-088, D-091 |
 | External | EXT-1 |
-| Open questions | OQ-12 |
+| Open questions | OQ-12; 2 open team questions without a PRD number (listed under Open questions) |
 
 ---
 *Status: DRAFT — requirements only. Technical plan pending (`/speckit-plan` after stage 2).*
