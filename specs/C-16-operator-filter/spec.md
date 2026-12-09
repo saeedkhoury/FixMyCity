@@ -31,7 +31,8 @@ category.
 
 ### Edge Cases
 
-- A filter matching no report, and whether status and category filters combine, are not specified in PRD v1.2; the team decides before planning (open question in the feature PRD).
+- Status and category filters together: [NEEDS CLARIFICATION: PRD v1.2 says "by status and by category" but not whether both apply at the same time]
+- A filter that matches no report: [NEEDS CLARIFICATION: not stated in PRD v1.2; the empty state of FR-43 is the nearest existing behaviour]
 - The filtered list keeps the newest-first order (FR-43, DP-03).
 
 ## Requirements *(mandatory)*
@@ -59,4 +60,4 @@ Quoted from PRD v1.2 Section 8.5 (owned by C-16).
 
 ## Assumptions
 
-- The MVP CRM (branch `feat/mvp-demo`) already offers filters; the mobile Operator list follows this spec when C-16 is built.
+- The filters apply to the Operator list of C-15 (SCR-12).

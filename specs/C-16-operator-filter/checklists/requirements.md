@@ -1,7 +1,7 @@
 # Specification Quality Checklist: C-16 Operator filtering
 
 **Purpose**: Validate specification completeness and quality before proceeding to planning
-**Created**: 2026-12-06
+**Created**: 2026-12-07
 **Feature**: [spec.md](../spec.md)
 
 ## Content Quality
@@ -13,8 +13,8 @@
 
 ## Requirement Completeness
 
-- [x] No [NEEDS CLARIFICATION] markers remain
-- [x] Requirements are testable and unambiguous
+- [ ] No [NEEDS CLARIFICATION] markers remain
+- [ ] Requirements are testable and unambiguous
 - [x] Success criteria are measurable
 - [x] Success criteria are technology-agnostic (no implementation details)
 - [x] All acceptance scenarios are defined
@@ -31,7 +31,9 @@
 
 ## Notes
 
-- Validation run 2026-12-07, one iteration, all items pass.
+- Validation run 2026-12-07, one iteration; open items are explained below.
 - Verbatim check (`tools/prd_check/prd_check.py drift`): FR-52 and AC-22.4 match PRD v1.2.
 - FR-52 is verified by AC-22.4 (status filter); the category filter has no criterion of its own in
   PRD v1.2 and is covered by SC-002. Combined filters and the empty filtered list are open questions.
+- Re-validated 2026-12-09 after review: two [NEEDS CLARIFICATION] markers were added to the spec
+  (combined filters; empty filtered list), so these two items stay open until the team decides.

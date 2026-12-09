@@ -6,7 +6,7 @@
 | Priority | Should (PRD v1.2 Section 7.3) |
 | Owned requirements | FR-52 |
 | Owned acceptance criteria (D-137) | AC-22.4 (1) |
-| Referenced, owned elsewhere | FR-43 Operator Reports list (C-15); FR-13 the six categories (C-03); FR-46 statuses (C-18); FR-53 category correction (C-20), FR-54 priority (C-21) — same story US-22 |
+| Referenced, owned elsewhere | FR-43 Operator Reports list (C-15); FR-13 the six categories (C-03); FR-46 statuses (C-18); FR-53 category correction (C-20), FR-54 priority (C-21) — same story US-22; FR-61 status and category names in three languages (C-28) |
 | Screens and wireframes | SCR-12 Operator Reports — filter *(Should)* (WF-06, filters dashed) |
 | Lead | Saeed Khoury (Municipal Operator side: the report queue) — PRD Section 1 |
 | Specification | [`specs/C-16-operator-filter/spec.md`](../../../../specs/C-16-operator-filter/spec.md) — governs implementation |
@@ -15,9 +15,8 @@
 
 ## Problem
 
-As reports accumulate, one list ordered by date (C-15) makes it slow to find, for example, every
-report still In Review or every streetlight report. C-16 lets an Operator filter the list by status
-and by category.
+US-22 asks for filters "so that I can handle the most important reports first". C-16 lets an Operator
+filter the Operator list (C-15) by status and by category (FR-52).
 
 ## Evidence
 
@@ -113,7 +112,7 @@ Owned by the cross-cutting document X-01 (D-139); listed here by reference.
 
 | # | Milestone | Outcome | Status | Plan |
 |---|---|---|---|---|
-| 1 | Filters | An Operator filters the list by status and by category | pending (the MVP CRM, branch `feat/mvp-demo`, already has filters) | — |
+| 1 | Filters | An Operator filters the list by status and by category | pending | — |
 
 ## Open questions
 
@@ -130,13 +129,13 @@ Owned by the cross-cutting document X-01 (D-139); listed here by reference.
 
 | Item | Links |
 |---|---|
-| Goals | G-3 |
-| Requirements | FR-52 (owned); FR-13, FR-43, FR-46, FR-53, FR-54 (referenced) |
+| Goals | None in PRD v1.2 (Appendix A lists no goal for this feature) |
+| Requirements | FR-52 (owned); FR-13, FR-43, FR-46, FR-53, FR-54, FR-61 (referenced) |
 | Stories | US-22 (shared with C-20, C-21) |
 | Acceptance criteria | AC-22.4 |
 | Screens / wireframes | SCR-12 / WF-06 |
 | Decisions | D-137 (AC-22.4 assigned to C-16) |
-| Open questions | Combined filters; empty filtered list |
+| Open questions | none numbered in PRD v1.2; 1 open team question without a PRD number (listed under Open questions) |
 
 ---
 *Status: DRAFT — requirements only. Technical plan pending (`/speckit-plan` after stage 2).*
