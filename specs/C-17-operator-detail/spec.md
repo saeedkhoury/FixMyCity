@@ -67,7 +67,7 @@ Quoted from PRD v1.2 Section 8.5 (owned by C-17).
 - **FR-44**: An Operator can open any report and see its photos, category, whether the category came from an accepted AI suggestion ("AI Suggested") and what the AI suggested, its location (the text, and coordinates when available), description, the reporter's display name, current status and complete history. The Resident's email address and other account details are never shown; the description and photos are shown as the Resident provided them (FR-69).
 - **FR-45**: Opening or viewing a report changes neither its status nor what its owner may do with it.
 
-**Referenced, owned by other features**: FR-43 (C-15), FR-46 to FR-51 (C-18), FR-48 (C-19), FR-70 (C-13), FR-26 and FR-32 (C-24), FR-58 and FR-60 (C-29), FR-53 (C-20, Should), FR-54 (C-21, Should), FR-55 (C-22, Should), FR-73 (C-27, Should), FR-61 to FR-64 (C-28).
+**Referenced, owned by other features**: FR-43 (C-15), FR-46, FR-47, FR-49 to FR-51 (C-18), FR-48 (C-19), FR-70 (C-13), FR-26 and FR-32 (C-24), FR-58 and FR-60 (C-29), FR-53 (C-20, Should), FR-54 (C-21, Should), FR-55 (C-22, Should), FR-73 (C-27, Should), FR-61 to FR-64 (C-28).
 
 **Non-functional requirements that apply** (owned by X-01, D-139): NFR-P4, NFR-R4, NFR-C1, NFR-S1, NFR-S5, NFR-V3, NFR-A5, NFR-A7, NFR-A9.
 

@@ -6,7 +6,7 @@
 | Priority | Must (MVP feature, PRD v1.2 Section 7.2) |
 | Owned requirements | FR-44, FR-45 |
 | Owned acceptance criteria (D-137) | AC-15.2, AC-15.3, AC-15.4 (3) |
-| Referenced, owned elsewhere | FR-43 Operator Reports (C-15); FR-46 to FR-51 Update status (C-18), FR-48 rejection reason (C-19); FR-70 Hide from City Reports (C-13); FR-26, FR-32 AI suggestion and its record (C-24); FR-58 history (C-29); FR-53 category correction (C-20, Should); FR-54 priority (C-21, Should); FR-55 link duplicate (C-22, Should); FR-73 AI-suggested priority (C-27, Should) |
+| Referenced, owned elsewhere | FR-43 Operator Reports (C-15); FR-46, FR-47, FR-49 to FR-51 Update status (C-18), FR-48 rejection reason (C-19); FR-70 Hide from City Reports (C-13); FR-26, FR-32 AI suggestion and its record (C-24); FR-58 history (C-29); FR-53 category correction (C-20, Should); FR-54 priority (C-21, Should); FR-55 link duplicate (C-22, Should); FR-73 AI-suggested priority (C-27, Should) |
 | Screens and wireframes | SCR-13 Operator Report Detail (WF-07) |
 | Lead | Saeed Khoury (Municipal Operator side: operator report detail) — PRD Section 1 |
 | Specification | [`specs/C-17-operator-detail/spec.md`](../../../../specs/C-17-operator-detail/spec.md) — governs implementation |
@@ -15,12 +15,10 @@
 
 ## Problem
 
-To decide what to do with a report, an Operator needs everything the Resident provided — photos,
-category, location, description and history — and needs to know whether the category came from an
-AI suggestion, so they can judge it. At the same time, the Operator must not learn more about the
-Resident than needed, and simply looking at a report must not change it. C-17 shows one report with
-all its details and only the reporter's display name, and guarantees that opening or viewing it
-changes neither its status nor what its owner may do.
+US-15 asks to see each report's details "so that I can decide what to handle". C-17 shows one report
+with its photos, category (and whether it came from an accepted AI suggestion), location,
+description and history, with the reporter's display name as the only account detail (FR-44,
+NFR-V3), and guarantees that opening it changes nothing (FR-45).
 
 ## Evidence
 
@@ -58,8 +56,7 @@ Quoted from PRD v1.2 Section 8.5. The wording of the PRD is authoritative.
 | FR-44 | An Operator can open any report and see its photos, category, whether the category came from an accepted AI suggestion ("AI Suggested") and what the AI suggested, its location (the text, and coordinates when available), description, the reporter's display name, current status and complete history. The Resident's email address and other account details are never shown; the description and photos are shown as the Resident provided them (FR-69). | Operator |
 | FR-45 | Opening or viewing a report changes neither its status nor what its owner may do with it. | Operator |
 
-**Referenced, owned elsewhere:** FR-43 (C-15) — the list that opens SCR-13; FR-46 to FR-51 (C-18)
-and FR-48 (C-19) — Update status, reached from SCR-13; FR-70 (C-13) — Hide from or Show in City
+**Referenced, owned elsewhere:** FR-43 (C-15) — the list that opens SCR-13; FR-46, FR-47, FR-49 to FR-51 (C-18) and FR-48 (C-19) — Update status, reached from SCR-13; FR-70 (C-13) — Hide from or Show in City
 Reports on the same screen; FR-26 and FR-32 (C-24) — the AI suggestion and its recorded outcome that
 FR-44 displays; FR-58 (C-29) — the history entries shown; FR-53, FR-54, FR-55 and FR-73 (C-20, C-21,
 C-22, C-27, Should) — further actions on SCR-13.
@@ -165,7 +162,7 @@ Owned by the cross-cutting document X-01 (D-139); listed here by reference.
 
 | Item | Links |
 |---|---|
-| Goals | G-3 |
+| Goals | G-3 (PRD v1.2 Appendix A) |
 | Requirements | FR-44, FR-45 (owned); FR-26, FR-32, FR-43, FR-46 to FR-51, FR-53 to FR-55, FR-58, FR-70, FR-73 (referenced) |
 | Stories | US-15 (shared with C-15) |
 | Acceptance criteria | AC-15.2, AC-15.3, AC-15.4 |
