@@ -71,7 +71,7 @@ Quoted from PRD v1.2 Section 8.2 (owned by C-04).
 - **FR-11**: If camera access is refused, choosing from the photo library stays available. If neither source is available, the form states that a photo is required and how to allow access in the device settings, and the report cannot be submitted.
 - **FR-12**: If a selected photo cannot be read, or cannot be reduced to the stored-photo limit (NFR-P7, *provisional*), the application says so and asks the Resident to choose another photo. No photo is removed from a report without the Resident being told.
 
-**Referenced, owned by other features**: FR-09 and FR-17 (C-03), FR-24 (C-24), FR-35 (C-08), FR-44 (C-17), FR-39 (C-09, Should), FR-60 (C-29), FR-61 to FR-64 (C-28).
+**Referenced, owned by other features**: FR-09 and FR-17 (C-03), FR-24 (C-24), FR-35 (C-08), FR-44 (C-17), FR-39 (C-09, Should), FR-30 (C-24), FR-73 (C-27, Should), FR-60 (C-29), FR-61 to FR-64 (C-28).
 
 **Non-functional requirements that apply** (owned by X-01, D-139): NFR-P3, NFR-P4, NFR-P7, NFR-R4, NFR-S5, NFR-S8, NFR-V1, NFR-V6, NFR-A3, NFR-A5, NFR-A8, NFR-A11.
 
@@ -92,4 +92,7 @@ Quoted from PRD v1.2 Section 8.2 (owned by C-04).
 
 - The NFR-P7 limits and the accepted photo formats are provisional until OQ-11 is answered; tests use the PRD values.
 - Physical-device camera tests depend on OQ-23; the emulator and simulator are the confirmed test environments (PRD Section 12).
+- Whether faces, number plates or similar details must be hidden before storage or analysis is open (OQ-09) and is decided before implementation; this spec adds no such rule.
+- The photo-upload limits of NFR-R4 are open (OQ-13).
+- Removing or replacing the first photo also clears its AI suggestion (FR-30, owned by C-24).
 - Editing photos (cropping, filters, annotations) and video are not part of PRD v1.2.

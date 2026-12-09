@@ -6,7 +6,7 @@
 | Priority | Must (MVP feature, PRD v1.2 Section 7.2) |
 | Owned requirements | FR-10, FR-11, FR-12 |
 | Owned acceptance criteria (D-137) | AC-05.5, AC-08.1 to AC-08.5 (6) |
-| Referenced, owned elsewhere | FR-09 one to three photos and FR-17 photo required (C-03); FR-24 the first photo sent for AI analysis (C-24); FR-35 and FR-44 photos shown to the owner and to Operators (C-08, C-17); FR-39 replacing a photo of a Submitted report (C-09, Should) |
+| Referenced, owned elsewhere | FR-09 one to three photos and FR-17 photo required (C-03); FR-24 the first photo sent for AI analysis (C-24); FR-35 and FR-44 photos shown to the owner and to Operators (C-08, C-17); FR-39 replacing a photo of a Submitted report (C-09, Should); FR-30 replacing the first photo clears its AI suggestion (C-24); FR-73 replacing the first photo restarts the AI priority suggestion (C-27, Should) |
 | Screens and wireframes | SCR-06 New Report, Photos section (WF-03, WF-04) |
 | Lead | Fdl Abo Shaheen (Resident side: creating a report, photos) — PRD Section 1 |
 | Specification | [`specs/C-04-photos/spec.md`](../../../../specs/C-04-photos/spec.md) — governs implementation |
@@ -15,12 +15,10 @@
 
 ## Problem
 
-A photo is the evidence that lets an Operator understand an issue without calling the Resident
-(PRD Section 3). Residents sometimes photograph the issue on the spot and sometimes use a photo
-taken earlier; some refuse camera or photo-library access, and some files cannot be used. C-04 lets
-a Resident add each photo from either source, view, remove or replace it before submitting, and
-always explains what to do when a photo cannot be added — so that a report is never blocked
-without a reason and no photo disappears silently.
+PRD Section 3.3 states that municipal staff "need reports that arrive with a photo, a location and
+a category". A Resident adds each photo by taking it with the camera or choosing it from the photo
+library (FR-10). When access is refused or a file cannot be used, the Resident needs to know why and
+what to do, "so that I can still complete my report" (US-08).
 
 ## Evidence
 
@@ -64,7 +62,9 @@ Quoted from PRD v1.2 Section 8.2. The wording of the PRD is authoritative.
 **Referenced, owned elsewhere:** FR-09 and FR-17 (C-03) — one to three photos per report and
 refusal of a report without a photo; FR-24 (C-24) — the first photo is the one analysed for a
 category suggestion; FR-35 (C-08) and FR-44 (C-17) — viewing the photos after submission; FR-39
-(C-09, Should) — changing photos of a Submitted report.
+(C-09, Should) — changing photos of a Submitted report; FR-30 (C-24) — removing or replacing the
+first photo clears the category suggestion made for it; FR-73 (C-27, Should) — the same for the AI
+priority suggestion.
 
 ## User stories and acceptance criteria
 
@@ -94,7 +94,9 @@ complete my report.*
 **Criteria owned elsewhere that also verify C-04:** AC-05.2 and AC-05.3 (three photos accepted, no
 fourth, C-03); AC-05.6 (a photo above the NFR-P7 limit refused by the service, C-03); AC-06.1 and
 AC-06.5 (a missing photo named and then added, C-03); AC-19.5 (a photo is served only to its owner
-and Operators, C-29); AC-24.2 (photos have accessible descriptions, X-01).
+and Operators, C-29); AC-24.2 (photos have accessible descriptions, X-01); AC-09.6 (only the first
+photo, without metadata, is sent for analysis, C-24); AC-12.1 to AC-12.5 (replacing the first photo
+and the AI suggestion, C-24).
 
 ## Screens
 
@@ -137,14 +139,17 @@ Owned by the cross-cutting document X-01 (D-139); listed here by reference.
 - A photo that cannot be reduced to the NFR-P7 limit: the Resident is asked to choose another
   (FR-12); a photo that still reaches the service above the limit is refused there (AC-05.6, C-03).
 - Three photos selected: no way to add a fourth (FR-10, AC-05.3).
+- The first photo is removed or replaced: its AI suggestion is cleared and a late result is discarded
+  (FR-30, AC-12.1 to AC-12.5, owned by C-24).
 - Camera behaviour on real hardware is listed as untested unless verified on a device (OQ-23).
 
 ## Scope
 
 **In scope (Must):** adding photos from the camera or the photo library, viewing, removing and
 replacing them before submitting (FR-10), the fallbacks when access is refused (FR-11), and the
-handling of photos that cannot be read or reduced (FR-12), including removal of embedded metadata
-and reduction to the NFR-P7 limits before storage.
+handling of photos that cannot be read or reduced (FR-12). Removing embedded metadata (NFR-V1) and
+reducing photos to the NFR-P7 limits are non-functional requirements held in X-01 (D-139) that
+apply to every stored photo; C-04 is where they take effect.
 
 **Out of scope**
 - The rule that a report needs one to three photos and refusing a report without one — C-03 (FR-09,
@@ -172,6 +177,11 @@ and reduction to the NFR-P7 limits before storage.
 - [ ] OQ-11 — Which photo formats are accepted, and are the NFR-P7 limits confirmed by tests with
   real photos?
 - [ ] OQ-23 — Are physical Android and iOS devices available to test the camera?
+- [ ] OQ-09 — Must faces, number plates or similar details be hidden before a photo is sent for
+  analysis or stored? Removing embedded metadata (NFR-V1) does not answer this; it must be decided
+  before implementation.
+- [ ] OQ-13 — Are the photo-upload limits of NFR-R4 confirmed by tests with real photos and
+  networks?
 
 ## Risks
 
@@ -185,13 +195,13 @@ and reduction to the NFR-P7 limits before storage.
 
 | Item | Links |
 |---|---|
-| Goals | G-1, G-2 (reports arrive complete) |
+| Goals | G-1, G-2, G-7, G-8 (PRD v1.2 Appendix A; G-7 and G-8 through the reporting flow) |
 | Requirements | FR-10, FR-11, FR-12 (owned); FR-09, FR-17, FR-24, FR-35, FR-39, FR-44 (referenced) |
 | Stories | US-05 (shared with C-03), US-08 |
 | Acceptance criteria | AC-05.5, AC-08.1 to AC-08.5 |
 | Screens / wireframes | SCR-06 / WF-03, WF-04 |
 | Decisions | D-137 (criterion ownership) |
-| Open questions | OQ-11, OQ-23 |
+| Open questions | OQ-09, OQ-11, OQ-13, OQ-23 |
 
 ---
 *Status: DRAFT — requirements only. Technical plan pending (`/speckit-plan` after stage 2).*
