@@ -58,7 +58,7 @@ Operator and without an account; inspect City Reports data; open an own report a
 - History entries cannot be edited or deleted by any user, including Operators (FR-59; deletion covered by AC-19.4).
 - Hiding and showing a report create history entries (FR-58, FR-70; AC-27.1, AC-27.3, owned by C-13).
 - Changes under FR-39, FR-40, FR-53 and FR-55 create entries once those Should-have features are built.
-- Entries of a deleted account remain, shown as "Deleted account", until the report's retention ends (DP-14).
+- History entries of a deleted account keep their action, values and time, with the actor shown as "Resident (deleted account)", until the report's retention ends (FR-74 (2), DP-14).
 - Hiding a control in the interface is never the only protection (PRD Section 10.1).
 
 ## Requirements *(mandatory)*
@@ -71,7 +71,7 @@ Quoted from PRD v1.2 Section 8.6 (owned by C-29).
 - **FR-59**: History entries cannot be edited or deleted by any user.
 - **FR-60**: Every request to read or change data is checked at the place where the data is held: against the signed-in account's role and ownership, or, for a request without an account, against what FR-65 and FR-67 allow. A request the account is not permitted to make is refused, whichever screen or tool it comes from. A user cannot change their own role.
 
-**Referenced, owned by other features**: FR-46 to FR-51 (C-18, C-19), FR-70 and FR-67 (C-13), FR-38 (C-08), FR-05 (C-01), FR-39 and FR-40 (C-09, Should), FR-53 (C-20, Should), FR-55 (C-22, Should).
+**Referenced, owned by other features**: FR-46, FR-47, FR-49 to FR-51 (C-18) and FR-48 (C-19), FR-70 and FR-67 (C-13), FR-38 (C-08), FR-05 (C-01), FR-39 and FR-40 (C-09, Should), FR-53 (C-20, Should), FR-55 (C-22, Should).
 
 **Non-functional requirements that apply** (owned by X-01, D-139): NFR-R2, NFR-S1, NFR-S2, NFR-S5, NFR-S7, NFR-S8, NFR-V3, NFR-V7, NFR-V8, NFR-Q2.
 
@@ -91,5 +91,5 @@ Quoted from PRD v1.2 Section 8.6 (owned by C-29).
 
 ## Assumptions
 
-- The technical constraints of the chosen backend (ADR-0001: Operator role set only by a trusted server process; status change and history written in one transaction) are applied in the technical plan; these requirements stay technology-neutral.
+- The backend decision (D-135, ADR-0001) is applied in the technical plan; these requirements stay technology-neutral.
 - Operator accounts are provided by the team (NFR-S2).

@@ -35,6 +35,8 @@
 - Verbatim check (`tools/prd_check/prd_check.py drift`): the 3 owned FRs and 10 owned acceptance
   criteria match PRD v1.2.
 - FR-58 is verified by AC-16.5 (atomic save) and AC-16.1 (entry content, owned by C-18); FR-59 by
-  AC-19.4 (deletion of a history entry refused) — editing an entry has no criterion of its own and is
-  covered by the authorisation tests of NFR-S1; FR-60 by AC-19.1 to AC-19.9.
+  AC-19.4 (deletion of a history entry refused) — coverage gap recorded honestly: editing an entry
+  has no acceptance criterion in PRD v1.2, and the NFR-S1 tests (AC-19.1 to AC-19.7, AC-27.4,
+  AC-28.4) do not cover it; a test derived from FR-59 (edit attempts by a Resident and by an
+  Operator) is added at planning; FR-60 by AC-19.1 to AC-19.9.
 - No inconsistency inside PRD v1.2 was found for this feature.

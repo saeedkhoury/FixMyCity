@@ -6,7 +6,7 @@
 | Priority | Must (MVP feature, PRD v1.2 Section 7.2) |
 | Owned requirements | FR-58, FR-59, FR-60 |
 | Owned acceptance criteria (D-137) | AC-16.5, AC-19.1 to AC-19.9 (10) |
-| Referenced, owned elsewhere | FR-46 to FR-51 status changes (C-18, C-19); FR-70 hiding (C-13); FR-38 Residents see only their own reports (C-08); FR-67 public fields (C-13); FR-05 roles (C-01); FR-39, FR-40 edit and withdraw (C-09, Should); FR-53 category correction (C-20, Should); FR-55 link duplicate (C-22, Should) |
+| Referenced, owned elsewhere | FR-46, FR-47, FR-49 to FR-51 status changes (C-18) and FR-48 rejection reason (C-19); FR-70 hiding (C-13); FR-38 Residents see only their own reports (C-08); FR-67 public fields (C-13); FR-05 roles (C-01); FR-39, FR-40 edit and withdraw (C-09, Should); FR-53 category correction (C-20, Should); FR-55 link duplicate (C-22, Should) |
 | Screens and wireframes | All screens; history shown on SCR-11 Report Detail (WF-05) and SCR-13 Operator Report Detail (WF-07) |
 | Lead | Saeed Khoury (the status history; server-side authorisation FR-60, proposed, confirmed at stage I-1) — PRD Section 1 |
 | Specification | [`specs/C-29-history-authorisation/spec.md`](../../../../specs/C-29-history-authorisation/spec.md) — governs implementation |
@@ -15,13 +15,11 @@
 
 ## Problem
 
-Two things must be true for anyone to trust FixMyCity. First, every handling step must leave a
-permanent, honest record: who changed what, from which value to which, why, and when — and a change
-must never be saved without its record, or the record without the change. Second, every account
-must stay within its permissions even if someone bypasses the screens and calls the data service
-directly: Residents must not read each other's reports, nobody may give themselves a different
-role, and people without an account may see only the public summary. Hiding a button is not
-protection. C-29 owns both guarantees.
+US-16 asks for every handling step to be recorded "so that the Resident can see progress", and US-19
+asks that reports and details are "available only to me and to Operators". C-29 requires a history
+entry saved together with each listed change and never edited or deleted (FR-58, FR-59), and checks
+every request where the data is held, so that hiding a screen is never the only protection (FR-60,
+PRD Section 10.1).
 
 ## Evidence
 
@@ -31,15 +29,16 @@ protection. C-29 owns both guarantees.
 
 ## Users
 
-- **Resident** — relies on their reports being visible only to them and to Operators, and reads the
-  history of their own reports.
+- **Resident** — relies on the private fields of their reports (photos, exact location, history,
+  notes, display name) being available only to them and to Operators, while the public summary of
+  FR-67 appears in City Reports; reads the history of their own reports.
 - **Municipal Operator** — creates history entries through their actions, and is limited by role.
 - **Guest** — may read only what FR-65 and FR-67 allow.
 
 ## Hypothesis
 
 We believe **an atomic, permanent history and permission checks where the data is held** will **make
-every handling step traceable and every report private** for **Residents, Operators and Guests**.
+every handling step traceable and every report's private fields protected** for **Residents, Operators and Guests**.
 We'll know we're right when **all ten owned acceptance criteria pass, 100% of the forbidden requests
 in AC-19.1 to AC-19.7 are refused where the data is held (NFR-S1), and a forced failure never leaves
 a status change without its history entry (NFR-R2)**.
@@ -64,7 +63,7 @@ Quoted from PRD v1.2 Section 8.6. The wording of the PRD is authoritative.
 | FR-59 | History entries cannot be edited or deleted by any user. | Both |
 | FR-60 | Every request to read or change data is checked at the place where the data is held: against the signed-in account's role and ownership, or, for a request without an account, against what FR-65 and FR-67 allow. A request the account is not permitted to make is refused, whichever screen or tool it comes from. A user cannot change their own role. | All |
 
-**Referenced, owned elsewhere:** FR-46 to FR-51 (C-18, C-19) and FR-70 (C-13) — the changes that
+**Referenced, owned elsewhere:** FR-46, FR-47, FR-49 to FR-51 (C-18) and FR-48 (C-19) and FR-70 (C-13) — the changes that
 create history entries in the Must scope; FR-39, FR-40, FR-53 and FR-55 (C-09, C-20, C-22, Should) —
 further changes that will create entries; FR-38 (C-08), FR-67 (C-13) and FR-05 (C-01) — the rules
 that FR-60 enforces.
@@ -140,15 +139,16 @@ Owned by the cross-cutting document X-01 (D-139); listed here by reference.
 
 - A save fails between the status and the history entry: neither changes; error with Retry
   (AC-16.5).
-- A Resident requests another resident's report, a status change, or their own role change by any
-  means: refused (AC-19.1 to AC-19.3).
+- A Resident requests another resident's report beyond the public fields of FR-67 and the limited
+  fields of FR-22 and FR-55, a status change other than withdrawing their own Submitted report
+  (FR-40, Should), or a change of their own role, by any means: refused (AC-19.1 to AC-19.3).
 - An Operator requests deletion of a report or a history entry, or a change to a photo or
   description: refused (AC-19.4).
 - No account: photos, exact location, history, notes, names, creating reports or changing status are
   refused; City Reports returns only the public fields (AC-19.5 to AC-19.8).
 - A Resident's own report returns all its details (AC-19.9).
-- A history entry for a deleted account is kept and shown as "Deleted account" until the report's
-  retention ends (DP-14, C-01).
+- History entries of a deleted account keep their action, values and time, with the actor shown as
+  "Resident (deleted account)", until the report's retention ends (FR-74 (2), DP-14, C-01).
 
 ## Scope
 
@@ -158,15 +158,15 @@ including that no user changes their own role (FR-60).
 
 **Out of scope**
 - The status rules themselves — C-18, C-19; hiding — C-13.
-- An Administrator role or audit screens — Won't in this version (PRD Section 7.5).
+- An Administrator role — Won't in this version (PRD Section 7.5); audit screens — not in PRD v1.2.
 - The concrete security rules and data-service configuration — technical plan (constraints in
   ADR-0001: server-side Operator role, status and history written together).
 
 ## Dependencies
 
 - **C-01** (accounts and roles); **C-18**, **C-19**, **C-13** (changes that create entries);
-  **C-08**, **C-17** (history display); **ADR-0001** backend decision (Firebase), applied in the
-  technical plan only.
+  **C-08**, **C-17** (history display); the backend decision (D-135, ADR-0001), which
+  constrains the technical plan only.
 
 ## Delivery milestones
 
@@ -186,18 +186,18 @@ including that no user changes their own role (FR-60).
 |---|---|---|---|
 | A rule gap lets a Resident read another resident's report | Low | High | Automated authorisation tests send every forbidden request directly (NFR-S1); security review before release |
 | A status change is saved without its history entry | Low | High | Atomic saving (FR-58, NFR-R2); forced-failure test AC-16.5 |
-| An account gains the Operator role | Low | High | Role set only by a trusted server process (ADR-0001); AC-19.3; NFR-S2 |
+| An account gains the Operator role | Low | High | No user can change their own role and Operator accounts exist only when the team provides them (NFR-S2, AC-19.3) |
 
 ## Traceability
 
 | Item | Links |
 |---|---|
-| Goals | G-3 (follow-up is visible) |
+| Goals | G-3 (PRD v1.2 Appendix A) |
 | Requirements | FR-58, FR-59, FR-60 (owned); FR-05, FR-38, FR-39, FR-40, FR-46 to FR-51, FR-53, FR-55, FR-67, FR-70 (referenced) |
 | Stories | US-16 (shared with C-18), US-19 |
 | Acceptance criteria | AC-16.5, AC-19.1 to AC-19.9 |
 | Screens / wireframes | All screens; SCR-11 / WF-05; SCR-13 / WF-07; SCR-14 / WF-08 |
-| Decisions | D-137 (criterion ownership: AC-16.5 assigned to C-29), D-135 / ADR-0001 (Firebase backend, technical constraints only) |
+| Decisions | D-137 (criterion ownership: AC-16.5 assigned to C-29), D-135 / ADR-0001 (backend decision; technical plan only) |
 | Open questions | OQ-24 |
 
 ---
