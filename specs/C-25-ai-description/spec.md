@@ -37,7 +37,9 @@ Description; stub an unusable answer; make two requests; switch AI off.
 
 - Any answer other than plain text of 1 to 500 characters in the requested language is discarded (EXT-5, NFR-S4).
 - With C-25 built, the AI explanation also names the description use (FR-23 (2), owned by C-24).
-- Whether a suggestion replaces text the Resident already typed, and whether the suggestion is recorded with the report, are not stated in PRD v1.2; the team decides before planning (feature PRD open questions).
+- Text already typed when a suggestion arrives: [NEEDS CLARIFICATION: PRD v1.2 does not say whether the proposal replaces it or is shown apart; it only says the Resident can edit, accept or discard]
+- Recording the description suggestion: [NEEDS CLARIFICATION: FR-32 records the category suggestion only; PRD v1.2 does not say whether a description suggestion is recorded]
+- A request that returns no usable text still counts toward the two requests per report: FR-33 limits requests, not successful suggestions, and AC-23.3 removes the action after two requests were made (enforced by the relay, NFR-S6).
 
 ## Requirements *(mandatory)*
 

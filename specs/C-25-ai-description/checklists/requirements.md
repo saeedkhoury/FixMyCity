@@ -1,7 +1,7 @@
 # Specification Quality Checklist: C-25 AI-suggested description
 
 **Purpose**: Validate specification completeness and quality before proceeding to planning
-**Created**: 2026-12-06
+**Created**: 2026-12-07
 **Feature**: [spec.md](../spec.md)
 
 ## Content Quality
@@ -13,8 +13,8 @@
 
 ## Requirement Completeness
 
-- [x] No [NEEDS CLARIFICATION] markers remain
-- [x] Requirements are testable and unambiguous
+- [ ] No [NEEDS CLARIFICATION] markers remain
+- [ ] Requirements are testable and unambiguous
 - [x] Success criteria are measurable
 - [x] Success criteria are technology-agnostic (no implementation details)
 - [x] All acceptance scenarios are defined
@@ -31,9 +31,12 @@
 
 ## Notes
 
-- Validation run 2026-12-07, one iteration, all items pass.
+- Validation run 2026-12-07, one iteration; open items are explained below.
 - Verbatim check (`tools/prd_check/prd_check.py drift`): FR-33 and the 4 owned acceptance criteria
   match PRD v1.2.
 - FR-33 is verified by AC-23.1 (proposal), AC-23.2 (no usable text), AC-23.3 (two requests) and
   AC-23.4 (AI off). Two points are not stated in PRD v1.2 (existing text; recording the suggestion)
   and are listed as open questions.
+- Re-validated 2026-12-09 after review: two [NEEDS CLARIFICATION] markers remain in the spec (text
+  already typed; recording the suggestion), so these two items stay open until the team decides. A
+  request without usable text counts toward the two-request limit (FR-33, AC-23.3).

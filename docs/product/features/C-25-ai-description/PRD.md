@@ -15,11 +15,10 @@
 
 ## Problem
 
-Writing a clear description on a phone takes effort, and many Residents leave it empty or write
-very little. C-25 lets a Resident ask for a suggested description based on the first photo, in their
-interface language, which they can edit, accept or discard. It follows the same consent, data and
-fallback rules as the category suggestion (C-24), and it never fills the field without the
-Resident's action.
+US-23 asks for a suggested description "so that describing the issue takes less effort". C-25 lets a
+Resident request a description based on the first photo, in the interface language, which they can
+edit, accept or discard (FR-33). It follows the consent and data rules of the category suggestion
+(C-24) and never fills the field without the Resident's action.
 
 ## Evidence
 
@@ -104,7 +103,8 @@ Owned by the cross-cutting document X-01 (D-139); listed here by reference.
 ## Edge cases (from the acceptance criteria and the requirements above)
 
 - No usable text: the field is unchanged and a message says no suggestion is available (AC-23.2).
-- Two requests made: the action is not offered (AC-23.3).
+- Two requests made: the action is not offered (AC-23.3). A request that returned no usable text
+  counts toward the two (FR-33 limits requests; NFR-S6).
 - AI suggestions off: the action is not offered (AC-23.4).
 - An answer longer than 500 characters, or not plain text, is discarded (EXT-5: "any other answer is
   discarded").
@@ -149,13 +149,13 @@ Owned by the cross-cutting document X-01 (D-139); listed here by reference.
 
 | Item | Links |
 |---|---|
-| Goals | G-1 |
+| Goals | None in PRD v1.2 (Appendix A lists no goal for this feature) |
 | Requirements | FR-33 (owned); FR-08, FR-16, FR-23, FR-31, FR-61, FR-69 (referenced) |
 | Stories | US-23 |
 | Acceptance criteria | AC-23.1 to AC-23.4 |
 | Screens / wireframes | SCR-06 / WF-03 |
 | Decisions | D-137 |
-| Open questions | Existing text; recording the suggestion; OQ-05, OQ-06 |
+| Open questions | OQ-05, OQ-06; 2 open team questions without a PRD number (listed under Open questions) |
 
 ---
 *Status: DRAFT — requirements only. Technical plan pending (`/speckit-plan` after stage 2).*
