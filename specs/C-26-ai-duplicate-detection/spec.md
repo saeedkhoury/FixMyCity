@@ -31,6 +31,7 @@ nothing happens automatically.
 
 - Nothing is merged, linked or hidden automatically (FR-57); linking stays the Operator's action (FR-55, owned by C-22).
 - No photo is sent for any AI task without its owner's consent (NFR-V4); the privacy rules must say how this applies to C-26.
+- PRD v1.2 as written conflicts with FR-57: FR-31 and NFR-V2 (first photo only, no location, nothing identifying), EXT-5 and NFR-S6 (three AI tasks only) and NFR-V4 (each owner's consent). These are inputs to OQ-18 and are not resolved in this spec.
 
 ## Requirements *(mandatory)*
 

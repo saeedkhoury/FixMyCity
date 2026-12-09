@@ -15,11 +15,9 @@
 
 ## Problem
 
-The same pothole is often photographed by several residents from different angles. A rule based on
-category and distance (C-12) misses these. FR-57 lets AI compare the photos and locations of reports
-and propose possible matches to an Operator, who decides. Comparing residents' photos with each other
-is a new use of personal data, so PRD v1.2 blocks the feature until its own privacy rules are
-defined.
+FR-57 lets AI compare the photos and locations of reports and propose to an Operator reports that may
+show the same problem, even from a different angle; the Operator decides. PRD v1.2 blocks the feature
+until its own privacy rules are defined (OQ-18).
 
 ## Evidence
 
@@ -70,6 +68,14 @@ Quoted from PRD v1.2 Section 8.5. The wording of the PRD is authoritative.
 Owned by X-01 (D-139): NFR-V2, NFR-V4, NFR-V5, NFR-V9, NFR-S3, NFR-S4. NFR-V4 says no photo is sent
 for **any** AI task without its owner's consent, so the privacy rules must cover consent for C-26.
 
+**PRD v1.2 as written conflicts with FR-57 in these places; they are inputs to OQ-18, not resolved
+here:**
+- **FR-31 and NFR-V2** allow only the first photo, with nothing that identifies the Resident and no
+  location, to be sent for AI analysis; FR-57 compares photos and locations of several reports.
+- **EXT-5 and NFR-S6** define exactly three AI tasks (category, description, priority) with their
+  callers and limits; a comparison task is not among them.
+- **NFR-V4** requires each photo owner's consent; FR-57 compares reports of different Residents.
+
 ## Edge cases
 
 - *TBD — depend on the privacy rules (OQ-18) and the criteria the team writes.*
@@ -95,6 +101,7 @@ for **any** AI task without its owner's consent, so the privacy rules must cover
 
 - [ ] **OQ-18 — privacy rules for AI comparison of reports.** Blocking: FR-57 is "not scheduled until
   its own privacy rules are defined".
+- [ ] How OQ-18 resolves the conflicts with FR-31, NFR-V2, EXT-5/NFR-S6 and NFR-V4 listed above.
 - [ ] Story and acceptance criteria for FR-57; screens; lead.
 
 ## Risks
@@ -108,11 +115,11 @@ for **any** AI task without its owner's consent, so the privacy rules must cover
 
 | Item | Links |
 |---|---|
-| Goals | G-3 |
+| Goals | None in PRD v1.2 (Appendix A lists no goal for this feature) |
 | Requirements | FR-57 (owned); FR-22, FR-23, FR-31, FR-55 (referenced) |
 | Stories / criteria | None yet |
 | Decisions | D-137, DP-13 (stays Could) |
-| Open questions | OQ-18 (blocking) |
+| Open questions | OQ-18; 1 open team question without a PRD number (listed under Open questions) |
 
 ---
 *Status: DRAFT — requirements only; Could; blocked by OQ-18; acceptance criteria pending team approval.*
