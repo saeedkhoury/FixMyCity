@@ -6,7 +6,7 @@
 | Priority | Could (PRD v1.2 Section 7.3) |
 | Owned requirements | FR-41 |
 | Owned acceptance criteria (D-137) | None — PRD v1.2 has no story or acceptance criteria for C-11; they are written when the feature is scheduled (PRD Section 9) |
-| Referenced, owned elsewhere | FR-36 in-app "Updated" markers (C-10); FR-46 to FR-51 status changes (C-18) |
+| Referenced, owned elsewhere | FR-36 in-app "Updated" markers (C-10); FR-46, FR-47, FR-49 to FR-51 status changes (C-18) and FR-48 rejection reason (C-19) |
 | Screens and wireframes | None in PRD v1.2; the device's notification permission is asked only if FR-41 is built (PRD Section 12) |
 | Lead | Not assigned in PRD v1.2 (Could) |
 | Specification | [`specs/C-11-push-notifications/spec.md`](../../../../specs/C-11-push-notifications/spec.md) — governs implementation |
@@ -15,9 +15,9 @@
 
 ## Problem
 
-The in-app "Updated" markers (C-10) only help when the Resident opens the application. A
-notification would tell them about a status change while the application is closed. It needs a
-device permission many people refuse, so the markers must keep working without it.
+The in-app "Updated" markers (C-10) are seen only when the Resident opens the application. FR-41
+adds a notification on a status change for Residents who allow notifications, and requires the
+in-app markers to work unchanged without that permission.
 
 ## Evidence
 
@@ -82,7 +82,7 @@ Operators or Guests; email or SMS — not in PRD v1.2.
 
 ## Dependencies
 
-- **C-10**, **C-18**; **EXT-9** notification service. Scheduled only after the MVP and Should features.
+- **C-10**, **C-18**; **EXT-9** notification service. Built only after the MVP works (PRD Section 7.3).
 
 ## Delivery milestones
 
@@ -108,10 +108,11 @@ Operators or Guests; email or SMS — not in PRD v1.2.
 
 | Item | Links |
 |---|---|
-| Goals | G-3 |
+| Goals | None in PRD v1.2 (Appendix A lists no goal for this feature) |
 | Requirements | FR-41 (owned); FR-36, FR-46 to FR-51 (referenced) |
 | Stories / criteria | None yet |
 | Decisions | D-137, D-142 |
+| Open questions | none numbered in PRD v1.2; 3 open team questions without a PRD number (listed under Open questions) |
 
 ---
 *Status: DRAFT — requirements only; Could; acceptance criteria pending team approval.*

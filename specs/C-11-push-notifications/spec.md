@@ -40,7 +40,7 @@ Quoted from PRD v1.2 Section 8.4 (owned by C-11).
 
 - **FR-41**: A Resident who has allowed notifications receives a notification when the status of one of their reports changes. Without that permission, the in-app markers of FR-36 work unchanged.
 
-**Referenced, owned by other features**: FR-36 (C-10), FR-46 to FR-51 (C-18), FR-61 (C-28).
+**Referenced, owned by other features**: FR-36 (C-10), FR-46, FR-47, FR-49 to FR-51 (C-18), FR-48 (C-19), FR-61 (C-28).
 
 **Non-functional requirements that apply** (owned by X-01, D-139): NFR-V9, NFR-S7, NFR-A6.
 
