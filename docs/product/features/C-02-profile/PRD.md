@@ -16,9 +16,8 @@
 ## Problem
 
 The display name chosen at registration (FR-01) is the only account detail Operators see on a
-report (NFR-V3, permission matrix in PRD Section 4). People mistype names or want to change how
-they appear, so a signed-in user needs to correct it later (US-01: "and to correct my name
-later"). The profile also keeps the user's preferred interface language (PRD Section 11.1), whose
+report (NFR-V3, permission matrix in PRD Section 4). US-01 asks that a Resident can "correct my name
+later". The profile also keeps the user's preferred interface language (PRD Section 11.1), whose
 choice is specified by C-28.
 
 ## Evidence
@@ -111,8 +110,9 @@ Owned by the cross-cutting document X-01 (D-139); listed here by reference.
 
 - A name of one character, or only spaces, is refused and the previous name stays (AC-01.6).
 - A name longer than 40 characters is outside FR-06 and is refused (FR-06, NFR-S8).
-- The name is changed while the device has no connection: the change is not saved and an error
-  with Retry is shown (NFR-R4).
+- A save that receives no response for 15 seconds ends with an error and Retry (NFR-R4). What
+  happens when there is no connection at all is not stated for this screen in PRD v1.2 (open
+  question).
 - A name in Arabic or Hebrew is shown as typed in every language (FR-63).
 
 ## Scope
@@ -144,6 +144,8 @@ and keeping the preferred language in the profile.
 - [x] **Can an Operator change their own display name?** Yes — decided by the team on 2026-12-03
   (D-140): FR-06 ("Both") and the permission matrix apply; the "(Resident only)" note in the SCR-04
   screen list of PRD v1.2 is a slip and does not restrict FR-06. PRD v1.2 itself is not edited.
+- [ ] What happens when the display name is saved with no connection at all? (Not stated for
+  SCR-04 in PRD v1.2; NFR-R4 covers only a request without a response for 15 seconds.)
 - [ ] OQ-12 — Is the display-name length (2 to 40) confirmed against the chosen account service and
   security guidance? (Before implementation.)
 
@@ -158,13 +160,13 @@ and keeping the preferred language in the profile.
 
 | Item | Links |
 |---|---|
-| Goals | G-7 (new users report without help) |
+| Goals | G-4, G-7 (PRD v1.2 Appendix A) |
 | Requirements | FR-06 (owned); FR-07, FR-08, FR-03, FR-71, FR-75 (referenced) |
 | Stories | US-01 (shared with C-01) |
 | Acceptance criteria | AC-01.5, AC-01.6 |
 | Screens / wireframes | SCR-04 / WF-14 |
 | Decisions | D-138 (FR-07 owner), D-140 (Operators may change their display name) |
-| Open questions | OQ-12 |
+| Open questions | OQ-12; 1 open team question without a PRD number (listed under Open questions) |
 
 ---
 *Status: DRAFT — requirements only. Technical plan pending (`/speckit-plan` after stage 2).*

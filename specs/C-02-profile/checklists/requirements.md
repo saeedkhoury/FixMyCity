@@ -13,8 +13,8 @@
 
 ## Requirement Completeness
 
-- [x] No [NEEDS CLARIFICATION] markers remain
-- [x] Requirements are testable and unambiguous
+- [ ] No [NEEDS CLARIFICATION] markers remain
+- [ ] Requirements are testable and unambiguous
 - [x] Success criteria are measurable
 - [x] Success criteria are technology-agnostic (no implementation details)
 - [x] All acceptance scenarios are defined
@@ -31,8 +31,10 @@
 
 ## Notes
 
-- Validation run 2026-12-03, one iteration, all items pass.
+- Validation run 2026-12-03, one iteration; open items are explained below.
 - Verbatim check (`tools/prd_check/prd_check.py drift`): FR-06, AC-01.5 and AC-01.6 match PRD v1.2.
 - One inconsistency inside PRD v1.2 was raised and decided by the team (D-140, 2026-12-03): FR-06
   and the permission matrix let Operators change their display name; the "(Resident only)" note in
   the SCR-04 screen list does not restrict it.
+- Re-validated 2026-12-09 after review: one [NEEDS CLARIFICATION] marker (saving with no connection)
+  keeps these two items open until the team decides.

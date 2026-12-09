@@ -27,8 +27,8 @@ open one of the user's reports as an Operator; then try an invalid value.
 
 **Acceptance Scenarios**:
 
-1. **AC-01.5** — **Given** a signed-in user is in Settings, **When** they change the display name to another name of 2 to 40 characters and save, **Then** the new name is stored; Operators see it on that user's reports.
-2. **AC-01.6** — **Given** a signed-in user is in Settings, **When** they enter a display name of one character, or only spaces, **Then** the change is refused with a message next to the field; the previous name stays.
+1. **AC-01.5** — **Given** A signed-in user is in Settings, **When** They change the display name to another name of 2 to 40 characters and save, **Then** The new name is stored; Operators see it on that user's reports
+2. **AC-01.6** — **Given** A signed-in user is in Settings, **When** They enter a display name of one character, or only spaces, **Then** The change is refused with a message next to the field; the previous name stays
 
 ---
 
@@ -52,7 +52,8 @@ Settings and every screen changes immediately without signing out.
 
 - One character or only spaces: refused, previous name kept (AC-01.6).
 - More than 40 characters: outside FR-06, refused where the data is held (NFR-S8).
-- No connection when saving: not saved; an error with Retry (NFR-R4).
+- A save with no response for 15 seconds ends with an error and Retry (NFR-R4).
+- Saving with no connection at all: [NEEDS CLARIFICATION: not stated for SCR-04 in PRD v1.2; NFR-R4 covers only a request without a response for 15 seconds]
 - A name typed in Arabic or Hebrew is shown as typed in every interface language (FR-63).
 - An Operator changes their own display name: allowed by FR-06 ("Both") and the permission matrix (D-140).
 
