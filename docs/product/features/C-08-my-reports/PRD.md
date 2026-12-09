@@ -6,7 +6,7 @@
 | Priority | Must (MVP feature, PRD v1.2 Section 7.2) |
 | Owned requirements | FR-34, FR-35, FR-37, FR-38 |
 | Owned acceptance criteria (D-137) | AC-14.1, AC-14.2, AC-14.4, AC-14.5, AC-14.6 (5) |
-| Referenced, owned elsewhere | FR-36 "Updated" marker and count (C-10); FR-58 history entries and FR-60 server-side checks (C-29); FR-46 to FR-51 status changes and notes (C-18), FR-48 rejection reason (C-19); FR-67 public summary in City Reports (C-13); FR-22 duplicate suggestions (C-12, Should); FR-39, FR-40 Edit and Withdraw (C-09, Should); FR-55 duplicate link (C-22, Should) |
+| Referenced, owned elsewhere | FR-36 "Updated" marker and count (C-10); FR-58 history entries and FR-60 server-side checks (C-29); FR-46, FR-47, FR-49 to FR-51 status changes and notes (C-18), FR-48 rejection reason (C-19); FR-67 public summary in City Reports (C-13); FR-22 duplicate suggestions (C-12, Should); FR-39, FR-40 Edit and Withdraw (C-09, Should); FR-55 duplicate link (C-22, Should) |
 | Screens and wireframes | SCR-05 My Reports (WF-02), SCR-11 Report Detail (WF-05) |
 | Lead | Fdl Abo Shaheen (Resident side: My Reports, report detail and status tracking) — PRD Section 1 |
 | Specification | [`specs/C-08-my-reports/spec.md`](../../../../specs/C-08-my-reports/spec.md) — governs implementation |
@@ -15,12 +15,12 @@
 
 ## Problem
 
-After reporting by telephone, residents rarely learn what happened and call again to ask (PRD
-Section 3). That costs residents time and the municipality hotline capacity. C-08 gives each
-Resident a private list of their own reports and a detail screen with the current status and the
-complete, timestamped history, including any Operator note or rejection reason — so the Resident
-knows what happened without calling (G-3). It also guarantees that a Resident never sees another
-resident's report beyond the public summary.
+PRD Section 3.1 says residents have "limited means to learn whether anything was done", and
+Section 3.3 states the need to "see what happened to it without calling again". US-14 asks to see
+the status and history of one's reports "so that I know what happened without calling". C-08 gives
+each Resident a list of their own reports and a detail screen with the current status and the
+complete, timestamped history, and keeps other residents' reports private except for the public
+summary (FR-38).
 
 ## Evidence
 
@@ -65,7 +65,7 @@ Quoted from PRD v1.2 Section 8.4. The wording of the PRD is authoritative.
 
 **Referenced, owned elsewhere:** FR-36 (C-10) — the "Updated" marker and count on the same list;
 FR-58 and FR-60 (C-29) — what each history entry holds and the server-side enforcement of FR-38;
-FR-46 to FR-51 (C-18) and FR-48 (C-19) — the status changes, notes and reasons shown; FR-67 (C-13),
+FR-46, FR-47, FR-49 to FR-51 (C-18) and FR-48 (C-19) — the status changes, notes and reasons shown; FR-67 (C-13),
 FR-22 (C-12, Should) and FR-55 (C-22, Should) — the only exceptions to FR-38; FR-39 and FR-40 (C-09,
 Should) — Edit and Withdraw on Report Detail.
 
@@ -179,7 +179,7 @@ keeping other residents' reports private (FR-38).
 
 | Item | Links |
 |---|---|
-| Goals | G-3 (follow-up is visible) |
+| Goals | G-3 (PRD v1.2 Appendix A) |
 | Requirements | FR-34, FR-35, FR-37, FR-38 (owned); FR-22, FR-36, FR-39, FR-40, FR-46 to FR-51, FR-55, FR-58, FR-60, FR-67 (referenced) |
 | Stories | US-14 (shared with C-10) |
 | Acceptance criteria | AC-14.1, AC-14.2, AC-14.4, AC-14.5, AC-14.6 |

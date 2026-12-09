@@ -83,7 +83,7 @@ Quoted from PRD v1.2 Section 8.4 (owned by C-08).
 - **FR-37**: Opening or refreshing My Reports or Report Detail shows the status currently stored for each report.
 - **FR-38**: A Resident cannot view, change or receive any other resident's report through the application, except the public summary of FR-67 and the limited information in FR-22 and FR-55.
 
-**Referenced, owned by other features**: FR-36 (C-10), FR-46 to FR-51 (C-18), FR-48 (C-19), FR-58 to FR-60 (C-29), FR-67 (C-13), FR-22 (C-12, Should), FR-39 and FR-40 (C-09, Should), FR-55 (C-22, Should), FR-61 to FR-64 (C-28).
+**Referenced, owned by other features**: FR-36 (C-10), FR-46, FR-47, FR-49 to FR-51 (C-18), FR-48 (C-19), FR-58 to FR-60 (C-29), FR-67 (C-13), FR-22 (C-12, Should), FR-39 and FR-40 (C-09, Should), FR-55 (C-22, Should), FR-61 to FR-64 (C-28).
 
 **Non-functional requirements that apply** (owned by X-01, D-139): NFR-P1, NFR-P4, NFR-P5, NFR-R4, NFR-C1, NFR-C3, NFR-S1, NFR-S5, NFR-V6, NFR-V7, NFR-A1 to NFR-A13.
 

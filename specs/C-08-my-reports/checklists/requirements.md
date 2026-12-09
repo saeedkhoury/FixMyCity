@@ -34,7 +34,8 @@
 - Validation run 2026-12-06, one iteration, all items pass.
 - Verbatim check (`tools/prd_check/prd_check.py drift`): the 4 owned FRs and 5 owned acceptance
   criteria match PRD v1.2.
-- FR-34 is verified by AC-14.1 and AC-14.4; FR-35 by AC-14.2 and AC-14.6; FR-37 by AC-14.5 and the
-  NFR-P5 timed runs; FR-38 by AC-19.1 (owned by C-29), because its enforcement is server-side
+- FR-34 is verified by AC-14.1 and AC-14.4; FR-35 by AC-14.2 and AC-14.6; FR-37 has no
+  criterion of its own in PRD v1.2 — it is verified indirectly by AC-14.2 and AC-14.3 and by the
+  NFR-P5 timed runs (AC-14.5 covers the no-connection state); FR-38 by AC-19.1 (owned by C-29), because its enforcement is server-side
   (FR-60).
 - No inconsistency inside PRD v1.2 was found for this feature.
