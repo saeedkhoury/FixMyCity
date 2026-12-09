@@ -15,8 +15,8 @@
 
 ## Problem
 
-Operators have no quick view of the workload — how many reports are waiting, in progress or
-resolved, and which categories dominate. C-23 shows counts of reports by status and by category.
+FR-56 lets an Operator view the number of reports by status and by category. PRD v1.2 gives no
+further rationale; this feature is a Could-have.
 
 ## Evidence
 
@@ -37,7 +37,7 @@ We believe **counts by status and category** will **give Operators an overview o
 | Metric | Target | How measured | Source |
 |---|---|---|---|
 | Acceptance criteria for FR-56 passing | All (to be written) | Acceptance tests | PRD Section 9 |
-| Counts equal to the reports in the list | 100% | Tests with seeded data | FR-56 |
+| Counts equal to the reports they describe, once the team defines which reports are counted | 100% | Tests with seeded data | FR-56 |
 
 ## Functional requirements (owned)
 
@@ -61,7 +61,9 @@ Quoted from PRD v1.2 Section 8.5. The wording of the PRD is authoritative.
 
 ## Non-functional requirements that apply
 
-Owned by X-01 (D-139): NFR-S1 (Operators only), NFR-C1, NFR-A5, NFR-A7; FR-61 (C-28).
+Owned by X-01 (D-139): NFR-C1, NFR-A5, NFR-A7.
+
+Referenced: FR-60 (only Operators may read the counts, C-29); FR-61 (C-28).
 
 ## Edge cases
 
@@ -75,19 +77,20 @@ time, export — not in PRD v1.2; a web dashboard — after the first version (P
 
 ## Dependencies
 
-- **C-15**. Scheduled only after the MVP and Should features.
+- **C-15**. Built only after the MVP works (PRD Section 7.3).
 
 ## Delivery milestones
 
 | # | Milestone | Outcome | Status | Plan |
 |---|---|---|---|---|
 | 0 | Acceptance criteria | The team writes and approves the story and criteria for FR-56 | pending | — |
-| 1 | Summary counts | Operators see counts by status and by category | pending (the MVP CRM, branch `feat/mvp-demo`, shows counters) | — |
+| 1 | Summary counts | Operators see counts by status and by category | pending | — |
 
 ## Open questions
 
 - [ ] Story and acceptance criteria for FR-56 (when scheduled).
-- [ ] Which reports are counted (hidden, withdrawn, duplicate) and the empty state.
+- [ ] Which reports are counted (hidden, withdrawn, duplicate), whether counts follow the list's
+  filters (C-16), and the empty state.
 - [ ] Lead.
 
 ## Risks
@@ -100,11 +103,12 @@ time, export — not in PRD v1.2; a web dashboard — after the first version (P
 
 | Item | Links |
 |---|---|
-| Goals | G-3 |
+| Goals | None in PRD v1.2 (Appendix A lists no goal for this feature) |
 | Requirements | FR-56 (owned); FR-13, FR-43, FR-46 (referenced) |
 | Stories / criteria | None yet |
 | Screens | SCR-16 / — |
 | Decisions | D-137 |
+| Open questions | none numbered in PRD v1.2; 3 open team questions without a PRD number (listed under Open questions) |
 
 ---
 *Status: DRAFT — requirements only; Could; acceptance criteria pending team approval.*

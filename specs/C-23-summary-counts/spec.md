@@ -28,7 +28,7 @@
 
 ### Edge Cases
 
-- Only Operators can view the counts (FR-60, NFR-S1).
+- Only Operators can view the counts (FR-60, owned by C-29).
 - No connection: connection-error state with Retry (NFR-C1).
 
 ## Requirements *(mandatory)*
@@ -41,15 +41,15 @@ Quoted from PRD v1.2 Section 8.5 (owned by C-23).
 
 **Referenced, owned by other features**: FR-43 (C-15), FR-13 (C-03), FR-46 (C-18), FR-60 (C-29), FR-61 (C-28).
 
-**Non-functional requirements that apply** (owned by X-01, D-139): NFR-S1, NFR-C1, NFR-A5, NFR-A7.
+**Non-functional requirements that apply** (owned by X-01, D-139): NFR-C1, NFR-A5, NFR-A7.
 
 ## Success Criteria *(mandatory)*
 
 ### Measurable Outcomes
 
 - **SC-001**: All acceptance criteria the team approves for FR-56 pass.
-- **SC-002**: In tests with seeded data, 100% of counts equal the matching reports in the Operator list.
+- **SC-002**: In tests with seeded data, 100% of counts equal the reports they describe, once the team has defined which reports are counted (hidden, withdrawn, duplicate) and whether counts follow the Operator list's filters (C-16).
 
 ## Assumptions
 
-- SCR-16 is reached from Operator Reports (PRD Section 10.1); the MVP CRM already shows counters.
+- SCR-16 is reached from Operator Reports (PRD Section 10.1).
