@@ -1,7 +1,7 @@
 # Specification Quality Checklist: C-30 Offline drafts
 
 **Purpose**: Validate specification completeness and quality before proceeding to planning
-**Created**: 2026-12-06
+**Created**: 2026-12-07
 **Feature**: [spec.md](../spec.md)
 
 ## Content Quality
@@ -32,7 +32,8 @@
 ## Notes
 
 - Validation run 2026-12-07, one iteration. Three items are open by design: PRD v1.2 has no story or
-  acceptance criteria for C-30, and NFR-C4 and NFR-V6 exclude offline reporting in this version, so
+  acceptance criteria for C-30, and NFR-C4, NFR-V6, FR-72/DP-07, DP-06 and the Section 12 local-storage row exclude saved
+  reports in this version, so
   one [NEEDS CLARIFICATION] marker remains and the acceptance scenarios are not defined.
 - Verbatim check (`tools/prd_check/prd_check.py drift`): FR-42 matches PRD v1.2; the NFR-C4 and
   NFR-V6 quotes were checked by hand.

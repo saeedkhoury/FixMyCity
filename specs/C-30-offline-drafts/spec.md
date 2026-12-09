@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-07
 
-**Status**: Draft — acceptance criteria pending (team); requires revising NFR-C4 and NFR-V6; Could, not scheduled
+**Status**: Draft — acceptance criteria pending (team); requires revising the no-drafts rules of PRD v1.2; Could, not scheduled
 
 **Input**: User description: "C-30 Offline drafts, sent when a connection returns, for FixMyCity (Could). Source of truth: PRD v1.2 FR-42. PRD v1.2 has no story or acceptance criteria for C-30, and NFR-C4 and NFR-V6 exclude offline reporting in this version."
 
@@ -21,7 +21,7 @@ connection is available.
 
 **Why this priority**: It is the whole of C-30.
 
-**Independent Test**: [NEEDS CLARIFICATION: NFR-C4 and NFR-V6 must first be revised for the version that includes C-30, and the team writes the story and Given/When/Then criteria for FR-42 (saving on the device; submitting later under FR-17 to FR-20)]
+**Independent Test**: [NEEDS CLARIFICATION: NFR-C4, NFR-V6, FR-72/DP-07, DP-06 and the Section 12 local-storage row must first be revised for the version that includes C-30, and the team writes the story and Given/When/Then criteria for FR-42 (saving on the device; submitting later under FR-17 to FR-20)]
 
 **Acceptance Scenarios**: none in PRD v1.2 — to be written and approved by the team.
 
@@ -29,8 +29,8 @@ connection is available.
 
 ### Edge Cases
 
-- A draft is submitted under the same rules as any report, creating exactly one report (FR-19, NFR-R3, owned by C-03).
-- The sign-in session ended before sending, or a photo can no longer be read: handled as FR-72 and FR-12 describe; details are set with the criteria.
+- A draft is submitted under the same rules as any report, creating exactly one report (FR-19, owned by C-03; NFR-R3, owned by X-01).
+- The sign-in session ended before sending, or a photo can no longer be read: set with the criteria; FR-72 as written cannot apply, because it says an unsubmitted form is lost (FR-12 for unreadable photos).
 
 ## Requirements *(mandatory)*
 
@@ -42,7 +42,7 @@ Quoted from PRD v1.2 Section 8.4 (owned by C-30).
 
 **Referenced, owned by other features**: FR-17 to FR-20 (C-03), FR-10 to FR-12 (C-04), FR-72 (C-01).
 
-**Non-functional requirements that must change before C-30** (owned by X-01, D-139): NFR-C4 (no offline reporting in this version) and NFR-V6 (no report saved on the device in this version). Also relevant: NFR-V1, NFR-R3.
+**Rules that must change before C-30**: NFR-C4 (no offline reporting in this version) and NFR-V6 (no report saved on the device in this version), owned by X-01 (D-139); FR-72 with DP-07 (an unsubmitted form is lost when the session ends, C-01); DP-06 (warning that unsubmitted content will be lost); and the PRD Section 12 local-storage row (no report data on the device). Also relevant: NFR-V1, NFR-R3.
 
 ## Success Criteria *(mandatory)*
 
@@ -53,4 +53,5 @@ Quoted from PRD v1.2 Section 8.4 (owned by C-30).
 
 ## Assumptions
 
-- C-30 is not part of this version: NFR-C4 and NFR-V6 apply until the team revises them and records the decision.
+- C-30 is not part of this version: NFR-C4, NFR-V6, FR-72/DP-07, DP-06 and the Section 12 local-storage row apply until the team revises them and records the decision.
+- Whether a saved draft is sent automatically or by the Resident is not decided (FR-42 allows either).

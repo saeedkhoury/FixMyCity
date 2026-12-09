@@ -15,9 +15,8 @@
 
 ## Problem
 
-In this version a report can be sent only while connected, and an unsubmitted form is lost when the
-application is closed (NFR-C4). A Resident who finds a problem in a place with no signal must
-remember to report it later. C-30 would let the Resident save an unfinished report on the device and
+In this version a report is sent only while connected, and an unsubmitted form is lost when the
+application is closed (NFR-C4). FR-42 would let a Resident save an unfinished report on the device and
 submit it when a connection is available.
 
 ## Evidence
@@ -64,41 +63,49 @@ Quoted from PRD v1.2 Section 8.4. The wording of the PRD is authoritative.
 
 ## Non-functional requirements that apply
 
-Owned by X-01 (D-139). **Building C-30 requires changing two approved requirements, which state the
-current version's limits:**
+Owned by X-01 (D-139). **PRD v1.2 states in several places that this version keeps no unsubmitted
+report.** Building C-30 requires the team to revise all of them together and record the decision:
 - **NFR-C4** — "This version has no offline reporting: a report is sent only while connected, and a
-  form that was not submitted is lost if the application is closed."
+  form that was not submitted is lost if the application is closed." (verified by AC-13.5, C-03)
 - **NFR-V6** — "The device keeps only the sign-in session and the selected language; no report is
   saved on the device for later sending in this version."
+- **FR-72 and DP-07** — when the sign-in session ends, a report form that was not submitted is lost
+  and the message says so (AC-02.6, C-01).
+- **DP-06** — leaving New Report with unsubmitted content warns that it will be lost (AC-13.5, C-03).
+- **PRD Section 12, "Local storage" row** — no report data is kept on the device in this version.
 
-Also relevant: NFR-V1 (photos without metadata), NFR-R3 (exactly one report per submission).
+This document does not propose the new wording. Also relevant: NFR-V1 (photos without metadata) and
+NFR-R3 (exactly one report per submission, X-01).
 
 ## Edge cases
 
 - *TBD — depend on the criteria the team writes*: for example, the sign-in session has ended when the
-  draft is sent (FR-72), or a draft's photos can no longer be read (FR-12).
+  draft is sent, or a draft's photos can no longer be read (FR-12). FR-72 cannot serve as the rule
+  for drafts as written, because it says an unsubmitted form is lost.
 
 ## Scope
 
-**In scope (Could):** saving and later submitting an unfinished report (FR-42). **Out of scope:**
-automatic background sending without the Resident's action — *not specified in PRD v1.2; TBD*.
+**In scope (Could):** saving and later submitting an unfinished report (FR-42). **Not decided:**
+whether a saved draft is sent automatically when a connection returns or only by the Resident's
+action — FR-42 allows either (open question).
 
 ## Dependencies
 
-- **C-03**, **C-04**; a decision to revise NFR-C4 and NFR-V6. Scheduled only after the MVP and Should
-  features.
+- **C-03**, **C-04**; a team decision revising NFR-C4, NFR-V6, FR-72/DP-07, DP-06 and the
+  Section 12 local-storage row. Built only after the MVP works (PRD Section 7.3).
 
 ## Delivery milestones
 
 | # | Milestone | Outcome | Status | Plan |
 |---|---|---|---|---|
-| 0 | Requirement change | The team revises NFR-C4 and NFR-V6 for the version that includes C-30 and records the decision | pending — blocking | — |
+| 0 | Requirement change | The team revises NFR-C4, NFR-V6, FR-72/DP-07, DP-06 and the Section 12 local-storage row for the version that includes C-30 and records the decision | pending — blocking | — |
 | 1 | Acceptance criteria | The team writes and approves the story and criteria for FR-42 | pending | — |
 | 2 | Offline drafts | A Resident saves an unfinished report on the device and submits it later | pending | — |
 
 ## Open questions
 
-- [ ] Revising NFR-C4 and NFR-V6 for a version with C-30 (blocking).
+- [ ] Revising NFR-C4, NFR-V6, FR-72/DP-07, DP-06 and the Section 12 local-storage row for a version
+  with C-30 (blocking).
 - [ ] Story and acceptance criteria for FR-42; whether sending is automatic or by the Resident; lead.
 
 ## Risks
@@ -112,10 +119,11 @@ automatic background sending without the Resident's action — *not specified in
 
 | Item | Links |
 |---|---|
-| Goals | G-2 |
-| Requirements | FR-42 (owned); FR-10 to FR-12, FR-17 to FR-20, FR-72 (referenced); NFR-C4, NFR-V6 (must change) |
+| Goals | None in PRD v1.2 (Appendix A lists no goal for this feature) |
+| Requirements | FR-42 (owned); FR-10 to FR-12, FR-17 to FR-20, FR-72 (referenced); NFR-C4, NFR-V6, FR-72/DP-07, DP-06 and the Section 12 local-storage row (must change) |
 | Stories / criteria | None yet |
 | Decisions | D-137 |
+| Open questions | none numbered in PRD v1.2; 2 open team questions without a PRD number (listed under Open questions) |
 
 ---
-*Status: DRAFT — requirements only; Could; blocked by NFR-C4 and NFR-V6; acceptance criteria pending team approval.*
+*Status: DRAFT — requirements only; Could; blocked by the no-drafts rules of PRD v1.2; acceptance criteria pending team approval.*
