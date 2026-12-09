@@ -15,12 +15,11 @@
 
 ## Problem
 
-Residents call back because they cannot see whether anything is happening (PRD Section 3). The
-Operator therefore records each step of handling as a status — Submitted, In Review, In Progress,
-Resolved or Rejected — optionally with a note the Resident reads. To keep the record trustworthy,
-only sensible transitions are allowed, final statuses cannot be reopened, two Operators can never
-overwrite each other's change, and Operators cannot delete reports or alter what the Resident
-wrote. C-18 delivers this controlled workflow.
+PRD Section 3.1 says residents have "limited means to learn whether anything was done", and US-16
+asks the Operator to record each step "so that the Resident can see progress". C-18 lets the Operator
+move a report along the allowed statuses with an optional note (FR-46, FR-47), keeps final statuses
+final (FR-49), prevents one Operator from overwriting another's change (FR-50), and stops Operators
+from deleting reports or changing what the Resident provided (FR-51).
 
 ## Evidence
 
@@ -48,7 +47,7 @@ changes are recorded in the history and visible to the owner with date and time 
 |---|---|---|---|
 | Owned acceptance criteria passing | 9 of 9 | Acceptance tests | D-137 |
 | Status changes recorded and visible to the owner | 100% with date and time | Test after Operator changes | G-3 |
-| Disallowed transitions that are saved | 0 | Direct requests in tests (AC-16.4) | FR-46, NFR-S1 |
+| Disallowed transitions that are saved | 0 | Direct requests in tests (AC-16.4) | FR-46, FR-60 (C-29), NFR-S8 |
 | Concurrent changes that overwrite an earlier change | 0 | AC-18.1, AC-18.2 | FR-50 |
 
 ## Functional requirements (owned)
@@ -136,8 +135,8 @@ Owned by the cross-cutting document X-01 (D-139); listed here by reference.
 |---|---|
 | Performance | NFR-P4, NFR-P5 (the owner sees the new status within 5 seconds of refreshing) |
 | Reliability | NFR-R2 (status and history entry saved together), NFR-R4 (15-second limit with Retry) |
-| Security | NFR-S1 (disallowed transitions and FR-51 actions refused where the data is held), NFR-S8 (notes of at most 500 characters checked where the data is held) |
-| Accessibility | NFR-A6 (status changes announced), NFR-A7, NFR-A8, NFR-A10 (focus in the Update Status dialog) |
+| Security | FR-60 (disallowed transitions refused where the data is held, C-29); NFR-S1 through AC-19.2 (a Resident's status change) and AC-19.4 (an Operator deleting a report or changing a photo or description, FR-51); NFR-S8 (notes of at most 500 characters checked where the data is held) |
+| Accessibility | NFR-A6 (status changes announced), NFR-A7, NFR-A8, NFR-A10 (applies if Update Status is presented as a dialog; SCR-14 is listed as a screen) |
 | Languages | FR-61 to FR-64 (C-28): status names in three languages; notes shown as written (FR-63) |
 
 ## Edge cases (from the acceptance criteria and the requirements above)
@@ -188,14 +187,14 @@ Owned by the cross-cutting document X-01 (D-139); listed here by reference.
 | Risk | Likelihood | Impact | Mitigation |
 |---|---|---|---|
 | Two Operators record conflicting steps | Medium | High | FR-50 refusal with the current state; AC-18.1, AC-18.2 |
-| A disallowed transition is saved through a direct request | Low | High | Transitions enforced where the data is held (FR-60, NFR-S1); AC-16.4 |
+| A disallowed transition is saved through a direct request | Low | High | Transitions enforced where the data is held (FR-60, C-29); AC-16.4 |
 | A note contains wording that confuses or upsets the Resident | Low | Medium | Notes are optional and shown as written; team guidance for Operators during the demo |
 
 ## Traceability
 
 | Item | Links |
 |---|---|
-| Goals | G-3 (follow-up is visible) |
+| Goals | G-3 (PRD v1.2 Appendix A) |
 | Requirements | FR-46, FR-47, FR-49, FR-50, FR-51 (owned); FR-36, FR-40, FR-44, FR-48, FR-55, FR-58 to FR-60 (referenced) |
 | Stories | US-16 (shared with C-29), US-17 (shared with C-19), US-18 |
 | Acceptance criteria | AC-16.1 to AC-16.4, AC-17.3, AC-18.1 to AC-18.4 |

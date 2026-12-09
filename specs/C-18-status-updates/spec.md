@@ -103,7 +103,7 @@ Quoted from PRD v1.2 Section 8.5 (owned by C-18).
 
 - **SC-001**: All nine owned acceptance criteria pass.
 - **SC-002**: 100% of Operator status changes appear in the history and to the owner with date and time (G-3).
-- **SC-003**: 0 disallowed transitions are saved, including by direct requests (FR-46, FR-49, NFR-S1).
+- **SC-003**: 0 disallowed transitions are saved, including by direct requests (FR-46, FR-49, FR-60, NFR-S8).
 - **SC-004**: 0 concurrent changes overwrite an earlier change (FR-50).
 
 ## Assumptions

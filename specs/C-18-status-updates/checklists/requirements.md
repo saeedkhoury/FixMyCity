@@ -34,7 +34,8 @@
 - Validation run 2026-12-06, one iteration, all items pass.
 - Verbatim check (`tools/prd_check/prd_check.py drift`): the 5 owned FRs and 9 owned acceptance
   criteria match PRD v1.2.
-- FR-46 is verified by AC-16.1, AC-16.2, AC-16.4; FR-47 by AC-16.2 and AC-16.3; FR-49 by AC-17.3
+- FR-46 is verified by AC-16.1, AC-16.2, AC-16.4; FR-47 by AC-16.2 and AC-16.3 (its clause "a note cannot be added without a status change" has no
+  criterion of its own in PRD v1.2 and is checked by a test derived from FR-47 at planning); FR-49 by AC-17.3
   and AC-18.2; FR-50 by AC-18.1 to AC-18.4; FR-51 by AC-19.4 (owned by C-29), because it is
   enforced where the data is held.
 - No inconsistency inside PRD v1.2 was found for this feature.
