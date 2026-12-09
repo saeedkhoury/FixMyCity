@@ -19,7 +19,7 @@
 *No PRD story yet (PRD Section 9).* The Resident corrects the report's position on a map, with or
 without dragging.
 
-**Why this priority**: It is the whole of FR-21; it improves position accuracy after the MVP.
+**Why this priority**: It is the whole of FR-21 (Should-have, built only after the MVP works).
 
 **Independent Test**: [NEEDS CLARIFICATION: the team writes the story and its Given/When/Then
 acceptance criteria for FR-21 when C-07 is scheduled (PRD Section 9); they must cover adjusting the
@@ -35,6 +35,7 @@ position on a map, and setting it without a dragging gesture (NFR-A11)]
 - The map service is unavailable: manual entry remains (EXT-8; FR-15, owned by C-06).
 - In Arabic and Hebrew the map is not mirrored (FR-62, owned by C-28).
 - Coordinates never appear in City Reports (FR-67, NFR-V8).
+- Whether the public street or area (FR-68) is looked up again after the position is adjusted is not stated in PRD v1.2; the team decides when C-07 is scheduled.
 
 ## Requirements *(mandatory)*
 

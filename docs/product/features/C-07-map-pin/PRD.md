@@ -15,10 +15,9 @@
 
 ## Problem
 
-A detected position can be off by tens of metres, and typed text (C-06) cannot point at an exact
-spot such as one lamp post in a long street. C-07 lets the Resident correct the report's position on
-a map. Because dragging is hard or impossible for some people (NFR-A11, WCAG 2.5.7), the position
-must also be settable without a dragging gesture.
+A detected position may be wrong (AC-07.3), and typed text (C-06) is not a position. FR-21 lets the
+Resident adjust the report's position on a map. Because no action may require a dragging gesture
+(NFR-A11), the position must also be settable without dragging.
 
 ## Evidence
 
@@ -54,7 +53,7 @@ Quoted from PRD v1.2 Section 8.2. The wording of the PRD is authoritative.
 
 **Referenced, owned elsewhere:** FR-14 (C-05) — the detected position the map starts from; FR-15
 (C-06) — typed location, which stays available; FR-68 (C-13) — the public street or area is looked up
-from the position; FR-76 (C-31) — the City Reports map, which uses the same map service (EXT-8).
+when a position was obtained (whether again after a map adjustment is open); FR-76 (C-31) — the City Reports map, which uses the same map service (EXT-8).
 
 ## User stories and acceptance criteria
 
@@ -108,7 +107,7 @@ Owned by the cross-cutting document X-01 (D-139); listed here by reference.
 
 ## Dependencies
 
-- **C-05**, **C-06**, **C-13** (street or area from the new position); **EXT-8** map service
+- **C-05**, **C-06**, **C-13** (public street or area; whether it is refreshed after a map adjustment is open); **EXT-8** map service
   (OQ-16). Built only after the MVP works (PRD Section 7.2).
 
 ## Delivery milestones
@@ -123,6 +122,8 @@ Owned by the cross-cutting document X-01 (D-139); listed here by reference.
 - [ ] **Story and acceptance criteria for FR-21** — to be written and approved by the team when the
   feature is scheduled (PRD Section 9).
 - [ ] OQ-16 — Which map service is used?
+- [ ] Is the public street or area (FR-68) looked up again after the position is adjusted on the
+  map? PRD v1.2 says only that the lookup runs "when a position was obtained" — TBD with the team.
 
 ## Risks
 
@@ -135,13 +136,13 @@ Owned by the cross-cutting document X-01 (D-139); listed here by reference.
 
 | Item | Links |
 |---|---|
-| Goals | G-2 (reports arrive complete) |
+| Goals | None in PRD v1.2 (Appendix A lists no goal for this feature) |
 | Requirements | FR-21 (owned); FR-14, FR-15, FR-68, FR-76 (referenced) |
 | Stories | None yet |
 | Acceptance criteria | None yet |
 | Screens / wireframes | SCR-08 / WF-16 |
 | Decisions | D-137 (criterion ownership) |
-| Open questions | Criteria for FR-21; OQ-16 |
+| Open questions | OQ-16; 2 open team questions without a PRD number (listed under Open questions) |
 
 ---
 *Status: DRAFT — requirements only; acceptance criteria pending team approval. Technical plan pending.*
