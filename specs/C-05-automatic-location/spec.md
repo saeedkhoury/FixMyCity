@@ -65,7 +65,7 @@ Quoted from PRD v1.2 Section 8.2 (owned by C-05).
 
 **Referenced, owned by other features**: FR-15 (C-06), FR-17 (C-03), FR-68 (C-13), FR-21 (C-07, Should), FR-22 (C-12, Should), FR-76 (C-31, Should), FR-61 to FR-64 (C-28).
 
-**Non-functional requirements that apply** (owned by X-01, D-139): NFR-P4, NFR-S8, NFR-V8, NFR-V9, NFR-A6, NFR-A7, NFR-A8.
+**Non-functional requirements that apply** (owned by X-01, D-139): NFR-P4, NFR-S8, NFR-V8, NFR-V9, NFR-A5, NFR-A7, NFR-A8.
 
 ### Key Entities
 
@@ -76,11 +76,12 @@ Quoted from PRD v1.2 Section 8.2 (owned by C-05).
 ### Measurable Outcomes
 
 - **SC-001**: Both owned acceptance criteria (AC-07.2, AC-07.5) pass.
-- **SC-002**: When no position arrives, manual entry is offered 10 seconds after New Report starts looking, in 100% of test runs (FR-14).
+- **SC-002**: When no position arrives within 10 seconds, manual entry is offered, in 100% of test runs (FR-14, AC-07.2). PRD v1.2 does not define when the 10 seconds start; tests start them when New Report requests the position.
 - **SC-003**: 0% of City Reports data contains coordinates (FR-67, NFR-V8).
 
 ## Assumptions
 
 - Tests use simulated positions on the emulator and simulator; physical-device checks depend on OQ-23.
+- AC-07.5 depends on the address lookup (EXT-10), still open as OQ-04 (decision before stage I-3); until then it can be tested only with a simulated lookup.
 - The address lookup that fills in the street or area is specified by C-13 (FR-68, EXT-10).
 - The position is obtained only while New Report is open; background tracking is not part of PRD v1.2.

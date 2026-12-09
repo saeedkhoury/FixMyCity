@@ -15,12 +15,11 @@
 
 ## Problem
 
-An Operator can only send a crew if the report says exactly where the issue is (PRD Section 3).
-Typing a location is slow and imprecise on a phone, and a slow form threatens the 90-second goal
-(G-1). When a Resident has allowed location access, C-05 obtains the device's current position,
-shows that it was obtained and attaches it to the report, so most Residents do not type anything.
-Because positions are not always found, C-05 also stops waiting after 10 seconds and offers manual
-entry (C-06), so a report is never blocked by location.
+PRD Section 3.1 describes residents who must "describe the place and the defect in words", and
+staff who receive reports "whose location ... is unclear". When the Resident has allowed location
+access, C-05 attaches the device's current position and shows that it was obtained (FR-14). If no
+position arrives within 10 seconds, or access is refused, manual entry is offered (C-06), so
+location never blocks a report (PRD Section 12).
 
 ## Evidence
 
@@ -107,7 +106,7 @@ Owned by the cross-cutting document X-01 (D-139); listed here by reference.
 | Performance | NFR-P4 (feedback within 300 ms); the 10-second limit of FR-14 |
 | Privacy | NFR-V8 (no coordinates in City Reports data), NFR-V9 (positions are personal data; only what is needed is collected); permission asked in context (PRD Section 12) |
 | Security | NFR-S8 (a location that is not empty is checked where the data is held) |
-| Accessibility | NFR-A6 (the "position obtained" change is announced without moving focus), NFR-A7 (not by colour alone), NFR-A8 |
+| Accessibility | NFR-A5 (labelled status), NFR-A7 (not by colour alone), NFR-A8; NFR-A6 by interpretation (it names status changes and AI results; announcing "position obtained" the same way is the team's reading) |
 | Languages | FR-61 to FR-64 (C-28) |
 
 ## Edge cases (from the acceptance criteria and the requirements above)
@@ -151,6 +150,11 @@ refusal (FR-14).
 ## Open questions
 
 - [ ] OQ-23 — Are physical Android and iOS devices available to test the real position?
+- [ ] OQ-04 — Which address lookup (EXT-10) is used? It fills in the public street or area of
+  AC-07.5, so AC-07.5 cannot be tested end to end until it is answered (decision before stage I-3,
+  PRD Section 11.3).
+- [ ] When the 10 seconds of FR-14 start is not defined in PRD v1.2; tests start them when New
+  Report requests the position.
 - [ ] OQ-10 — Which city and neighbourhood does the demonstration use? (Affects test positions and
   the address lookup.)
 
@@ -166,13 +170,13 @@ refusal (FR-14).
 
 | Item | Links |
 |---|---|
-| Goals | G-1, G-2 |
+| Goals | G-1, G-2 (PRD v1.2 Appendix A) |
 | Requirements | FR-14 (owned); FR-15, FR-17, FR-21, FR-22, FR-68, FR-76 (referenced) |
 | Stories | US-07 (shared with C-06) |
 | Acceptance criteria | AC-07.2, AC-07.5 |
 | Screens / wireframes | SCR-06 / WF-03, WF-04 |
 | Decisions | D-137 (criterion ownership) |
-| Open questions | OQ-10, OQ-23 |
+| Open questions | OQ-04, OQ-10, OQ-23; 1 open team question without a PRD number (listed under Open questions) |
 
 ---
 *Status: DRAFT — requirements only. Technical plan pending (`/speckit-plan` after stage 2).*
