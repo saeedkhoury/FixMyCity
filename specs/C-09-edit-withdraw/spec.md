@@ -69,4 +69,3 @@ Quoted from PRD v1.2 Section 8.4 (owned by C-09).
 ## Assumptions
 
 - Withdraw requires a confirmation step (DP-09).
-- The MVP demonstration (branch `feat/mvp-demo`) already builds Withdraw; Edit is not built yet.

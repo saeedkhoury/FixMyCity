@@ -15,11 +15,9 @@
 
 ## Problem
 
-Residents make mistakes — a wrong category, a typo, the wrong photo — or find the problem fixed
-before anyone looked at it. Without a way to correct or withdraw, a wrong report stays on record and
-costs an Operator time. C-09 lets the owner edit or withdraw a report only while it is still
-Submitted, records every change in the history, and refuses the action if an Operator has started
-review in the meantime.
+US-20 asks to "correct or withdraw my report before review starts, so that a mistake does not stay
+on record". C-09 lets the owner edit or withdraw a report only while it is Submitted, records every
+change in the history, and refuses the action if the status has changed meanwhile (FR-39, FR-40).
 
 ## Evidence
 
@@ -103,7 +101,7 @@ Owned by the cross-cutting document X-01 (D-139); listed here by reference.
 
 | Area | Requirements |
 |---|---|
-| Security | NFR-S1 (edit and withdraw refused where the data is held unless the owner and Submitted), NFR-S8 |
+| Security | FR-39, FR-40 and FR-60 (edit and withdraw refused where the data is held unless by the owner and while Submitted, C-29); NFR-S1 through AC-19.2 (a Resident's status change other than withdrawing their own Submitted report is refused); NFR-S8 |
 | Privacy | NFR-V1 (replacement photos without metadata), NFR-V8 |
 | Reliability | NFR-R4 |
 | Accessibility | NFR-A8, NFR-A10 (confirmation dialog) |
@@ -136,25 +134,26 @@ history entries.
 
 | # | Milestone | Outcome | Status | Plan |
 |---|---|---|---|---|
-| 1 | Withdraw | The owner withdraws a Submitted report after confirming; history entry; refused after review starts | pending (built in the MVP demonstration, branch `feat/mvp-demo`, not committed) | — |
+| 1 | Withdraw | The owner withdraws a Submitted report after confirming; history entry; refused after review starts | pending | — |
 | 2 | Edit | The owner edits a Submitted report; each edit recorded with previous and new values | pending | — |
 
 ## Open questions
 
-- [ ] OQ-18 — What is kept of a photo that a Resident replaces while editing?
+- [ ] OQ-18 — What is kept of a photo that a Resident replaces while editing? (Decided before C-09
+  is planned.)
 
 ## Risks
 
 | Risk | Likelihood | Impact | Mitigation |
 |---|---|---|---|
 | An edit and an Operator's status change happen at the same time | Medium | Medium | The edit is refused when the status has changed (FR-39, AC-20.3) |
-| A replaced photo keeps personal data on record | Low | Medium | OQ-18 decided before building; NFR-V1 |
+| A replaced photo keeps personal data on record | Low | Medium | OQ-18 decided before C-09 is planned; NFR-V1 |
 
 ## Traceability
 
 | Item | Links |
 |---|---|
-| Goals | G-2, G-3 |
+| Goals | None in PRD v1.2 (Appendix A lists no goal for this feature) |
 | Requirements | FR-39, FR-40 (owned); FR-10 to FR-12, FR-17, FR-36, FR-49, FR-58, FR-67, FR-73 (referenced) |
 | Stories | US-20 |
 | Acceptance criteria | AC-20.1 to AC-20.4 |
