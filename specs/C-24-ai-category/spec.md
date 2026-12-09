@@ -136,7 +136,7 @@ Quoted from PRD v1.2 Sections 8.1 and 8.3 (owned by C-24).
 
 - **User Profile**: AI suggestions on or off; accepted version of the AI explanation (PRD Section 11.1).
 - **Report**: AI-suggested category with its time and outcome; category as submitted and its time (FR-32).
-- **AI request** (to the server-side relay, EXT-5): the first photo without metadata and nothing that identifies the Resident (FR-31).
+- **AI request**: the application sends the analysis request to the server-side relay (EXT-5) as a signed-in Resident, so that the relay can check who is asking, the consent and the limits (NFR-S6, NFR-S9). What the relay sends on to the external AI service is the first photo without metadata and nothing that identifies the Resident (FR-31, NFR-V2). How the caller is authenticated is decided in the technical plan.
 
 ## Success Criteria *(mandatory)*
 

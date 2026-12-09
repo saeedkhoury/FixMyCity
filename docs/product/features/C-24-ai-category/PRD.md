@@ -15,14 +15,13 @@
 
 ## Problem
 
-Choosing the right category is one of the slower and more error-prone steps of a report, and the
-course asks for a smart, AI-assisted application. C-24 sends the report's first photo — and nothing
-that identifies the Resident — to an external AI service, which proposes one of the six categories.
-The suggestion is labelled, shows no confidence value, and becomes the category only when the
-Resident accepts it. Because AI services are slow, unavailable or wrong at times, and because some
-Residents do not want their photo analysed, C-24 also guarantees consent before the first analysis,
-a switch in Settings, a 10-second limit, a manual fallback that always works, and a record of what
-was suggested and decided.
+PRD Section 2 describes a Resident who "confirms a category that the application suggests from
+the photo", and Section 11.4 defines how the AI suggestion is used. C-24 sends only the report's first photo, without embedded
+metadata, for analysis (FR-31); shows the result labelled "AI Suggestion" with no confidence value
+(FR-25); and makes it the category only when the Resident accepts it (FR-26). US-09 asks that AI is
+used "only with my agreement", and US-11 that "AI problems never stop my report", so C-24 also
+requires consent before the first analysis, a Settings switch, a 10-second limit, a manual fallback
+and a record of what was suggested and decided (FR-08, FR-23, FR-28, FR-29, FR-32).
 
 ## Evidence
 
@@ -161,7 +160,9 @@ From PRD Section 11.1 and DG-05 (logical entities; no schema):
   never changes the category as submitted.
 - **Sent to the AI service (through the server-side AI relay, EXT-5):** the first photo only, with
   embedded metadata removed; no name, email address, telephone number, account identifier,
-  location or description (FR-31, NFR-V2). Nothing else leaves for the AI service.
+  location or description (FR-31, NFR-V2). Nothing else leaves for the AI service. The request from
+  the application to the relay is made as the signed-in Resident, so that the relay can check consent
+  and the limits (NFR-S6, NFR-S9); only the sanitised photo goes on to the AI service.
 
 ## Non-functional requirements that apply
 
@@ -243,7 +244,7 @@ evaluation of Section 11.5.
 
 | Item | Links |
 |---|---|
-| Goals | G-1, G-6 (the AI suggestion is useful) |
+| Goals | G-1, G-6, G-7, G-8 (PRD v1.2 Appendix A; G-7 and G-8 through the reporting flow) |
 | Requirements | FR-08, FR-23 to FR-32 (owned); FR-10, FR-13, FR-17, FR-33, FR-44, FR-53, FR-57, FR-73 (referenced) |
 | Stories | US-09, US-10, US-11, US-12 |
 | Acceptance criteria | AC-09.1 to AC-09.7, AC-10.1 to AC-10.7, AC-11.1 to AC-11.6, AC-12.1 to AC-12.5 |
