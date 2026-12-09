@@ -43,8 +43,10 @@ connection off.
 *PRD US-26.* Anyone sees a public list of reports with only category, status, date, street or area
 and description; a Resident sees, before submitting, what will be public.
 
-**Why this priority**: The public list is a Must feature (D-134) and must never expose a reporter
-(D-133).
+**Why this priority**: The public list is a Must feature (D-134). It never returns the reporter's
+account details, photos, exact location or other non-public fields (FR-67, D-133); text a Resident
+types into the public description or street or area can still identify a person and stays published
+as written until an Operator hides the report (FR-69, FR-70, AC-27.6).
 
 **Independent Test**: Seed reports from several Residents (one hidden) and open City Reports as a
 Guest; inspect the returned data; open New Report with a detected position and with a typed
@@ -125,7 +127,7 @@ Quoted from PRD v1.2 Section 8.8 (owned by C-13).
 - **SC-002**: 100% of data returned for City Reports, and to any request without an account, contains only the FR-67 fields (NFR-V8).
 - **SC-003**: City Reports shows its first 20 of 500 reports within 3 seconds of opening (NFR-P8).
 - **SC-004**: 0 hide or show requests from Residents or Guests succeed in authorisation tests (AC-27.4, NFR-S1).
-- **SC-005**: At least 4 of 5 test users submit a report without help, starting from Home without an account (G-7).
+- **SC-005**: C-13 contributes to G-7 (at least 4 of 5 test users submit a report without help); G-7 is measured for the whole reporting flow in X-01 (NFR-U6).
 
 ## Assumptions
 

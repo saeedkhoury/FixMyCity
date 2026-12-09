@@ -15,14 +15,13 @@
 
 ## Problem
 
-People decide whether to install and use an app before they create an account; a sign-in wall at
-the first screen loses them (PRD Section 4). Residents also report the same broken streetlight many
-times because they cannot see what is already reported and how it is being handled. C-13 lets a
-Guest explore Home, City Reports and Settings without an account, and gives everyone a public City
-Reports list with a deliberately limited summary — category, status, date, street or area and
-description — that never reveals who reported, where exactly, or any photo. Because the description
-and street or area are published as written, the form tells the Resident what will be public, and
-Operators can hide a report that harms someone.
+PRD Section 4 describes a Guest as "anyone who opens the application without signing in, for
+example to see what has been reported before deciding to report". US-25 asks to explore before
+creating an account, and US-26 to see what others reported "without seeing who they are". C-13 gives
+Guest access to Home, City Reports and Settings, and a public City Reports list limited to category,
+status, date, street or area and description (FR-67). Because the description and the street or
+area are published as written (FR-69), they can still identify a person or an address; the form
+asks Residents not to include such details, and Operators can hide a report (FR-70, US-27).
 
 ## Evidence
 
@@ -42,11 +41,12 @@ Operators can hide a report that harms someone.
 ## Hypothesis
 
 We believe **guest access and a public, limited City Reports list with Operator hiding** will **let
-people see what is already reported before they sign up, without exposing any reporter** for
+people see what is already reported before they sign up, without showing any reporter's account
+details, photos or exact location** for
 **Guests, Residents and Operators**.
 We'll know we're right when **all 20 owned acceptance criteria pass, 100% of City Reports data
-contains only the FR-67 fields (NFR-V8, AC-19.8), and at least 4 of 5 test users submit a report
-without help (G-7)**.
+contains only the FR-67 fields (NFR-V8, AC-19.8)**. C-13 also contributes to G-7 (new users
+report without help), which is measured for the whole reporting flow in X-01 (NFR-U6).
 
 ## Success metrics
 
@@ -56,7 +56,7 @@ without help (G-7)**.
 | City Reports data limited to the public fields | 100% | Inspection of returned data (AC-19.8) | NFR-V8 |
 | City Reports first page | First 20 reports within 3 seconds, next 20 at the end of the list, for 500 reports | Timed runs with seeded data | NFR-P8 |
 | Hide or show requests by Residents or Guests that succeed | 0 | Authorisation tests (AC-27.4) | NFR-S1 |
-| New users who report without help | At least 4 of 5 | Usability session | G-7, NFR-U6 |
+| New users who report without help (contribution; measured in X-01) | At least 4 of 5 | Usability session | G-7, NFR-U6 |
 
 ## Functional requirements (owned)
 
@@ -212,7 +212,7 @@ street or area (FR-68), the public-fields notice (FR-69) and Operator hiding and
 ## Open questions
 
 - [ ] Which address lookup service (EXT-10) is used, and does its free tier cover the
-  demonstration? (Part of OQ-04 to OQ-07; affects AC-26.3.)
+  demonstration? (OQ-04; affects AC-26.3.)
 - [ ] OQ-10 — Which city and neighbourhood does the demonstration use? (Affects street names in
   test data.)
 
@@ -222,20 +222,20 @@ street or area (FR-68), the public-fields notice (FR-69) and Operator hiding and
 |---|---|---|---|
 | A public description names a person or gives contact details | Medium | High | FR-69 request on the form; Operators hide with a reason (FR-70, AC-27.6); no account detail ever public |
 | City Reports returns more fields than FR-67 allows | Low | High | Public fields enforced where the data is held (FR-60); AC-19.8 data inspection; NFR-V8 |
-| A street name plus a description identifies a household | Low | Medium | No house number asked or published (FR-68); Operators hide when needed |
+| A street name plus a description identifies a person or a household | Medium | Medium | The form asks for no house number and asks Residents not to include names or contact details (FR-68, FR-69); text is still published as written, so Operators hide such reports with a reason (FR-70, AC-27.6) |
 | The address lookup is unavailable | Medium | Low | The Resident enters the street or area (FR-68) |
 
 ## Traceability
 
 | Item | Links |
 |---|---|
-| Goals | G-3, G-7 |
+| Goals | G-3 (PRD v1.2 Appendix A) |
 | Requirements | FR-65 to FR-70 (owned); FR-01, FR-02, FR-07, FR-14, FR-15, FR-17, FR-44, FR-58, FR-60, FR-71, FR-76 (referenced) |
 | Stories | US-25, US-26, US-27 |
 | Acceptance criteria | AC-25.1 to AC-25.7, AC-26.1 to AC-26.7, AC-27.1 to AC-27.6 |
 | Screens / wireframes | SCR-17 / WF-10; SCR-18 / WF-11; SCR-06 / WF-03, WF-04; SCR-13 / WF-07; SCR-05 / WF-02; SCR-04 / WF-14 |
 | Decisions | D-130 to D-133 (guest access, sign-in on New Report, public City Reports and its fields); D-137 (criterion ownership); D-141 (no language switch on Home); D-143 (leads) |
-| Open questions | EXT-10 provider (OQ-04 to OQ-07), OQ-10 |
+| Open questions | OQ-04, OQ-10 |
 
 ---
 *Status: DRAFT — requirements only. Technical plan pending (`/speckit-plan` after stage 2).*
