@@ -15,11 +15,9 @@
 
 ## Problem
 
-The same broken streetlight is often reported by several residents, and each report costs an
-Operator time. If a Resident can see, before submitting, that a nearby report of the same category is
-already open, they can decide whether a new report is needed. The check must stay a suggestion: it
-never blocks a report, never merges anything automatically, and shows other residents' reports only
-through a few public fields.
+US-21 asks to "see whether my issue was already reported before I submit, so that I can decide
+whether a new report is needed". FR-22 shows up to three possible duplicates before submission,
+through four public fields only, and never blocks a report.
 
 ## Evidence
 
@@ -131,6 +129,8 @@ Owned by the cross-cutting document X-01 (D-139); listed here by reference.
 
 ## Open questions
 
+- [ ] May a report hidden from City Reports (FR-70) appear as a possible duplicate? (Not stated in
+  PRD v1.2.)
 - [ ] OQ-17 — Distance, statuses considered and number shown (values proposed: 100 m; Submitted, In
   Review, In Progress; three).
 - [ ] **The MVP demonstration deviates from FR-22 — team decision needed.** On branch
@@ -152,13 +152,13 @@ Owned by the cross-cutting document X-01 (D-139); listed here by reference.
 
 | Item | Links |
 |---|---|
-| Goals | G-1, G-3 |
+| Goals | None in PRD v1.2 (Appendix A lists no goal for this feature) |
 | Requirements | FR-22 (owned); FR-14, FR-15, FR-38, FR-55, FR-57, FR-67 (referenced) |
 | Stories | US-21 |
 | Acceptance criteria | AC-21.1, AC-21.2, AC-21.3 |
 | Screens / wireframes | SCR-09 / — |
 | Decisions | D-137; MVP deviation pending a team decision |
-| Open questions | OQ-17; MVP deviation |
+| Open questions | OQ-17; 2 open team questions without a PRD number (listed under Open questions) |
 
 ---
 *Status: DRAFT — requirements only. Technical plan pending (`/speckit-plan` after stage 2).*

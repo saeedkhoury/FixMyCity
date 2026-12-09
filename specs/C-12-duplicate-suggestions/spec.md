@@ -35,7 +35,8 @@ with coordinates; submit one with a typed location only; make the check fail and
 ### Edge Cases
 
 - More than three matches: at most three are shown (FR-22).
-- The Resident can always submit a new report; nothing is merged automatically (FR-22).
+- The Resident can always submit a new report (FR-22).
+- A report hidden from City Reports (FR-70) as a possible duplicate: [NEEDS CLARIFICATION: not stated in PRD v1.2]
 - Linking duplicates is an Operator action (FR-55, owned by C-22).
 
 ## Requirements *(mandatory)*
