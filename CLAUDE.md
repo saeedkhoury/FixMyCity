@@ -5,14 +5,16 @@ Guidance for Claude Code (and humans) working in this repository.
 ## Project
 
 FixMyCity is a Flutter/Dart mobile app built by two Software Engineering students for
-Dr. Adnan Agbaria's *Developing Smart Mobile Apps with AI* course. Citizens report
+Dr. Adnan Agbaria's *Developing Smart Mobile Apps with AI* course (the PRD assignment is by
+Khalid Zoabi). Citizens report
 municipal problems with a photo and GPS location, receive AI-assisted classification and
 description, see possible duplicate reports, and track report status. A **simulated**
 municipal operator interface lets reports be reviewed and updated.
 
 - Course proposal approval: **NOT YET CONFIRMED** (see `docs/course/COURSE-REQUIREMENTS.md`).
-- Current phase: **Phase 0 — documentation only.** No features, no new dependencies,
-  no backend. See `HANDOFF.md` for exact status and next steps.
+- PRD v1.2 submitted on Moodle. Current phase: **feature PRDs and specifications —
+  documentation only.** No application code, no new dependencies, no backend set up. See
+  `HANDOFF.md` and `BUILD-STATE.md` for exact status and next steps.
 
 ## Document map
 
@@ -22,8 +24,14 @@ municipal operator interface lets reports be reviewed and updated.
 | `CHANGELOG.md` | User-visible and structural changes (Keep a Changelog). |
 | `docs/course/COURSE-REQUIREMENTS.md` | Verified course facts; everything else is `TODO/Unconfirmed`. |
 | `docs/course/AI-USAGE-LOG.md` | Log of AI tool use for the course. Append every significant AI-assisted change. |
-| `docs/product/PRD.md` | Draft product requirements and scope (MVP / should / stretch). |
-| `docs/architecture/ARCHITECTURE.md` | Layering, state, AI boundary, backend options (undecided). |
+| `BUILD-STATE.md` | pro-build stage, gates, decisions, backlog, services. |
+| `docs/product/PRD.md` | PRD v1.2 (submitted): the source of truth for requirements. |
+| `docs/product/DECISION-REGISTER.md` | Every product and architecture decision (D-, DP-). |
+| `docs/product/features/` | One feature PRD per feature (C-01 to C-32, X-01) and the ownership index. |
+| `specs/` | One spec-kit specification per feature; governs implementation. |
+| `.specify/memory/constitution.md` | spec-kit constitution (principles every spec, plan and task must follow). |
+| `docs/architecture/ARCHITECTURE.md` | Layering, state, AI boundary, backend (Firebase, ADR-0001). |
+| `docs/architecture/adr/` | Architecture decision records. |
 | `docs/design/DESIGN-SYSTEM.md` | Liquid Glass direction, motion, accessibility, RTL. |
 | `docs/process/GIT-WORKFLOW.md` | Two-person Git/GitHub workflow, CI, review rules. |
 
@@ -65,12 +73,13 @@ no hardcoded secrets, 80% test coverage target, conventional commits
 
 - **Scope**: keep it realistic for two students and ~13 weeks. Prefer the MVP in the PRD.
 - **No invention**: never invent academic requirements, grading criteria, or deadlines. Unknowns stay `TODO/Unconfirmed`.
-- **Backend undecided**: Firebase and Supabase are options only. Do not select, configure, or add either without an explicit decision recorded in `ARCHITECTURE.md`.
+- **Backend**: Firebase (Authentication, Firestore, Storage, Cloud Functions), decided 2026-12-03 in `docs/architecture/adr/0001-backend-firebase.md` (D-135). The team creates the Firebase project and Blaze billing themselves; do not create, configure or bill anything, and add Firebase packages only in an approved implementation step. The AI provider, libraries and maps stay undecided until a new ADR.
+- **Feature PRDs and specs**: PRD v1.2 and the decision register win; the spec in `specs/C-NN-*/spec.md` governs implementation and the feature PRD in `docs/product/features/` is updated in the same change. Each feature goes to its own pull request after Saeed approves it, reviewed by Fdl Abo Shaheen.
 - **Secrets**: never commit API keys, tokens, `google-services.json`, `GoogleService-Info.plist`, `.env*`, or keystores. AI provider keys must never ship inside the app binary — use a thin backend/proxy.
 - **Privacy**: collect the minimum; request camera/location permission in context; strip EXIF/GPS from stored photos unless the user consents.
-- **Responsible AI**: AI output is a *suggestion* the user confirms or edits; show confidence; always provide a manual fallback; duplicate detection warns but never blocks or merges automatically.
+- **Responsible AI**: AI output is a *suggestion* the user confirms or edits; no confidence value or percentage is shown (PRD FR-25); always provide a manual fallback; duplicate detection warns but never blocks or merges automatically.
 - **Simulated operator**: no real municipal system integration.
-- **Localization**: build localization-ready (English, Arabic, Hebrew + RTL) from the start; full ar/he translations are a Should-have (PRD S3); RTL must be tested. Use `EdgeInsetsDirectional`/`AlignmentDirectional`, never hardcode left/right.
+- **Localization**: build localization-ready (English, Arabic, Hebrew + RTL) from the start; full English, Arabic and Hebrew translations are a Must (PRD C-28, FR-61 to FR-64); RTL must be tested. Use `EdgeInsetsDirectional`/`AlignmentDirectional`, never hardcode left/right.
 - **Accessibility**: 4.5:1 contrast, 48dp targets, screen-reader labels, Reduce Motion and Reduce Transparency respected.
 - **Git**: do not commit or push without explicit approval. Never commit `.claude/` or `.agents/` (ECC-managed, git-ignored), credentials, or secrets. Follow `docs/process/GIT-WORKFLOW.md`.
 - **AI disclosure**: log significant AI assistance in `docs/course/AI-USAGE-LOG.md`.
