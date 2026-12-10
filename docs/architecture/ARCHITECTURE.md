@@ -100,3 +100,4 @@ geolocator/permission handling, `mocktail`, `integration_test`. Add one at a tim
 | 2026-11-01 | Feature-first layout, repository interfaces | Proposed |
 | — | State management | Open |
 | — | AI provider/model | Open |
+| 2026-12-07 | CRM map: `flutter_map` + `latlong2` with OpenStreetMap tiles (free, no key or billing). Operator areas are defined in code only (`service_area.dart`). MVP serves Tiberias only. Public OSM tile servers are for demo/small use; a roll-out needs a paid or self-hosted tile source (`MAP_TILES` define). Google Maps not used (needs billing and a key). | Decided (Saeed) |
