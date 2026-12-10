@@ -37,9 +37,15 @@ The exact folder names may change during Phase 1; the dependency rule should not
 Candidates: Riverpod (testable, compile-safe), BLoC/Cubit, Provider. Decide in Phase 1 using
 `dart-flutter-patterns`; choose one and use it everywhere. Dependencies are **not** installed yet.
 
-## 4. Data and backend — *Open (undecided)*
+## 4. Data and backend — *Decided: Firebase (2026-12-03)*
 
-No backend is selected or configured. Both are possible options only:
+**Decision:** Firebase — Authentication (email and password), Cloud Firestore, Cloud Storage and
+Cloud Functions — recorded in [ADR-0001](adr/0001-backend-firebase.md) and the decision register
+(D-135). The Blaze plan is required; the team creates the project and billing account at setup.
+Nothing is created or configured yet, and no Firebase package is installed. PRD v1.2 stays
+technology-neutral.
+
+The options that were compared before the decision:
 
 | Option | Pros | Cons / questions |
 |---|---|---|
@@ -50,8 +56,9 @@ No backend is selected or configured. Both are possible options only:
 **Decision criteria:** course constraints (TODO/Unconfirmed), team familiarity, free-tier fit,
 auth + image storage + geo-query needs, ability to host an AI proxy function.
 
-Until decided: define `ReportRepository`, `ImageStorage`, and `AuthService` interfaces and
-build against in-memory fakes.
+Keep `ReportRepository`, `ImageStorage`, and `AuthService` interfaces with in-memory fakes, so UI
+and domain tests run without Firebase; Firebase adapters are tested against the Firebase Local
+Emulator Suite.
 
 ## 5. AI boundary
 
@@ -60,8 +67,8 @@ UI → AiAssistService (interface) → [provider adapter] → backend/proxy → 
 ```
 
 - The app never holds AI provider keys. Calls go through a backend/proxy (so key + rate limits live server-side).
-- Interface methods (draft): `classify(image) → Suggestion{category, confidence}`, `describe(image, category) → Suggestion{text}`, `findDuplicates(report) → List<Candidate>`.
-- All results are *suggestions* with confidence; the UI requires user confirmation.
+- Interface methods (draft): `classify(image) → Suggestion{category | noSuggestion}`, `describe(image, category) → Suggestion{text}`, `findDuplicates(report) → List<Candidate>`.
+- All results are *suggestions* without any confidence value shown (PRD FR-25); the UI requires user confirmation.
 - Timeouts, retries, and a manual fallback are mandatory. Failures never block report creation.
 - Model/service choice: *Open*. Record in `AI-USAGE-LOG.md` once chosen.
 - Duplicate detection start simple: same category + distance threshold + time window, optionally text/image similarity later.
@@ -96,7 +103,8 @@ geolocator/permission handling, `mocktail`, `integration_test`. Add one at a tim
 
 | Date | Decision | Status |
 |---|---|---|
-| 2026-11-01 | Backend undecided; Firebase and Supabase documented as options | Open |
+| 2026-11-01 | Backend undecided; Firebase and Supabase documented as options | Superseded |
+| 2026-12-03 | Backend: Firebase (Auth, Firestore, Storage, Cloud Functions), Blaze plan set up later by the team ([ADR-0001](adr/0001-backend-firebase.md)) | Accepted |
 | 2026-11-01 | Feature-first layout, repository interfaces | Proposed |
 | — | State management | Open |
 | — | AI provider/model | Open |

@@ -1,27 +1,31 @@
 # HANDOFF — FixMyCity
 
-Last updated: 2026-12-07 (MVP demo ready; presentation run-sheet: `docs/process/DEMO-SCRIPT.md`) · earlier: 2026-11-26 · PRD version 1.2 written and the submission PDF produced
-(`docs/product/FixMyCity-PRD-v1.2.pdf`, 66 pages). Final review: Codex 100/100 and a separate Claude
-reviewer 100/100, both APPROVED (reviewer-defined weights, not a lecturer grade). Committed on branch
-`docs/prd-v1.2`, open as [PR #1](https://github.com/saeedkhoury/FixMyCity/pull/1) (Flutter CI passed).
-Submit on Moodle before 00:00 on 28 November (midnight between 27 and 28 November).
+Last updated: 2026-12-10 · Feature PRDs for C-01 to C-32 and X-01 approved by Fdl and merged into `main`
+(PRs #3 to #36; reviewed by Codex and Claude to 100/100); one PDF per feature PRD in
+[PR #37](https://github.com/saeedkhoury/FixMyCity/pull/37) (awaiting Fdl). The MVP demo for the course presentation
+(resident app + municipal CRM; run-sheet `docs/process/DEMO-SCRIPT.md`) is committed on `feat/mvp-demo` and
+opened as a pull request for Fdl's review. Backend decided: Firebase (ADR-0001). Pro-build state:
+[`BUILD-STATE.md`](BUILD-STATE.md).
 
 ## Project status (exact)
 
 | Area | Status |
 |---|---|
-| Course proposal approval (Dr. Adnan Agbaria) | **NOT CONFIRMED** (pending) |
-| PRD assignment (Khalid Zoabi) | Submission closes at **00:00 on 28 November 2026** (midnight between 27 and 28 November) |
-| PRD | `docs/product/PRD.md` **v1.2**: 15 sections + Appendices A–C, FR-01 to FR-76, US-01 to US-30 (168 acceptance criteria, each story with happy-path, error and edge cases), 59 NFRs, WF-01 to WF-17, DG-01 to DG-05. DP-14, DP-15 and NFR-C3 confirmed on 26 November. PDF: 66 pages, contents with page numbers and bookmarks, checked page by page |
-| Diagrams | `docs/product/diagrams/`: all five diagrams as SVG (DG-01, DG-02 parts a and b, DG-03, DG-04 parts a to c, DG-05) |
-| Wireframes | Seventeen greyscale SVGs in `docs/product/wireframes/` (WF-01 to WF-17) |
-| Decision register | `docs/product/DECISION-REGISTER.md`: up to "PRD version 1.2 (2026-11-26)" |
-| Application code | MVP on branch `feat/mvp-demo` (2026-12-03, not committed): core journey plus duplicate reports and operator priority by duplicate count, logo and launcher icons, floating Liquid Glass bar, language on Sign In and Settings (D-141); 95 tests; see `docs/mvp/MVP-DEMO.md` |
-| MVP demo (2026-12-07, uncommitted on `feat/mvp-demo`) | Resident app + municipal CRM (8 pages) synced through `tool/demo_server.dart`; duplicate detection and link/unlink; resident can withdraw a Submitted report (FR-40); amber banner when the app is not connected to the server; 127 tests, analyze clean. **Not built (Should/Could):** FR-21 map pin, FR-53 category correction, FR-75 self account deletion, FR-76 residents' city map, FR-33/FR-73 AI description/priority; CRM map is schematic (no tiles); similarity % is a heuristic; dismissal of a duplicate suggestion is not persisted. Run: `dart run tool/demo_server.dart --port 8091`, open `/app/` and `/crm/` from that address |
+| Course proposal approval (Dr. Adnan Agbaria) | **NOT CONFIRMED** (pending; nothing received as of 2026-12-03) |
+| PRD assignment (Khalid Zoabi) | PRD v1.2 PDF submitted on Moodle before the deadline (00:00, 28 November 2026) |
+| PRD | `docs/product/PRD.md` **v1.2** (submitted, unchanged): FR-01 to FR-76, US-01 to US-30, 168 acceptance criteria, 59 NFRs, WF-01 to WF-17, DG-01 to DG-05; PDF `docs/product/FixMyCity-PRD-v1.2.pdf` (66 pages) |
+| spec-kit | Initialised (`.specify/`, constitution v1.0.0); `/speckit-*` skills are local in git-ignored `.claude/`. Requirements only until the technical-plan stage |
+| Feature PRDs | All 33 documents (C-01 to C-32, X-01) with spec-kit specs and checklists, reviewed by Codex and Claude to 100/100, approved by Fdl and merged into `main` (PRs #3 to #36). Index: `docs/product/features/README.md`. Seven features still need acceptance criteria written by the team when scheduled (C-07, C-11, C-23, C-26, C-30, C-31, C-32) |
+| Feature PRD PDFs | One `PRD.pdf` next to each `PRD.md` (33 files) in [PR #37](https://github.com/saeedkhoury/FixMyCity/pull/37), awaiting Fdl's review |
+| Mockups | MK-01 to MK-17 on branch `docs/mockups`, [PR #2](https://github.com/saeedkhoury/FixMyCity/pull/2), retargeted to `main`; not part of the PRD |
+| Decision register | Up to D-143 (2026-12-07): Firebase (D-135), feature PRDs (D-136), AC ownership (D-137), FR-07 owner (D-138), X-01 (D-139), Operator display name (D-140), language switch on Sign In and Settings (D-141), no marker for a Resident's own Withdraw (D-142), C-13 leads (D-143) |
+| Backend | **Firebase** — Authentication, Firestore, Storage, Cloud Functions (ADR-0001, D-135). Blaze plan needed; the team creates the project and billing. Nothing created or configured |
+| AI provider / libraries | **Undecided** for the product (PRD OQ-05 to OQ-07, OQ-16; address lookup EXT-10). The MVP demo uses a simulated AI and OpenStreetMap tiles in the CRM |
+| Application code (MVP demo) | Committed on `feat/mvp-demo` (2026-12-10), pull request open for Fdl's review: resident app and municipal CRM synced through a local demo server; 159 tests, `flutter analyze` clean; see `docs/mvp/MVP-DEMO.md` and `docs/mvp/TECHNICAL-HANDOFF.md`. Demo only: in-memory data, simulated sign-in and AI, the demo server trusts the caller's role, Android allows cleartext HTTP for the local server |
+| MVP demo scope (2026-12-07) | Resident app + municipal CRM (8 pages) synced through `tool/demo_server.dart`; duplicate detection and link/unlink; resident can withdraw a Submitted report (FR-40); amber banner when the app is not connected to the server; 127 tests, analyze clean. **Not built (Should/Could):** FR-21 map pin, FR-53 category correction, FR-75 self account deletion, FR-76 residents' city map, FR-33/FR-73 AI description/priority; CRM map is schematic (no tiles); similarity % is a heuristic; dismissal of a duplicate suggestion is not persisted. Run: `dart run tool/demo_server.dart --port 8091`, open `/app/` and `/crm/` from that address |
 | Independent review (Codex, 2026-12-07) | Two fresh inspections of the final diff. Round 1 (8 findings) all fixed except the Sign-In language chip (rejected: language is Settings-only by decision). Round 2 (7 findings): fixed account mix-up during duplicate lookup, new-report tracking after a demo reset, button contrast (4.8:1), run-sheet wording. **Open, not fixed:** (a) PNG/WebP uploads keep EXIF (JPEG is stripped) — NFR-V1 gap; (b) a resident who joined another's report gets no "Updated" badge for the original's progress; (c) a display-name change is not retried if the server is unreachable; (d) several resident screens are not pixel-identical to the reference pictures. 129 tests |
-| Dependencies | `flutter_localizations` (Flutter SDK) only |
-| Backend / AI provider / state management | **Undecided** (PRD OQ-04 to OQ-07); nothing configured |
-| Git / GitHub | Private repository `saeedkhoury/FixMyCity`, branch `main`, remote `origin`. No branch protection |
+| Dependencies (MVP branch) | `flutter_localizations` (SDK), `cupertino_icons`, `http`, `image_picker`, `flutter_map`, `latlong2` |
+| Git / GitHub | Private repository `saeedkhoury/FixMyCity`; collaborators `saeedkhoury` (admin) and `Fdlaboshaheen` (write). No branch protection |
 | CI | `.github/workflows/flutter-ci.yml` runs on push and PR to `main`; coverage gate present but disabled |
 | ECC | `.claude/` and `.agents/` are local installs, git-ignored |
 
@@ -30,28 +34,29 @@ Submit on Moodle before 00:00 on 28 November (midnight between 27 and 28 Novembe
 0. **Confirm with the team (new, 2026-12-03):** duplicates moved from Should (FR-55) into the MVP. Add a D- entry to the decision register and update the feature PRDs/specs. *Decided 2026-12-07:* language switch on Sign In and Settings, not Home (D-141); a Resident's own Withdraw adds no "Updated" marker (D-142); C-13 leads Saeed FR-65/67/70, Fdl FR-66/68/69 (D-143). All three are built in the MVP and recorded in the feature PRDs. Native speakers must still check the new Arabic and Hebrew strings.
 
 1. Daily AI limit per account: 20 per day is provisional (NFR-S9, OQ-24).
-2. Professor's proposal approval; lecturer clarifications (interviews, course dates,
-   technology restrictions): PRD OQ-19 to OQ-22.
-3. Backend, AI provider/model and budget, libraries (PRD OQ-04 to OQ-07).
-4. Both students' GitHub usernames for CODEOWNERS (template still inactive).
-5. App identifier: still `com.example.fixmycity`; must change before any backend/store setup.
+2. Professor's proposal approval; lecturer clarifications (course dates, technology restrictions): PRD OQ-19, OQ-21, OQ-22.
+3. AI provider, model and budget; libraries; map and address-lookup service (OQ-05 to OQ-07, OQ-16, EXT-10); Firebase region.
+4. Acceptance criteria for the seven features that have none in PRD v1.2 (C-07, C-11, C-23, C-26, C-30, C-31, C-32): to be written and approved by the team in their batch.
+5. Deadline for the feature PRDs: not announced (TODO/Unconfirmed).
+6. CODEOWNERS template still inactive (usernames now known: `saeedkhoury`, `Fdlaboshaheen`).
+7. App identifier: still `com.example.fixmycity`; must change before Firebase setup.
 
 ## Next steps
 
-1. Fdl reviews [PR #1](https://github.com/saeedkhoury/FixMyCity/pull/1) (`docs/prd-v1.2` into `main`) and
-   squash-merges it once approved; confirm the proposed owners in Section 1 and the
-   Arabic sentence added to WF-09 on 26 November. Create the shared team privacy contact address (stage I-2).
-2. Submit the PDF on Moodle (team action) before midnight on 27 November.
-3. Prepare a Hebrew exam-preparation sheet for the PRD (offered, not started).
-4. Add Fdl Abo Shaheen as a collaborator on GitHub.
-5. Known stale content to fix at the next documentation pass: `CLAUDE.md`, `ARCHITECTURE.md`
-   and the course docs still say "show confidence", call ar/he translations Should-have, and
-   name only Dr. Agbaria (the PRD assignment is by Khalid Zoabi).
+1. Fdl reviews the MVP pull request (`feat/mvp-demo`) and [PR #37](https://github.com/saeedkhoury/FixMyCity/pull/37)
+   (feature PRD PDFs); merge only after Fdl approves and Saeed agrees.
+2. Present the MVP in the course (run-sheet `docs/process/DEMO-SCRIPT.md`).
+3. Team decisions raised in the feature PRDs: the MVP duplicate flow versus FR-22 and FR-55 (C-12, C-22), the MVP
+   automatic priority versus FR-54 (C-21), and the smaller open questions listed in each feature PRD.
+4. Write acceptance criteria for C-07, C-11, C-23, C-26, C-30, C-31 and C-32 when each is scheduled.
+5. Fdl reviews [PR #2](https://github.com/saeedkhoury/FixMyCity/pull/2) (mockups).
+6. Create the shared team privacy contact address (stage I-2) before account deletion is built.
 
 ## Notes for the next session
 
 - Follow the workflow in `CLAUDE.md`: plan → test → implement → review → verify → remember → improve.
-- `docs/product/DECISION-REGISTER.md` is the source of truth for the PRD; its "Baseline approval" section overrides earlier PROPOSED answers.
+- PRD v1.2 and `docs/product/DECISION-REGISTER.md` are the source of truth; specs govern implementation; feature PRDs are kept aligned.
+- Feature PRD workflow: ECC `plan-prd` for the readable PRD, `/speckit-specify` for the spec in `specs/<ID>-<slug>/`; set `.specify/feature.json` to that folder; run `tools/prd_check/prd_check.py` (`coverage`, `drift <files>`, `index`) and its tests (`python3 -m unittest discover -s tools/prd_check`) before asking for approval.
 - Append to `docs/course/AI-USAGE-LOG.md` and `CHANGELOG.md` when work is done.
 - The default `test/widget_test.dart` breaks once `main.dart` is replaced; handle it in the first implementation step.
 - Reinstalling ECC for Codex may regenerate `AGENTS.md`; restore the pointer version if so.
