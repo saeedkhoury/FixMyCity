@@ -8,10 +8,10 @@
 | Owned acceptance criteria (D-137) | AC-15.1, AC-15.5, AC-15.6 (3) |
 | Referenced, owned elsewhere | FR-44, FR-45 Operator report detail (C-17); FR-02 Operator sign-in lands on Operator Reports (C-01); FR-60 server-side role checks (C-29); FR-52 filters (C-16, Should); FR-54 priority (C-21, Should); FR-56 summary counts (C-23, Could) |
 | Screens and wireframes | SCR-12 Operator Reports (WF-06) |
-| Lead | Saeed Khoury (Municipal Operator side: the report queue) — PRD Section 1 |
+| Responsible student | **Saeed Khoury** — specification and development (Sprint 01, 2026-12-13). |
 | Specification | [`specs/C-15-operator-list/spec.md`](../../../../specs/C-15-operator-list/spec.md) — governs implementation |
 | Source of truth | [PRD v1.2](../../PRD.md) and the [decision register](../../DECISION-REGISTER.md); this document restates them for one feature and adds nothing new |
-| Status | DRAFT — requirements only; technical plan pending |
+| Status | Implemented with stated gaps in the Sprint 01 MVP — see [Implementation](#implementation-sprint-01) |
 
 ## Problem
 
@@ -137,7 +137,23 @@ submission date and location, and its empty and error states (FR-43).
 
 | # | Milestone | Outcome | Status | Plan |
 |---|---|---|---|---|
-| 1 | Operator list | An Operator sees all reports, newest first, with empty, error and paging behaviour | pending | — |
+| 1 | Operator list | An Operator sees all reports, newest first, with empty, error and paging behaviour | partial (Sprint 01) | [Implementation](#implementation-sprint-01) |
+
+## Implementation (Sprint 01)
+
+Built in the FixMyCity Flutter app (`lib/`, pull request #38). The MVP uses synthetic data, a simulated sign-in, a simulated device position and a simulated AI; the resident app and the municipal CRM share data through a local demo server (`tool/demo.sh`), which accepts the account and role that the app sends without checking them (see C-29). **Done** = the requirement as written in PRD v1.2 is met, shown by the tests listed or by the Try-it step; **Partial** = works with the gap stated below. Demo accounts: Resident `dana@example.com` / `resident123`, Operator `operator@example.com` / `operator123`.
+
+| Requirement | Status | What the app does | Code | Tests |
+|---|---|---|---|---|
+| FR-43 | Partial | CRM Reports Queue: every report with category, status, date and location, sortable "Newest first"; app Operator Reports: one row per problem, the most-reported first; both have an empty state | `lib/crm/crm_queue.dart`, `lib/ui/screens/operator_screens.dart`, `lib/data/report_repository.dart` | `test/report_repository_test.dart`, `test/crm_test.dart` |
+
+**Try it:** Open the CRM (`http://localhost:8091/crm/` with `tool/demo.sh`) and sign in as the Operator → Reports Queue → sort "Newest first": every report in one list. In the app, sign in as the Operator: Operator Reports shows one row per problem.
+
+**Known gaps and deviations**
+
+- Deviation from FR-43: by default both lists put the most-reported problem first (MVP duplicate flow), and the app folds duplicate reports under their original; the FR-43 order is the CRM's "Newest first" sort. Team decision pending (C-12, C-21, C-22).
+- AC-15.6: When the demo server cannot be reached, the app shows one app-wide banner ("Cannot reach the server. Reports are not synced yet; retrying…") and keeps the last data it received on screen; this screen has no connection-error state with Retry and no loading state of its own.
+- NFR-P8: the list is not shown 20 reports at a time.
 
 ## Open questions
 
@@ -163,4 +179,4 @@ submission date and location, and its empty and error states (FR-43).
 | Open questions | — |
 
 ---
-*Status: DRAFT — requirements only. Technical plan pending (`/speckit-plan` after stage 2).*
+*Status: Implemented with stated gaps in the Sprint 01 MVP. The requirements are those of PRD v1.2; gaps are listed under Implementation.*

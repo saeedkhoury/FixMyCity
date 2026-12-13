@@ -8,10 +8,10 @@
 | Owned acceptance criteria (D-137) | AC-14.3 (1) |
 | Referenced, owned elsewhere | FR-34, FR-35, FR-37 My Reports and Report Detail (C-08); FR-46, FR-47, FR-49 to FR-51 status changes (C-18) and FR-48 rejection reason (C-19); FR-41 push notifications (C-11, Could) |
 | Screens and wireframes | SCR-05 My Reports and the My Reports navigation item (WF-02); SCR-11 Report Detail (WF-05) |
-| Lead | Fdl Abo Shaheen (Resident side: status tracking) — PRD Section 1 |
+| Responsible student | **Fdl Abo Shaheen** — specification and development (Sprint 01, 2026-12-13). |
 | Specification | [`specs/C-10-status-indication/spec.md`](../../../../specs/C-10-status-indication/spec.md) — governs implementation |
 | Source of truth | [PRD v1.2](../../PRD.md) and the [decision register](../../DECISION-REGISTER.md); this document restates them for one feature and adds nothing new |
-| Status | DRAFT — requirements only; technical plan pending |
+| Status | Implemented with stated gaps in the Sprint 01 MVP — see [Implementation](#implementation-sprint-01) |
 
 ## Problem
 
@@ -134,7 +134,23 @@ and removing the marker when the report is opened (FR-36).
 
 | # | Milestone | Outcome | Status | Plan |
 |---|---|---|---|---|
-| 1 | Updated markers | Reports with a status change since the last opening carry "Updated", and the navigation item shows the count; opening a report clears its marker | pending | — |
+| 1 | Updated markers | Reports with a status change since the last opening carry "Updated", and the navigation item shows the count; opening a report clears its marker | partial (Sprint 01) | [Implementation](#implementation-sprint-01) |
+
+## Implementation (Sprint 01)
+
+Built in the FixMyCity Flutter app (`lib/`, pull request #38). The MVP uses synthetic data, a simulated sign-in, a simulated device position and a simulated AI; the resident app and the municipal CRM share data through a local demo server (`tool/demo.sh`), which accepts the account and role that the app sends without checking them (see C-29). **Done** = the requirement as written in PRD v1.2 is met, shown by the tests listed or by the Try-it step; **Partial** = works with the gap stated below. Demo accounts: Resident `dana@example.com` / `resident123`, Operator `operator@example.com` / `operator123`.
+
+| Requirement | Status | What the app does | Code | Tests |
+|---|---|---|---|---|
+| FR-36 | Partial | An "Updated" label on each report whose status changed since the Resident last opened it, and the count on the My Reports tab; opening the report clears it; only Operator status changes count (D-142) | `lib/state/app_state.dart (isUpdated, markSeen)`, `lib/ui/screens/my_reports_screen.dart`, `lib/ui/screens/shell.dart` | `test/app_state_test.dart` (marker logic); Try-it step for the screen |
+
+**Try it:** In the CRM, change the status of one of the Resident's reports; in the app, as that Resident, see "Updated" on the report and the count on the My Reports tab; open the report and the marker disappears.
+
+**Known gaps and deviations**
+
+- FR-36: the time a report was last opened is held in the running app only, not stored with the report, so it is lost when the app restarts and is not shared between devices. After a restart, reports outside the demo's starting data (including newly submitted ones) show "Updated" again.
+- The marker is text only, without the icon described for SCR-05, and screen readers read the tab as "My Reports, 2", which does not say that the number counts updated reports.
+- When the server cannot be reached, the markers are worked out from the last data received (see C-08).
 
 ## Open questions
 
@@ -162,4 +178,4 @@ and removing the marker when the report is opened (FR-36).
 | Open questions | — |
 
 ---
-*Status: DRAFT — requirements only. Technical plan pending (`/speckit-plan` after stage 2).*
+*Status: Implemented with stated gaps in the Sprint 01 MVP. The requirements are those of PRD v1.2; gaps are listed under Implementation.*

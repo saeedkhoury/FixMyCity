@@ -16,7 +16,7 @@ and a timestamped status history for every report.
 ![Platforms](https://img.shields.io/badge/platforms-Android%20%7C%20iOS-lightgrey)
 ![Languages](https://img.shields.io/badge/languages-English%20%7C%20Arabic%20%7C%20Hebrew-blueviolet)
 ![PRD](https://img.shields.io/badge/PRD-v1.2-success)
-![Status](https://img.shields.io/badge/status-requirements%20phase-orange)
+![Status](https://img.shields.io/badge/status-Sprint%2001%20MVP-blue)
 
 [**Product Requirements (PDF)**](docs/product/FixMyCity-PRD-v1.2.pdf) ·
 [PRD source](docs/product/PRD.md) ·
@@ -29,10 +29,10 @@ and a timestamped status history for every report.
 ---
 
 > [!NOTE]
-> **Project status: requirements phase.** The Product Requirements Document is final
-> (version 1.2) and the course proposal is awaiting approval. The application code is still
-> the default Flutter scaffold; no features are implemented yet. Everything below describes
-> the approved product design, not working software.
+> **Project status: Sprint 01 MVP.** A working Flutter app (resident app and municipal CRM)
+> implements 15 features, each with its own feature PRD. It is a course demonstration: the
+> municipality is simulated, the data is synthetic, and sign-in and the AI are simulated.
+> See [What works now](#what-works-now-sprint-01) and [Getting started](#getting-started).
 
 ## At a glance
 
@@ -47,6 +47,7 @@ and a timestamped status history for every report.
 
 ## Table of contents
 
+- [What works now (Sprint 01)](#what-works-now-sprint-01)
 - [Why FixMyCity](#why-fixmycity)
 - [How it works](#how-it-works)
 - [Who can do what](#who-can-do-what)
@@ -61,6 +62,38 @@ and a timestamped status history for every report.
 - [Repository structure](#repository-structure)
 - [Documentation](#documentation)
 - [Team](#team)
+
+## What works now (Sprint 01)
+
+Each feature has its own PRD with an **Implementation** section: what the app does, where the
+code is, which tests cover it, and the known gaps.
+
+| ID | Feature | Responsible student | Status | Documents |
+|---|---|---|---|---|
+| C-02 | Profile: display name and language | Fdl Abo Shaheen | Implemented with stated gaps | [PRD](docs/product/features/C-02-profile/PRD.md) · [PDF](docs/product/features/C-02-profile/PRD.pdf) |
+| C-03 | Create a report | Fdl Abo Shaheen | Implemented with stated gaps | [PRD](docs/product/features/C-03-create-report/PRD.md) · [PDF](docs/product/features/C-03-create-report/PRD.pdf) |
+| C-04 | Photos: camera or library | Fdl Abo Shaheen | Implemented with stated gaps | [PRD](docs/product/features/C-04-photos/PRD.md) · [PDF](docs/product/features/C-04-photos/PRD.pdf) |
+| C-06 | Manual location | Fdl Abo Shaheen | Implemented | [PRD](docs/product/features/C-06-manual-location/PRD.md) · [PDF](docs/product/features/C-06-manual-location/PRD.pdf) |
+| C-08 | My Reports and Report Detail | Fdl Abo Shaheen | Implemented with stated gaps | [PRD](docs/product/features/C-08-my-reports/PRD.md) · [PDF](docs/product/features/C-08-my-reports/PRD.pdf) |
+| C-10 | "Updated" status markers | Fdl Abo Shaheen | Implemented with stated gaps | [PRD](docs/product/features/C-10-status-indication/PRD.md) · [PDF](docs/product/features/C-10-status-indication/PRD.pdf) |
+| C-24 | AI category suggestion (simulated AI) | Fdl Abo Shaheen | Implemented with stated gaps | [PRD](docs/product/features/C-24-ai-category/PRD.md) · [PDF](docs/product/features/C-24-ai-category/PRD.pdf) |
+| C-32 | Liquid Glass style | Fdl Abo Shaheen | Implemented with stated gaps | [PRD](docs/product/features/C-32-liquid-glass/PRD.md) · [PDF](docs/product/features/C-32-liquid-glass/PRD.pdf) |
+| C-13 | Guest access and public City Reports | Saeed Khoury | Implemented with stated gaps | [PRD](docs/product/features/C-13-guest-city-reports/PRD.md) · [PDF](docs/product/features/C-13-guest-city-reports/PRD.pdf) |
+| C-15 | Operator report list | Saeed Khoury | Implemented with stated gaps | [PRD](docs/product/features/C-15-operator-list/PRD.md) · [PDF](docs/product/features/C-15-operator-list/PRD.pdf) |
+| C-17 | Operator report detail | Saeed Khoury | Implemented with stated gaps | [PRD](docs/product/features/C-17-operator-detail/PRD.md) · [PDF](docs/product/features/C-17-operator-detail/PRD.pdf) |
+| C-18 | Status updates with notes | Saeed Khoury | Implemented with stated gaps | [PRD](docs/product/features/C-18-status-updates/PRD.md) · [PDF](docs/product/features/C-18-status-updates/PRD.pdf) |
+| C-19 | Rejection with a reason | Saeed Khoury | Implemented | [PRD](docs/product/features/C-19-rejection-reason/PRD.md) · [PDF](docs/product/features/C-19-rejection-reason/PRD.pdf) |
+| C-28 | English, Arabic, Hebrew and right-to-left | Saeed Khoury | Implemented with stated gaps | [PRD](docs/product/features/C-28-languages-rtl/PRD.md) · [PDF](docs/product/features/C-28-languages-rtl/PRD.pdf) |
+| C-29 | History and authorisation | Saeed Khoury | Implemented with stated gaps | [PRD](docs/product/features/C-29-history-authorisation/PRD.md) · [PDF](docs/product/features/C-29-history-authorisation/PRD.pdf) |
+
+Demo-only parts: sign-in, the device position, the AI and the address lookup are simulated;
+data is synthetic and kept in memory or by the local demo server, which accepts the account and
+role that the app sends without checking them (see C-29). The other features in
+[the feature index](docs/product/features/README.md) are not part of this submission; some of
+them (withdrawing a report, possible duplicates and linking them) already have demo
+functionality in the MVP. Details:
+[MVP demo guide](docs/mvp/MVP-DEMO.md) · [CRM demo](docs/mvp/CRM-DEMO.md) ·
+[technical handoff](docs/mvp/TECHNICAL-HANDOFF.md).
 
 ## Why FixMyCity
 
@@ -109,8 +142,10 @@ flowchart LR
 
 ## Who can do what
 
-What each account can do is enforced where the data is stored, not only hidden in the
-interface.
+Each account is offered only its own actions, and the app's report repository checks every
+read and write against the account's role and ownership. In the Sprint 01 demo the server
+believes the account and role that the app sends; real server-side identity comes with
+Firebase Authentication ([C-29](docs/product/features/C-29-history-authorisation/PRD.md)).
 
 | Guest | Resident | Municipal Operator |
 |---|---|---|
@@ -129,11 +164,16 @@ interface.
 | Description | Reporter's name, email or contact details |
 | | Operator notes, rejection reasons, history |
 
-Before submitting, the resident is told exactly which parts will be public.
+Before submitting, the resident is told exactly which parts will be public. In the Sprint 01
+demo, a stored photo is fetched by an unguessable address without a sign-in check (see C-29).
 
 ## How the AI works
 
 The AI **suggests**; the resident **decides**. Reporting never depends on it.
+
+This is the design in PRD v1.2. In the Sprint 01 MVP the AI is **simulated on the device** for
+the sample photos: no photo is sent, and there is no relay and no daily limit yet
+(see [C-24](docs/product/features/C-24-ai-category/PRD.md)).
 
 ```mermaid
 flowchart LR
@@ -214,7 +254,7 @@ Prioritised with MoSCoW. See [PRD Section 7](docs/product/PRD.md#7-product-scope
 | | |
 |---|---|
 | **Human in control** | AI output is always a suggestion; manual reporting always works. |
-| **Privacy by default** | Only a limited summary is public; photos are private and stripped of metadata; operators never see contact details; minimal data is sent to AI. |
+| **Privacy by default** | Only a limited summary is public; photos are private and stripped of metadata (Sprint 01 demo: JPEG only, see C-04); operators never see contact details; minimal data is sent to AI. |
 | **Accessible** | 13 testable requirements: 4.5:1 contrast, 48×48 touch targets, 200% text size, screen-reader labels, reduced motion and transparency. |
 | **Truly multilingual** | English, Arabic and Hebrew from the first version, with full right-to-left mirroring. |
 | **Honest data** | Requirements trace to recorded decisions; no invented research, metrics or claims. |
@@ -225,13 +265,11 @@ Prioritised with MoSCoW. See [PRD Section 7](docs/product/PRD.md#7-product-scope
 - [x] Project foundation and documentation
 - [x] Requirements discovery and approved requirements baseline
 - [x] PRD v1.2: 15 sections, 76 functional requirements, 30 user stories, 17 wireframes, PDF
-- [ ] PRD submission on Moodle
-- [ ] Choose backend, AI provider and libraries (recorded as decisions)
-- [ ] Accounts, roles and guest access
-- [ ] Report creation: photos, location, category
-- [ ] Operator workflow, status history and City Reports
-- [ ] AI category suggestion with manual fallback, plus evaluation
-- [ ] Localisation (en / ar / he) and accessibility verification
+- [x] PRD submission on Moodle
+- [x] Feature PRDs and specifications for all 32 features and X-01
+- [x] Sprint 01 MVP: accounts (simulated), guest access, report creation, operator workflow, status history, City Reports, simulated AI category suggestion, three languages with right-to-left
+- [ ] Choose the AI provider and libraries; connect Firebase (ADR-0001)
+- [ ] Real AI evaluation, accessibility verification, native-speaker translation review
 - [ ] End-to-end testing on Android and iOS: **MVP complete**
 - [ ] Should-have features, as time allows
 
@@ -244,8 +282,30 @@ Prioritised with MoSCoW. See [PRD Section 7](docs/product/PRD.md#7-product-scope
 git clone https://github.com/saeedkhoury/FixMyCity.git
 cd FixMyCity
 flutter pub get
-flutter run
+flutter run                      # the resident app (choose a simulator, a device or Chrome)
 ```
+
+**Live demo with the app and the CRM in sync** (recommended for the presentation):
+
+```bash
+tool/demo.sh            # builds both for the web and starts the demo server on port 8091
+tool/demo.sh --local    # the same, reachable from this computer only
+```
+
+It opens `http://localhost:8091/app/` (resident app) and `http://localhost:8091/crm/` (CRM).
+The municipal CRM runs in the browser from the demo server (`/crm/`), so use `tool/demo.sh` to
+try it. `flutter run -d chrome` runs the resident app on its own, with data in memory. On a
+simulator, an emulator or a desktop build the resident app connects to the demo server, so
+start `tool/demo.sh` first; on a real phone add `--dart-define=DEMO_SERVER=http://<this computer's address>:8091`.
+The demo server has no real sign-in check: use `--local` unless phones on the same Wi-Fi need
+it, and never expose it to the internet.
+
+**Demo accounts** (synthetic; the Sign In screen has a "Fill in" button):
+
+| Role | Email | Password |
+|---|---|---|
+| Resident | dana@example.com | resident123 |
+| Operator | operator@example.com | operator123 |
 
 Quality checks (the same ones CI runs on every push and pull request):
 
@@ -259,7 +319,8 @@ flutter test
 
 ```text
 FixMyCity/
-├── lib/                      # Application source (currently the Flutter scaffold)
+├── lib/                      # Flutter app: ui/, state/, domain/, data/, l10n/, crm/, server/
+├── tool/                     # demo.sh and the local demo server
 ├── test/                     # Unit and widget tests
 ├── docs/
 │   ├── product/              # PRD (Markdown and PDF), decision register, wireframes
@@ -283,6 +344,7 @@ FixMyCity/
 | [Architecture](docs/architecture/ARCHITECTURE.md) | Layering, AI boundary, backend options (undecided) |
 | [Design system](docs/design/DESIGN-SYSTEM.md) | Visual direction, motion, accessibility, RTL |
 | [Git workflow](docs/process/GIT-WORKFLOW.md) | Branching, reviews and CI for a two-person team |
+| [Sprint 01 submission](docs/course/SPRINT-01-SUBMISSION.md) | Features, responsible students and PDFs for the Sprint 01 submission |
 | [AI usage log](docs/course/AI-USAGE-LOG.md) | Transparent record of AI assistance in this project |
 | [Handoff](HANDOFF.md) · [Changelog](CHANGELOG.md) | Current status and history |
 
@@ -290,9 +352,9 @@ FixMyCity/
 
 | Member | Responsibility |
 |---|---|
-| **Fdl Abo Shaheen** | Resident side: sign-up and sign-in, creating a report, My Reports, report detail and tracking |
-| **Saeed Khoury** | Municipal Operator side: report queue, operator detail, status updates, notes, history |
-| **Both** | Testing, and translations into English, Arabic and Hebrew |
+| **Fdl Abo Shaheen** | Resident side: profile (C-02), creating a report (C-03), photos (C-04), manual location (C-06), My Reports (C-08), "Updated" markers (C-10), AI category suggestion (C-24), Liquid Glass style (C-32) |
+| **Saeed Khoury** | Guest access and City Reports (C-13), Operator list (C-15), Operator detail (C-17), status updates (C-18), rejection reasons (C-19), languages and right-to-left (C-28), history and authorisation (C-29) |
+| **Both** | Testing and reviewing each other's pull requests |
 
 Built for the course **Developing Smart Mobile Apps with AI**, Kinneret College
 (5787, Semester A). Lecturer: Dr. Adnan Agbaria. PRD assignment by Khalid Zoabi.

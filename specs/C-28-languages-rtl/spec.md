@@ -1,10 +1,12 @@
 # Feature Specification: C-28 Languages and right-to-left
 
-**Feature Branch**: `docs/feature-C-28-languages-rtl` (requirements only; implementation branch created at build time)
+**Feature Branch**: `docs/feature-C-28-languages-rtl` (requirements); implemented on `feat/mvp-demo`, pull request #38 (Sprint 01)
 
 **Created**: 2026-12-06
 
-**Status**: Draft
+**Status**: Implemented with stated gaps in the Sprint 01 MVP (see the feature PRD, section "Implementation (Sprint 01)")
+
+**Responsible student**: Saeed Khoury
 
 **Input**: User description: "C-28 English, Arabic and Hebrew with right-to-left support for FixMyCity. Source of truth: PRD v1.2 FR-07 (owned here, D-138; switch on Sign In and Settings only, D-141), FR-61 to FR-64 and the owned acceptance criteria AC-04.1 to AC-04.8 (D-137)."
 

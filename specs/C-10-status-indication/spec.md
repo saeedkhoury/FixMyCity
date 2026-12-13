@@ -1,10 +1,12 @@
 # Feature Specification: C-10 Status indication
 
-**Feature Branch**: `docs/feature-C-10-status-indication` (requirements only; implementation branch created at build time)
+**Feature Branch**: `docs/feature-C-10-status-indication` (requirements); implemented on `feat/mvp-demo`, pull request #38 (Sprint 01)
 
 **Created**: 2026-12-06
 
-**Status**: Draft
+**Status**: Implemented with stated gaps in the Sprint 01 MVP (see the feature PRD, section "Implementation (Sprint 01)")
+
+**Responsible student**: Fdl Abo Shaheen
 
 **Input**: User description: "C-10 In-app indication of status changes for FixMyCity. Source of truth: PRD v1.2 FR-36 and the owned acceptance criterion AC-14.3 (D-137)."
 

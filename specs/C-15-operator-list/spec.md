@@ -1,10 +1,12 @@
 # Feature Specification: C-15 Operator report list
 
-**Feature Branch**: `docs/feature-C-15-operator-list` (requirements only; implementation branch created at build time)
+**Feature Branch**: `docs/feature-C-15-operator-list` (requirements); implemented on `feat/mvp-demo`, pull request #38 (Sprint 01)
 
 **Created**: 2026-12-06
 
-**Status**: Draft
+**Status**: Implemented with stated gaps in the Sprint 01 MVP (see the feature PRD, section "Implementation (Sprint 01)")
+
+**Responsible student**: Saeed Khoury
 
 **Input**: User description: "C-15 Operator report list for FixMyCity. Source of truth: PRD v1.2 FR-43 and the owned acceptance criteria AC-15.1, AC-15.5 and AC-15.6 (D-137)."
 

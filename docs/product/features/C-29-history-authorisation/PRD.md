@@ -8,10 +8,10 @@
 | Owned acceptance criteria (D-137) | AC-16.5, AC-19.1 to AC-19.9 (10) |
 | Referenced, owned elsewhere | FR-46, FR-47, FR-49 to FR-51 status changes (C-18) and FR-48 rejection reason (C-19); FR-70 hiding (C-13); FR-38 Residents see only their own reports (C-08); FR-67 public fields (C-13); FR-05 roles (C-01); FR-39, FR-40 edit and withdraw (C-09, Should); FR-53 category correction (C-20, Should); FR-55 link duplicate (C-22, Should) |
 | Screens and wireframes | All screens; history shown on SCR-11 Report Detail (WF-05) and SCR-13 Operator Report Detail (WF-07) |
-| Lead | Saeed Khoury (the status history; server-side authorisation FR-60, proposed, confirmed at stage I-1) — PRD Section 1 |
+| Responsible student | **Saeed Khoury** — specification and development (Sprint 01, 2026-12-13). |
 | Specification | [`specs/C-29-history-authorisation/spec.md`](../../../../specs/C-29-history-authorisation/spec.md) — governs implementation |
 | Source of truth | [PRD v1.2](../../PRD.md) and the [decision register](../../DECISION-REGISTER.md); this document restates them for one feature and adds nothing new |
-| Status | DRAFT — requirements only; technical plan pending |
+| Status | Implemented with stated gaps in the Sprint 01 MVP — see [Implementation](#implementation-sprint-01) |
 
 ## Problem
 
@@ -172,8 +172,27 @@ including that no user changes their own role (FR-60).
 
 | # | Milestone | Outcome | Status | Plan |
 |---|---|---|---|---|
-| 1 | Atomic history | Every listed change is saved with its history entry or not at all; entries cannot be edited or deleted | pending | — |
-| 2 | Authorisation where the data is held | Every forbidden request in AC-19.1 to AC-19.7 is refused even when sent directly; City Reports returns only public fields | pending | — |
+| 1 | Atomic history | Every listed change is saved with its history entry or not at all; entries cannot be edited or deleted | partial (Sprint 01) | [Implementation](#implementation-sprint-01) |
+| 2 | Authorisation where the data is held | Every forbidden request in AC-19.1 to AC-19.7 is refused even when sent directly; City Reports returns only public fields | partial (Sprint 01) | [Implementation](#implementation-sprint-01) |
+
+## Implementation (Sprint 01)
+
+Built in the FixMyCity Flutter app (`lib/`, pull request #38). The MVP uses synthetic data, a simulated sign-in, a simulated device position and a simulated AI; the resident app and the municipal CRM share data through a local demo server (`tool/demo.sh`), which accepts the account and role that the app sends without checking them (see C-29). **Done** = the requirement as written in PRD v1.2 is met, shown by the tests listed or by the Try-it step; **Partial** = works with the gap stated below. Demo accounts: Resident `dana@example.com` / `resident123`, Operator `operator@example.com` / `operator123`.
+
+| Requirement | Status | What the app does | Code | Tests |
+|---|---|---|---|---|
+| FR-58 | Partial | A history entry with date, time and author is saved together with each status change, hiding or showing, and duplicate link | `lib/domain/models.dart`, `lib/data/report_repository.dart` | `test/report_repository_test.dart` |
+| FR-59 | Partial | No screen or request edits or deletes a history entry | `lib/domain/models.dart`, `lib/data/report_repository.dart`, `lib/server/demo_server.dart` | — (no edit or delete request exists) |
+| FR-60 | Partial | The repository checks the role and the owner on every read and write; the demo server applies the same rules to the account and role named in each request | `lib/data/report_repository.dart`, `lib/server/demo_server.dart`, `lib/data/report_gateway.dart` | `test/report_repository_test.dart`, `test/demo_server_test.dart`, `test/gateway_race_test.dart` (a stale poll cannot undo a saved change) |
+
+**Try it:** In the CRM, as the Operator, change the status of one of the Resident's reports with a note; in the app, as the Resident, open that report: the history shows the change with date, time and note. Refused requests (a Resident changing a status, reading another Resident's report) are shown by `test/report_repository_test.dart` and `test/demo_server_test.dart`.
+
+**Known gaps and deviations**
+
+- FR-60: sign-in is simulated, so the demo server believes the account and role that each request names; a request that claims the Operator role or another account is accepted. Report photos are fetched by their random address without any check (AC-19.5, NFR-S5). Real server-side identity comes with Firebase Authentication (ADR-0001).
+- FR-58: when a duplicate report is moved to another original, the history records the new original but not the previous one.
+- FR-59: the CRM's "Reset demo data" (Operators only) replaces all reports and their history with the starting data, and the demo server keeps data in memory only, so history is lost when it stops.
+- FR-58 and AC-16.5: the repository replaces the report and its history in one step, but no test forces a failure between the two, and a failed save shows a message without a Retry button.
 
 ## Open questions
 
@@ -201,4 +220,4 @@ including that no user changes their own role (FR-60).
 | Open questions | OQ-24 |
 
 ---
-*Status: DRAFT — requirements only. Technical plan pending (`/speckit-plan` after stage 2).*
+*Status: Implemented with stated gaps in the Sprint 01 MVP. The requirements are those of PRD v1.2; gaps are listed under Implementation.*

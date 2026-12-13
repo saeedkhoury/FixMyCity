@@ -8,10 +8,10 @@
 | Owned acceptance criteria (D-137) | AC-14.1, AC-14.2, AC-14.4, AC-14.5, AC-14.6 (5) |
 | Referenced, owned elsewhere | FR-36 "Updated" marker and count (C-10); FR-58 history entries and FR-60 server-side checks (C-29); FR-46, FR-47, FR-49 to FR-51 status changes and notes (C-18), FR-48 rejection reason (C-19); FR-67 public summary in City Reports (C-13); FR-22 duplicate suggestions (C-12, Should); FR-39, FR-40 Edit and Withdraw (C-09, Should); FR-55 duplicate link (C-22, Should) |
 | Screens and wireframes | SCR-05 My Reports (WF-02), SCR-11 Report Detail (WF-05) |
-| Lead | Fdl Abo Shaheen (Resident side: My Reports, report detail and status tracking) — PRD Section 1 |
+| Responsible student | **Fdl Abo Shaheen** — specification and development (Sprint 01, 2026-12-13). |
 | Specification | [`specs/C-08-my-reports/spec.md`](../../../../specs/C-08-my-reports/spec.md) — governs implementation |
 | Source of truth | [PRD v1.2](../../PRD.md) and the [decision register](../../DECISION-REGISTER.md); this document restates them for one feature and adds nothing new |
-| Status | DRAFT — requirements only; technical plan pending |
+| Status | Implemented with stated gaps in the Sprint 01 MVP — see [Implementation](#implementation-sprint-01) |
 
 ## Problem
 
@@ -158,9 +158,29 @@ keeping other residents' reports private (FR-38).
 
 | # | Milestone | Outcome | Status | Plan |
 |---|---|---|---|---|
-| 1 | My Reports list | A Resident sees only their own reports, newest first, with empty, loading and error states | pending | — |
-| 2 | Report Detail and history | A Resident opens a report and sees the complete timestamped history with notes and reasons | pending | — |
-| 3 | Current and private | Opening or refreshing shows the stored status; other residents' reports are refused | pending | — |
+| 1 | My Reports list | A Resident sees only their own reports, newest first, with empty, loading and error states | partial (Sprint 01) | [Implementation](#implementation-sprint-01) |
+| 2 | Report Detail and history | A Resident opens a report and sees the complete timestamped history with notes and reasons | complete (Sprint 01) | [Implementation](#implementation-sprint-01) |
+| 3 | Current and private | Opening or refreshing shows the stored status; other residents' reports are refused | partial (Sprint 01) | [Implementation](#implementation-sprint-01) |
+
+## Implementation (Sprint 01)
+
+Built in the FixMyCity Flutter app (`lib/`, pull request #38). The MVP uses synthetic data, a simulated sign-in, a simulated device position and a simulated AI; the resident app and the municipal CRM share data through a local demo server (`tool/demo.sh`), which accepts the account and role that the app sends without checking them (see C-29). **Done** = the requirement as written in PRD v1.2 is met, shown by the tests listed or by the Try-it step; **Partial** = works with the gap stated below. Demo accounts: Resident `dana@example.com` / `resident123`, Operator `operator@example.com` / `operator123`.
+
+| Requirement | Status | What the app does | Code | Tests |
+|---|---|---|---|---|
+| FR-34 | Done | My Reports lists the Resident's own reports, newest first, with an empty state | `lib/ui/screens/my_reports_screen.dart`, `lib/data/report_repository.dart (myReports)` | `test/report_repository_test.dart` |
+| FR-35 | Done | Report Detail shows the current status and the complete history, each entry with date and time, note and reason | `lib/ui/screens/report_detail_screen.dart` | Try-it step; `test/report_detail_tabs_test.dart` (the history tab opens) |
+| FR-37 | Partial | Opening or refreshing shows the status the app last received; the app asks the demo server for changes every few seconds | `lib/ui/screens/my_reports_screen.dart`, `lib/state/app_state.dart`, `lib/data/report_gateway.dart` | Try-it step |
+| FR-38 | Partial | The repository and the demo server return only the signed-in Resident's own reports | `lib/data/report_repository.dart`, `lib/server/demo_server.dart` | `test/report_repository_test.dart`, `test/demo_server_test.dart` |
+
+**Try it:** Sign in as the Resident → My Reports → open a report: status and timestamped history. In the CRM, change its status; back in the app, refresh: the new status and history entry appear.
+
+**Known gaps and deviations**
+
+- FR-37 and AC-14.5: when the demo server cannot be reached, the app shows one app-wide banner ("Cannot reach the server. Reports are not synced yet; retrying…") and keeps the last data it received on screen; this screen has no connection-error state with Retry and no loading state of its own. The banner appears on the main tab screens, including My Reports, but not on Report Detail, which keeps the last data without a warning.
+- FR-38: the demo server believes the account and role that the request names (see C-29), so a request that claims another account can read its reports.
+- Addition beyond PRD v1.2: My Reports has All, Active and Resolved filter chips.
+- Data is synthetic and held in memory or by the local demo server (no Firebase yet).
 
 ## Open questions
 
@@ -188,4 +208,4 @@ keeping other residents' reports private (FR-38).
 | Open questions | — |
 
 ---
-*Status: DRAFT — requirements only. Technical plan pending (`/speckit-plan` after stage 2).*
+*Status: Implemented with stated gaps in the Sprint 01 MVP. The requirements are those of PRD v1.2; gaps are listed under Implementation.*

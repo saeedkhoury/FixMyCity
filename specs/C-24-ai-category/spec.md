@@ -1,10 +1,12 @@
 # Feature Specification: C-24 AI category suggestion
 
-**Feature Branch**: `docs/feature-C-24-ai-category` (requirements only; implementation branch created at build time)
+**Feature Branch**: `docs/feature-C-24-ai-category` (requirements); implemented on `feat/mvp-demo`, pull request #38 (Sprint 01)
 
 **Created**: 2026-12-06
 
-**Status**: Draft
+**Status**: Implemented with stated gaps in the Sprint 01 MVP (see the feature PRD, section "Implementation (Sprint 01)")
+
+**Responsible student**: Fdl Abo Shaheen
 
 **Input**: User description: "C-24 AI category suggestion from the photo, confirmed by the Resident, with manual fallback, for FixMyCity. Source of truth: PRD v1.2 FR-08, FR-23 to FR-32 and the owned acceptance criteria AC-09.1 to AC-12.5 (D-137)."
 

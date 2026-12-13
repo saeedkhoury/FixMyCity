@@ -1,9 +1,11 @@
 # HANDOFF — FixMyCity
 
-Last updated: 2026-12-03 · PRD v1.2 submitted on Moodle (confirmed by Saeed) and merged into `main`
-([PR #1](https://github.com/saeedkhoury/FixMyCity/pull/1), approved by Fdl, 27 November). Next course
-step started: one feature PRD and one spec-kit specification per feature (pro-build, stage 1). Backend
-decided: Firebase (ADR-0001). Pro-build state: [`BUILD-STATE.md`](BUILD-STATE.md).
+Last updated: 2026-12-13 · Sprint 01 (deadline 15 December 2026, 23:59): 15 implemented features with one responsible student each, documented in their feature PRDs and in `docs/course/SPRINT-01-SUBMISSION.md`; the repository must be made public and Fdl needs his own code commits before submitting. · Feature PRDs for C-01 to C-32 and X-01 approved by Fdl and merged into `main`
+(PRs #3 to #36; reviewed by Codex and Claude to 100/100); one PDF per feature PRD in
+[PR #37](https://github.com/saeedkhoury/FixMyCity/pull/37) (awaiting Fdl). The MVP demo for the course presentation
+(resident app + municipal CRM; run-sheet `docs/process/DEMO-SCRIPT.md`) is committed on `feat/mvp-demo` and
+opened as a pull request for Fdl's review. Backend decided: Firebase (ADR-0001). Pro-build state:
+[`BUILD-STATE.md`](BUILD-STATE.md).
 
 ## Project status (exact)
 
@@ -12,19 +14,24 @@ decided: Firebase (ADR-0001). Pro-build state: [`BUILD-STATE.md`](BUILD-STATE.md
 | Course proposal approval (Dr. Adnan Agbaria) | **NOT CONFIRMED** (pending; nothing received as of 2026-12-03) |
 | PRD assignment (Khalid Zoabi) | PRD v1.2 PDF submitted on Moodle before the deadline (00:00, 28 November 2026) |
 | PRD | `docs/product/PRD.md` **v1.2** (submitted, unchanged): FR-01 to FR-76, US-01 to US-30, 168 acceptance criteria, 59 NFRs, WF-01 to WF-17, DG-01 to DG-05; PDF `docs/product/FixMyCity-PRD-v1.2.pdf` (66 pages) |
-| Feature PRDs | Brief approved 2026-12-03 (`docs/company/00-brief.md`). Index and ownership table: `docs/product/features/README.md` (32 features + X-01; every FR and AC owned once, D-137 to D-139). C-01 drafted and approved by Saeed; each feature goes to its own PR reviewed by Fdl |
 | spec-kit | Initialised (`.specify/`, constitution v1.0.0); `/speckit-*` skills are local in git-ignored `.claude/`. Requirements only until the technical-plan stage |
+| Feature PRDs | All 33 documents (C-01 to C-32, X-01) with spec-kit specs and checklists, reviewed by Codex and Claude to 100/100, approved by Fdl and merged into `main` (PRs #3 to #36). Index: `docs/product/features/README.md`. Seven features still need acceptance criteria written by the team when scheduled (C-07, C-11, C-23, C-26, C-30, C-31, C-32) |
+| Feature PRD PDFs | One `PRD.pdf` next to each `PRD.md` (33 files); [PR #37](https://github.com/saeedkhoury/FixMyCity/pull/37) approved by Fdl and merged 2026-12-12 |
 | Mockups | MK-01 to MK-17 in `docs/design/mockups/` ([PR #2](https://github.com/saeedkhoury/FixMyCity/pull/2), approved by Fdl, merged 2026-12-13); illustrative only, not part of the PRD — the wireframes stay the requirement |
-| Decision register | Up to D-139 (2026-12-03): Firebase (D-135), feature PRDs (D-136), AC ownership (D-137), FR-07 owner (D-138), cross-cutting X-01 (D-139) |
+| Decision register | Up to D-143 (2026-12-07): Firebase (D-135), feature PRDs (D-136), AC ownership (D-137), FR-07 owner (D-138), X-01 (D-139), Operator display name (D-140), language switch on Sign In and Settings (D-141), no marker for a Resident's own Withdraw (D-142), C-13 leads (D-143) |
 | Backend | **Firebase** — Authentication, Firestore, Storage, Cloud Functions (ADR-0001, D-135). Blaze plan needed; the team creates the project and billing. Nothing created or configured |
-| AI provider / libraries / maps | **Undecided** (PRD OQ-05 to OQ-07, OQ-16; address lookup EXT-10) |
-| Application code | Unchanged default Flutter counter scaffold (`lib/main.dart`, `test/widget_test.dart`) |
-| Dependencies | None added (`pubspec.yaml` unchanged) |
+| AI provider / libraries | **Undecided** for the product (PRD OQ-05 to OQ-07, OQ-16; address lookup EXT-10). The MVP demo uses a simulated AI and OpenStreetMap tiles in the CRM |
+| Application code (MVP demo) | Committed on `feat/mvp-demo` (2026-12-10), pull request open for Fdl's review: resident app and municipal CRM synced through a local demo server; 159 tests, `flutter analyze` clean; see `docs/mvp/MVP-DEMO.md` and `docs/mvp/TECHNICAL-HANDOFF.md`. Demo only: in-memory data, simulated sign-in and AI, the demo server trusts the caller's role, Android allows cleartext HTTP for the local server |
+| MVP demo scope (2026-12-07) | Resident app + municipal CRM (8 pages) synced through `tool/demo_server.dart`; duplicate detection and link/unlink; resident can withdraw a Submitted report (FR-40); amber banner when the app is not connected to the server; 127 tests, analyze clean. **Not built (Should/Could):** FR-21 map pin, FR-53 category correction, FR-75 self account deletion, FR-76 residents' city map, FR-33/FR-73 AI description/priority; CRM map is schematic (no tiles); similarity % is a heuristic; dismissal of a duplicate suggestion is not persisted. Run: `dart run tool/demo_server.dart --port 8091`, open `/app/` and `/crm/` from that address |
+| Independent review (Codex, 2026-12-07) | Two fresh inspections of the final diff. Round 1 (8 findings) all fixed except the Sign-In language chip (rejected: language is Settings-only by decision). Round 2 (7 findings): fixed account mix-up during duplicate lookup, new-report tracking after a demo reset, button contrast (4.8:1), run-sheet wording. **Open, not fixed:** (a) PNG/WebP uploads keep EXIF (JPEG is stripped) — NFR-V1 gap; (b) a resident who joined another's report gets no "Updated" badge for the original's progress; (c) a display-name change is not retried if the server is unreachable; (d) several resident screens are not pixel-identical to the reference pictures. 129 tests |
+| Dependencies (MVP branch) | `flutter_localizations` (SDK), `cupertino_icons`, `http`, `image_picker`, `flutter_map`, `latlong2` |
 | Git / GitHub | Private repository `saeedkhoury/FixMyCity`; collaborators `saeedkhoury` (admin) and `Fdlaboshaheen` (write). No branch protection |
 | CI | `.github/workflows/flutter-ci.yml` runs on push and PR to `main`; coverage gate present but disabled |
 | ECC | `.claude/` and `.agents/` are local installs, git-ignored |
 
 ## Open decisions
+
+0. **Confirm with the team (new, 2026-12-03):** duplicates moved from Should (FR-55) into the MVP. Add a D- entry to the decision register and update the feature PRDs/specs. *Decided 2026-12-07:* language switch on Sign In and Settings, not Home (D-141); a Resident's own Withdraw adds no "Updated" marker (D-142); C-13 leads Saeed FR-65/67/70, Fdl FR-66/68/69 (D-143). All three are built in the MVP and recorded in the feature PRDs. Native speakers must still check the new Arabic and Hebrew strings.
 
 1. Daily AI limit per account: 20 per day is provisional (NFR-S9, OQ-24).
 2. Professor's proposal approval; lecturer clarifications (course dates, technology restrictions): PRD OQ-19, OQ-21, OQ-22.
@@ -36,12 +43,15 @@ decided: Firebase (ADR-0001). Pro-build state: [`BUILD-STATE.md`](BUILD-STATE.md
 
 ## Next steps
 
-1. Fdl reviews the groundwork PR (brief, Firebase decision, constitution, index) and the C-01 PR stacked on it.
-2. Draft the remaining 15 Must features and X-01; Saeed approves each; one PR per feature for Fdl.
-3. Then the 12 Should and 4 Could features; Codex and Claude review to 100/100; combined PDF.
-4. Done: [PR #2](https://github.com/saeedkhoury/FixMyCity/pull/2) (mockups) approved by Fdl and merged 2026-12-13.
-5. Create the shared team privacy contact address (stage I-2) before account deletion is built.
-6. Prepare a Hebrew exam-preparation sheet for the PRD (offered, not started).
+0. Sprint 01 (by 15 December 2026, 23:59): the 15 feature PRDs, their PDFs, the README and the submission sheet were reviewed by Codex and Claude (100/100 each, 2026-12-13); each feature's stated gaps are optional code work for its responsible student. Make the repository public (Saeed, GitHub settings); Fdl commits code for his features; merge PR #38; submit on Moodle using `docs/course/SPRINT-01-SUBMISSION.md`. Team decision still open on C-12, C-21 and C-22 (not part of this submission).
+1. Fdl reviews the MVP pull request (`feat/mvp-demo`, [PR #38](https://github.com/saeedkhoury/FixMyCity/pull/38));
+   merge only after Fdl approves and Saeed agrees.
+2. Present the MVP in the course (run-sheet `docs/process/DEMO-SCRIPT.md`).
+3. Team decisions raised in the feature PRDs: the MVP duplicate flow versus FR-22 and FR-55 (C-12, C-22), the MVP
+   automatic priority versus FR-54 (C-21), and the smaller open questions listed in each feature PRD.
+4. Write acceptance criteria for C-07, C-11, C-23, C-26, C-30, C-31 and C-32 when each is scheduled.
+5. Open each mockup once before the demo (Fdl's note on PR #2).
+6. Create the shared team privacy contact address (stage I-2) before account deletion is built.
 
 ## Notes for the next session
 
@@ -52,3 +62,10 @@ decided: Firebase (ADR-0001). Pro-build state: [`BUILD-STATE.md`](BUILD-STATE.md
 - The default `test/widget_test.dart` breaks once `main.dart` is replaced; handle it in the first implementation step.
 - Reinstalling ECC for Codex may regenerate `AGENTS.md`; restore the pointer version if so.
 - An ECC GateGuard hook requires stating facts before the first Bash command and the first edit of each file.
+
+## 2026-12-06 UI-reference upgrade (in progress)
+
+Done: palette and glass widgets, Home tiles, My Reports filters and duplicate counts, accurate `duplicateCount`/`linked` data, full-screen duplicate review on Submit, duplicate confirmation, Report Details tabs, navy CRM sidebar, `#FM-n` display ids. 104 tests pass. Demo: `dart run tool/demo_server.dart --port 8091 --local` after `flutter build web` of `lib/main.dart` (/app/) and `lib/main_crm.dart` (/crm/).
+Also done: entrance animations, Settings profile card (106 tests). Todo: a manual click-through with screenshots of every screen in EN/AR/HE. 
+CRM rebuild (2026-12-07): all eight CRM pages now exist and read the real reports: Dashboard (KPIs, status donut, category bars, city map, duplicate summary, live reports, recent activity), Reports Queue (filters, sort, list/grid, pagination, default order = most duplicates first), City Map, Duplicate Reports (review cards, link/unlink dialogs, management tabs), Analytics, Categories, Users & Operators, Settings, and a full report page with tabs. Operator link/unlink is built end to end (repo, gateway, server routes `/link` and `/unlink`) and syncs to the resident app. 123 tests, `flutter analyze` clean, web targets rebuilt.
+Honest limits: (1) the map is drawn in-app (no map tiles; `flutter_map` was not added because the dependency request was refused); a report without valid GPS coordinates is **not** drawn (a note says how many), and demo seed reports now carry coordinates; (2) the similarity % on possible duplicates is a heuristic (category 50 + street 30 + time up to 20, capped at 99); (3) reporter phone/email are not shown (not in the data, privacy); (4) "Open in Maps" copies an OpenStreetMap link; (5) trend percentages from the pictures are not shown (no previous-period data); (6) resident screens still not pixel-identical to the pictures: Create Account, New Report AI row/banner, Set Location "Choose on Map", AI Explanation cards, Report Submitted details card and Settings rows are unchanged apart from the earlier pass. Codex plan review (4 findings: invented map positions, stuck detected position, build paths, 48dp targets) was applied. Nothing committed.

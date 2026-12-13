@@ -1,10 +1,12 @@
 # Feature Specification: C-03 Create a report
 
-**Feature Branch**: `docs/feature-C-03-create-report` (requirements only; implementation branch created at build time)
+**Feature Branch**: `docs/feature-C-03-create-report` (requirements); implemented on `feat/mvp-demo`, pull request #38 (Sprint 01)
 
 **Created**: 2026-12-06
 
-**Status**: Draft
+**Status**: Implemented with stated gaps in the Sprint 01 MVP (see the feature PRD, section "Implementation (Sprint 01)")
+
+**Responsible student**: Fdl Abo Shaheen
 
 **Input**: User description: "C-03 Create a report for FixMyCity — category, photo, location, optional description. Source of truth: PRD v1.2 FR-09, FR-13, FR-16 to FR-20 and the owned acceptance criteria AC-05.1 to AC-05.4, AC-05.6, AC-06.1, AC-06.2, AC-06.4, AC-06.5, AC-13.1 to AC-13.7 (D-137)."
 

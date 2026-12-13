@@ -1,10 +1,12 @@
 # Feature Specification: C-18 Operator status updates
 
-**Feature Branch**: `docs/feature-C-18-status-updates` (requirements only; implementation branch created at build time)
+**Feature Branch**: `docs/feature-C-18-status-updates` (requirements); implemented on `feat/mvp-demo`, pull request #38 (Sprint 01)
 
 **Created**: 2026-12-06
 
-**Status**: Draft
+**Status**: Implemented with stated gaps in the Sprint 01 MVP (see the feature PRD, section "Implementation (Sprint 01)")
+
+**Responsible student**: Saeed Khoury
 
 **Input**: User description: "C-18 Operator status updates with optional notes for FixMyCity. Source of truth: PRD v1.2 FR-46, FR-47, FR-49, FR-50, FR-51 and the owned acceptance criteria AC-16.1 to AC-16.4, AC-17.3, AC-18.1 to AC-18.4 (D-137)."
 

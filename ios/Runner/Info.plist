@@ -66,5 +66,16 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsLocalNetworking</key>
+		<true/>
+	</dict>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>FixMyCity connects to the demo server on your local network so the app and the municipal console stay in sync.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>FixMyCity uses the camera to take a photo of the problem you report.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>FixMyCity lets you choose a photo of the problem you report.</string>
 </dict>
 </plist>

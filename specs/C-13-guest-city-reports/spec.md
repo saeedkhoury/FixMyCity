@@ -1,10 +1,12 @@
 # Feature Specification: C-13 Guest access and City Reports
 
-**Feature Branch**: `docs/feature-C-13-guest-city-reports` (requirements only; implementation branch created at build time)
+**Feature Branch**: `docs/feature-C-13-guest-city-reports` (requirements); implemented on `feat/mvp-demo`, pull request #38 (Sprint 01)
 
 **Created**: 2026-12-06
 
-**Status**: Draft
+**Status**: Implemented with stated gaps in the Sprint 01 MVP (see the feature PRD, section "Implementation (Sprint 01)")
+
+**Responsible student**: Saeed Khoury
 
 **Input**: User description: "C-13 Guest access and the public City Reports list (limited summary), with Operator hiding, for FixMyCity. Source of truth: PRD v1.2 FR-65 to FR-70 and the owned acceptance criteria AC-25.1 to AC-27.6 (D-137)."
 

@@ -8,10 +8,10 @@
 | Owned acceptance criteria (D-137) | AC-17.1, AC-17.2 (2) |
 | Referenced, owned elsewhere | FR-46 transitions to Rejected, FR-49 final status (C-18); FR-58 history entry (C-29); FR-35 the owner reads the reason (C-08); FR-67 reasons never public (C-13); FR-55 Duplicate instead of Rejected for duplicates (C-22, Should) |
 | Screens and wireframes | SCR-14 Update Status (WF-08) |
-| Lead | Saeed Khoury (Municipal Operator side: rejection reasons) — PRD Section 1 |
+| Responsible student | **Saeed Khoury** — specification and development (Sprint 01, 2026-12-13). |
 | Specification | [`specs/C-19-rejection-reason/spec.md`](../../../../specs/C-19-rejection-reason/spec.md) — governs implementation |
 | Source of truth | [PRD v1.2](../../PRD.md) and the [decision register](../../DECISION-REGISTER.md); this document restates them for one feature and adds nothing new |
-| Status | DRAFT — requirements only; technical plan pending |
+| Status | Implemented in the Sprint 01 MVP — see [Implementation](#implementation-sprint-01) |
 
 ## Problem
 
@@ -127,7 +127,21 @@ Owned by the cross-cutting document X-01 (D-139); listed here by reference.
 
 | # | Milestone | Outcome | Status | Plan |
 |---|---|---|---|---|
-| 1 | Reason required | Rejected cannot be saved without a valid reason, and the owner reads it in the history | pending | — |
+| 1 | Reason required | Rejected cannot be saved without a valid reason, and the owner reads it in the history | complete (Sprint 01) | [Implementation](#implementation-sprint-01) |
+
+## Implementation (Sprint 01)
+
+Built in the FixMyCity Flutter app (`lib/`, pull request #38). The MVP uses synthetic data, a simulated sign-in, a simulated device position and a simulated AI; the resident app and the municipal CRM share data through a local demo server (`tool/demo.sh`), which accepts the account and role that the app sends without checking them (see C-29). **Done** = the requirement as written in PRD v1.2 is met, shown by the tests listed or by the Try-it step; **Partial** = works with the gap stated below. Demo accounts: Resident `dana@example.com` / `resident123`, Operator `operator@example.com` / `operator123`.
+
+| Requirement | Status | What the app does | Code | Tests |
+|---|---|---|---|---|
+| FR-48 | Done | Rejected requires a reason of 1 to 500 characters that is not only spaces; it is stored in the history and shown to the owner | `lib/data/report_repository.dart`, `lib/crm/crm_actions.dart`, `lib/ui/screens/operator_screens.dart` | `test/report_repository_test.dart` (blank reason refused); the accepted reason and the 500 limit are Try-it steps |
+
+**Try it:** In the CRM, as the Operator, open the Resident's report that is In Progress → Update status → Rejected without a reason (refused) → add a reason → save; in the app, as the Resident (`dana@example.com`), open that report: the reason appears in its history.
+
+**Known gaps and deviations**
+
+- None beyond those shared by every status change (C-18, C-29).
 
 ## Open questions
 
@@ -152,4 +166,4 @@ Owned by the cross-cutting document X-01 (D-139); listed here by reference.
 | Open questions | — |
 
 ---
-*Status: DRAFT — requirements only. Technical plan pending (`/speckit-plan` after stage 2).*
+*Status: Implemented in the Sprint 01 MVP. The requirements are those of PRD v1.2; gaps are listed under Implementation.*

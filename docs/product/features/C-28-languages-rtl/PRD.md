@@ -8,10 +8,10 @@
 | Owned acceptance criteria (D-137) | AC-04.1 to AC-04.8 (8) |
 | Referenced, owned elsewhere | FR-06 profile and the stored preferred language (C-02); FR-65 Home for Guests (C-13); FR-02 Sign In (C-01); every Must-have screen of the other features |
 | Screens and wireframes | All Must-have screens; the language switch on SCR-01 Sign In (WF-01) and SCR-04 Settings (WF-14), not on SCR-17 Home (D-141); right-to-left example SCR-06 in Arabic (WF-09) |
-| Lead | Both team members (translations and right-to-left layout) — PRD Section 1 |
+| Responsible student | **Saeed Khoury** — specification and development (Sprint 01, 2026-12-13). |
 | Specification | [`specs/C-28-languages-rtl/spec.md`](../../../../specs/C-28-languages-rtl/spec.md) — governs implementation |
 | Source of truth | [PRD v1.2](../../PRD.md) and the [decision register](../../DECISION-REGISTER.md); this document restates them for one feature and adds nothing new |
-| Status | DRAFT — requirements only; technical plan pending |
+| Status | Implemented with stated gaps in the Sprint 01 MVP — see [Implementation](#implementation-sprint-01) |
 
 ## Problem
 
@@ -160,9 +160,32 @@ digits, dates and times (FR-64).
 
 | # | Milestone | Outcome | Status | Plan |
 |---|---|---|---|---|
-| 1 | Language choice | Anyone chooses the language on Sign In or in Settings (D-141); first launch follows the device language | pending | — |
-| 2 | Complete translations | Every interface text on Must-have screens exists in the three languages (G-4) | pending | — |
-| 3 | Right-to-left and user text | Arabic and Hebrew are mirrored correctly; user text, digits and dates display correctly | pending | — |
+| 1 | Language choice | Anyone chooses the language on Sign In or in Settings (D-141); first launch follows the device language | partial (Sprint 01) | [Implementation](#implementation-sprint-01) |
+| 2 | Complete translations | Every interface text on Must-have screens exists in the three languages (G-4) | partial (Sprint 01) | [Implementation](#implementation-sprint-01) |
+| 3 | Right-to-left and user text | Arabic and Hebrew are mirrored correctly; user text, digits and dates display correctly | partial (Sprint 01) | [Implementation](#implementation-sprint-01) |
+
+## Implementation (Sprint 01)
+
+Built in the FixMyCity Flutter app (`lib/`, pull request #38). The MVP uses synthetic data, a simulated sign-in, a simulated device position and a simulated AI; the resident app and the municipal CRM share data through a local demo server (`tool/demo.sh`), which accepts the account and role that the app sends without checking them (see C-29). **Done** = the requirement as written in PRD v1.2 is met, shown by the tests listed or by the Try-it step; **Partial** = works with the gap stated below. Demo accounts: Resident `dana@example.com` / `resident123`, Operator `operator@example.com` / `operator123`.
+
+| Requirement | Status | What the app does | Code | Tests |
+|---|---|---|---|---|
+| FR-07 | Partial (D-141) | First launch follows the device language (English otherwise); the switch is on Sign In and in Settings, one app-wide setting, applied at once | `lib/state/app_state.dart`, `lib/ui/screens/auth_screens.dart`, `lib/ui/screens/settings_screen.dart` | `test/app_state_test.dart`, `test/duplicates_ui_test.dart` |
+| FR-61 | Partial | Every interface text exists in English, Arabic and Hebrew | `lib/l10n/strings_en.dart`, `lib/l10n/strings_ar.dart`, `lib/l10n/strings_he.dart` | `test/app_state_test.dart` (same keys in all three) |
+| FR-62 | Done | Right-to-left layout for Arabic and Hebrew | `lib/app.dart`, `lib/ui/widgets.dart` | `test/widget_test.dart` |
+| FR-63 | Done | User text shown as written, in its own text direction | `lib/ui/widgets.dart (userText)` | Try-it step |
+| FR-64 | Partial | Digits 0 to 9; month names in the chosen language | `lib/app.dart`, `lib/l10n/strings.dart` | `test/app_state_test.dart` |
+
+**Try it:** Sign In → switch to العربية or עברית: the whole app turns right to left; Settings shows the same choice. A report description typed in English stays left to right inside the Arabic screen.
+
+**Known gaps and deviations**
+
+- FR-07: PRD v1.2 also lists Home; the language switch is on Sign In and in Settings only (team decision D-141). The chosen language is not stored: it is kept while the app runs and the next launch follows the device language again (NFR-V6). An error already shown on the CRM sign-in page stays in the language it was shown in after the language is switched.
+- FR-61: one screen-reader label ("Report photo") is fixed in English.
+- FR-64: all three languages use the same date layout (day, month name, year) and the 24-hour clock; only the month names change.
+- AC-04.8: a failed submission or save shows a translated message but no Retry button (see C-03 and C-18).
+- The Arabic and Hebrew texts are drafts that a native speaker should review.
+- 200% text size and narrow widths (NFR-U3, NFR-U5, NFR-A4) are not measured yet.
 
 ## Open questions
 
@@ -190,4 +213,4 @@ digits, dates and times (FR-64).
 | Open questions | — |
 
 ---
-*Status: DRAFT — requirements only. Technical plan pending (`/speckit-plan` after stage 2).*
+*Status: Implemented with stated gaps in the Sprint 01 MVP. The requirements are those of PRD v1.2; gaps are listed under Implementation.*

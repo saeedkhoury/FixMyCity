@@ -8,10 +8,10 @@
 | Owned acceptance criteria (D-137) | AC-05.5, AC-08.1 to AC-08.5 (6) |
 | Referenced, owned elsewhere | FR-09 one to three photos and FR-17 photo required (C-03); FR-24 the first photo sent for AI analysis (C-24); FR-35 and FR-44 photos shown to the owner and to Operators (C-08, C-17); FR-39 replacing a photo of a Submitted report (C-09, Should); FR-30 replacing the first photo clears its AI suggestion (C-24); FR-73 replacing the first photo restarts the AI priority suggestion (C-27, Should) |
 | Screens and wireframes | SCR-06 New Report, Photos section (WF-03, WF-04) |
-| Lead | Fdl Abo Shaheen (Resident side: creating a report, photos) — PRD Section 1 |
+| Responsible student | **Fdl Abo Shaheen** — specification and development (Sprint 01, 2026-12-13). |
 | Specification | [`specs/C-04-photos/spec.md`](../../../../specs/C-04-photos/spec.md) — governs implementation |
 | Source of truth | [PRD v1.2](../../PRD.md) and the [decision register](../../DECISION-REGISTER.md); this document restates them for one feature and adds nothing new |
-| Status | DRAFT — requirements only; technical plan pending |
+| Status | Implemented with stated gaps in the Sprint 01 MVP — see [Implementation](#implementation-sprint-01) |
 
 ## Problem
 
@@ -168,9 +168,29 @@ apply to every stored photo; C-04 is where they take effect.
 
 | # | Milestone | Outcome | Status | Plan |
 |---|---|---|---|---|
-| 1 | Two photo sources | A Resident takes or chooses up to three photos and can view, remove and replace them | pending | — |
-| 2 | Fallbacks and messages | Refused or missing sources and unusable photos are explained, and no photo disappears silently | pending | — |
-| 3 | Photos ready to store | Stored photos have no embedded metadata and meet the NFR-P7 limits | pending | — |
+| 1 | Two photo sources | A Resident takes or chooses up to three photos and can view, remove and replace them | complete (Sprint 01) | [Implementation](#implementation-sprint-01) |
+| 2 | Fallbacks and messages | Refused or missing sources and unusable photos are explained, and no photo disappears silently | partial (Sprint 01) | [Implementation](#implementation-sprint-01) |
+| 3 | Photos ready to store | Stored photos have no embedded metadata and meet the NFR-P7 limits | partial (Sprint 01) | [Implementation](#implementation-sprint-01) |
+
+## Implementation (Sprint 01)
+
+Built in the FixMyCity Flutter app (`lib/`, pull request #38). The MVP uses synthetic data, a simulated sign-in, a simulated device position and a simulated AI; the resident app and the municipal CRM share data through a local demo server (`tool/demo.sh`), which accepts the account and role that the app sends without checking them (see C-29). **Done** = the requirement as written in PRD v1.2 is met, shown by the tests listed or by the Try-it step; **Partial** = works with the gap stated below. Demo accounts: Resident `dana@example.com` / `resident123`, Operator `operator@example.com` / `operator123`.
+
+| Requirement | Status | What the app does | Code | Tests |
+|---|---|---|---|---|
+| FR-10 | Done | Take a photo or choose one from the library (with the demo server), or use a sample photo; each photo shows as a thumbnail and can be replaced or removed; at most three | `lib/ui/screens/new_report_screen.dart (image_picker)` | `test/new_report_controller_test.dart` |
+| FR-11 | Partial | If a source fails, the message "The photo could not be added" is shown; the Resident opens the photo choice again to use the other source | `lib/ui/screens/new_report_screen.dart` | Try-it step |
+| FR-12 | Partial | The camera and library ask for a reduced photo; an unreadable photo is reported and earlier photos stay; the demo server removes embedded metadata from JPEG photos when they are stored | `lib/ui/screens/new_report_screen.dart`, `lib/server/demo_server.dart (stripJpegMetadata)` | `test/demo_server_test.dart` (JPEG metadata) |
+
+**Try it:** With the demo server (`tool/demo.sh`): New report → Add photo → Take photo / Choose from library / sample photo; tap a thumbnail to replace or remove it; with three photos no fourth is offered.
+
+**Known gaps and deviations**
+
+- FR-11 and AC-08.1, AC-08.2: the app cannot tell a refused permission from any other failure, so there is no message explaining how to allow camera or library access, and the photo choice closes after a failure. Without the demo server only the sample photos are offered.
+- FR-12 and NFR-P7: the size limits are requested from the device picker only. The demo server accepts photos of up to 8 MB, does not check the 1,600-pixel limit, and stores PNG and WebP photos as received, so their metadata is kept and their readability is not checked (AC-05.6 for an oversized photo is not met).
+- NFR-S5: a stored photo is fetched by its random address without checking who asks (see C-29).
+- NFR-R4: a photo upload stops after 10 seconds; the 30-second and 120-second upload limits are not built.
+- Photos are chosen one at a time, so AC-08.5 (several selected at once) does not arise. Real-device camera tests are pending (OQ-23).
 
 ## Open questions
 
@@ -178,8 +198,8 @@ apply to every stored photo; C-04 is where they take effect.
   real photos?
 - [ ] OQ-23 — Are physical Android and iOS devices available to test the camera?
 - [ ] OQ-09 — Must faces, number plates or similar details be hidden before a photo is sent for
-  analysis or stored? Removing embedded metadata (NFR-V1) does not answer this; it must be decided
-  before implementation.
+  analysis or stored? Removing embedded metadata (NFR-V1) does not answer this; PRD v1.2 asks for a
+  decision before implementation; it is still open after Sprint 01, where nothing is hidden.
 - [ ] OQ-13 — Are the photo-upload limits of NFR-R4 confirmed by tests with real photos and
   networks?
 
@@ -187,9 +207,9 @@ apply to every stored photo; C-04 is where they take effect.
 
 | Risk | Likelihood | Impact | Mitigation |
 |---|---|---|---|
-| Location metadata in a photo reveals more than the Resident intended | Medium | High | Metadata removed before storage and before AI analysis (NFR-V1), tested with sample photos |
+| Location metadata in a photo reveals more than the Resident intended | Medium | High | Metadata removed before storage and before AI analysis (NFR-V1). Sprint 01: done for JPEG photos on the demo server; PNG and WebP still keep it (see Known gaps) |
 | Some phone photo formats cannot be read or reduced | Medium | Medium | FR-12 message and another choice; formats confirmed by OQ-11 |
-| Camera untested without a physical device | Medium | Low | Library path fully tested on emulators; camera listed as untested unless verified (OQ-23) |
+| Camera untested without a physical device | Medium | Low | Library path to be tested on emulators; camera listed as untested unless verified (OQ-23). Sprint 01: neither is tested yet |
 
 ## Traceability
 
@@ -204,4 +224,4 @@ apply to every stored photo; C-04 is where they take effect.
 | Open questions | OQ-09, OQ-11, OQ-13, OQ-23 |
 
 ---
-*Status: DRAFT — requirements only. Technical plan pending (`/speckit-plan` after stage 2).*
+*Status: Implemented with stated gaps in the Sprint 01 MVP. The requirements are those of PRD v1.2; gaps are listed under Implementation.*

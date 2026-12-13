@@ -8,10 +8,10 @@
 | Owned acceptance criteria (D-137) | AC-01.5, AC-01.6 (2) |
 | Referenced, owned elsewhere | FR-07 language choice (C-28, D-138); FR-08 AI switch (C-24); FR-03 sign out, FR-71 privacy contact (C-01); FR-75 Delete account (C-14, Should) |
 | Screens and wireframes | SCR-04 Settings (WF-14) |
-| Lead | Fdl Abo Shaheen (Settings, FR-06 to FR-08; proposed, confirmed at stage I-1) — PRD Section 1 |
+| Responsible student | **Fdl Abo Shaheen** — specification and development (Sprint 01, 2026-12-13). |
 | Specification | [`specs/C-02-profile/spec.md`](../../../../specs/C-02-profile/spec.md) — governs implementation |
 | Source of truth | [PRD v1.2](../../PRD.md) and the [decision register](../../DECISION-REGISTER.md); this document restates them for one feature and adds nothing new |
-| Status | DRAFT — requirements only; technical plan pending |
+| Status | Implemented with stated gaps in the Sprint 01 MVP — see [Implementation](#implementation-sprint-01) |
 
 ## Problem
 
@@ -137,7 +137,25 @@ and keeping the preferred language in the profile.
 
 | # | Milestone | Outcome | Status | Plan |
 |---|---|---|---|---|
-| 1 | Change display name | A signed-in user changes the display name in Settings; invalid names are refused; Operators see the new name | pending | — |
+| 1 | Change display name | A signed-in user changes the display name in Settings; invalid names are refused; Operators see the new name | partial (Sprint 01) | [Implementation](#implementation-sprint-01) |
+
+## Implementation (Sprint 01)
+
+Built in the FixMyCity Flutter app (`lib/`, pull request #38). The MVP uses synthetic data, a simulated sign-in, a simulated device position and a simulated AI; the resident app and the municipal CRM share data through a local demo server (`tool/demo.sh`), which accepts the account and role that the app sends without checking them (see C-29). **Done** = the requirement as written in PRD v1.2 is met, shown by the tests listed or by the Try-it step; **Partial** = works with the gap stated below. Demo accounts: Resident `dana@example.com` / `resident123`, Operator `operator@example.com` / `operator123`.
+
+| Requirement | Status | What the app does | Code | Tests |
+|---|---|---|---|---|
+| FR-06 | Partial | Settings → display name, checked for 2 to 40 characters and saved at once on the device; the new name is then sent to the demo server, so Operators see it after their next refresh | `lib/ui/screens/settings_screen.dart`, `lib/state/app_state.dart (rename)`, `lib/domain/rules.dart`, `lib/data/report_gateway.dart (renameOwner)` | `test/app_state_test.dart`, `test/rules_test.dart` (2 to 40 characters) |
+| Preferred language (PRD Section 11.1) | Partial | The language is one setting for the whole app (C-28); it is not stored per account | `lib/state/app_state.dart` | Try-it step (language) |
+
+**Try it:** Sign in as the Resident → Settings → change the display name → Save. Sign in as the Operator (in the CRM, or in the app after signing out) and open one of that Resident's reports: the new name is shown. Language: in Settings choose another language → Sign out → sign in as the Operator: the language is unchanged, because it is one setting for the app and not stored per account.
+
+**Known gaps and deviations**
+
+- FR-06: "Saved" is shown before the demo server has the new name. If the server cannot be reached, the failure is only logged and the name is not sent again, so Operators keep seeing the old name; there is no error message and no Retry (NFR-R4).
+- FR-06, FR-60: the demo server's rename request does not check who sends it (see C-29), so the rule that only the account itself changes its name is enforced by the app, not by the server.
+- The preferred language is not kept in the account's profile: it is held for the running app only and is shared by every account that signs in on the device.
+- Accounts live in the demo's simulated account service (in memory), not yet in Firebase (ADR-0001). A save with no connection at all is still unspecified in PRD v1.2 (open question below).
 
 ## Open questions
 
@@ -147,7 +165,8 @@ and keeping the preferred language in the profile.
 - [ ] What happens when the display name is saved with no connection at all? (Not stated for
   SCR-04 in PRD v1.2; NFR-R4 covers only a request without a response for 15 seconds.)
 - [ ] OQ-12 — Is the display-name length (2 to 40) confirmed against the chosen account service and
-  security guidance? (Before implementation.)
+  security guidance? (PRD v1.2 lists it to be answered before implementation; still open after
+  Sprint 01, where the MVP applies 2 to 40.)
 
 ## Risks
 
@@ -169,4 +188,4 @@ and keeping the preferred language in the profile.
 | Open questions | OQ-12; 1 open team question without a PRD number (listed under Open questions) |
 
 ---
-*Status: DRAFT — requirements only. Technical plan pending (`/speckit-plan` after stage 2).*
+*Status: Implemented with stated gaps in the Sprint 01 MVP. The requirements are those of PRD v1.2; gaps are listed under Implementation.*

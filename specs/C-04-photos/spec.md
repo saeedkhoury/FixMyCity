@@ -1,10 +1,12 @@
 # Feature Specification: C-04 Photos
 
-**Feature Branch**: `docs/feature-C-04-photos` (requirements only; implementation branch created at build time)
+**Feature Branch**: `docs/feature-C-04-photos` (requirements); implemented on `feat/mvp-demo`, pull request #38 (Sprint 01)
 
 **Created**: 2026-12-06
 
-**Status**: Draft
+**Status**: Implemented with stated gaps in the Sprint 01 MVP (see the feature PRD, section "Implementation (Sprint 01)")
+
+**Responsible student**: Fdl Abo Shaheen
 
 **Input**: User description: "C-04 Photos for FixMyCity — take photos with the camera or choose them from the photo library. Source of truth: PRD v1.2 FR-10 to FR-12 and the owned acceptance criteria AC-05.5 and AC-08.1 to AC-08.5 (D-137)."
 

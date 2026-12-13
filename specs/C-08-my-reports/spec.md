@@ -1,10 +1,12 @@
 # Feature Specification: C-08 My Reports
 
-**Feature Branch**: `docs/feature-C-08-my-reports` (requirements only; implementation branch created at build time)
+**Feature Branch**: `docs/feature-C-08-my-reports` (requirements); implemented on `feat/mvp-demo`, pull request #38 (Sprint 01)
 
 **Created**: 2026-12-06
 
-**Status**: Draft
+**Status**: Implemented with stated gaps in the Sprint 01 MVP (see the feature PRD, section "Implementation (Sprint 01)")
+
+**Responsible student**: Fdl Abo Shaheen
 
 **Input**: User description: "C-08 My Reports and Report Detail with timestamped history for FixMyCity. Source of truth: PRD v1.2 FR-34, FR-35, FR-37, FR-38 and the owned acceptance criteria AC-14.1, AC-14.2, AC-14.4, AC-14.5, AC-14.6 (D-137)."
 
