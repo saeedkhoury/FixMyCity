@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 996" width="470" height="996" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif" role="img" aria-label="MK-17: high-fidelity mockup of SCR-10 Report Submitted (styled version of WF-17)">
+<title>MK-17: high-fidelity mockup of SCR-10 Report Submitted (styled version of WF-17)</title>
+<defs>
+<linearGradient id="gBack" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#DCE1F5"/><stop offset="0.55" stop-color="#E9ECFA"/><stop offset="1" stop-color="#DAD7F4"/></linearGradient>
+<linearGradient id="gScreen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6F5FE"/><stop offset="0.5" stop-color="#EFEEFB"/><stop offset="1" stop-color="#E9E7F9"/></linearGradient>
+<linearGradient id="gPri" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7356E6"/><stop offset="1" stop-color="#5B3BD6"/></linearGradient>
+<linearGradient id="gRim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D9DCE8"/><stop offset="0.5" stop-color="#8E92A6"/><stop offset="1" stop-color="#E3E5EE"/></linearGradient>
+<linearGradient id="gTile" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#ECE8FD"/></linearGradient>
+<linearGradient id="gAsph" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A3A8B4"/><stop offset="1" stop-color="#6A6F7D"/></linearGradient>
+<linearGradient id="gMap" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EEF2F8"/><stop offset="1" stop-color="#E2E8F2"/></linearGradient>
+<filter id="sh" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#5B4BB5" flood-opacity="0.12"/></filter>
+<filter id="shP" x="-20%" y="-30%" width="140%" height="190%"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#5B3BD6" flood-opacity="0.32"/></filter>
+<filter id="shG" x="-10%" y="-40%" width="120%" height="200%"><feDropShadow dx="0" dy="4" stdDeviation="10" flood-color="#5B4BB5" flood-opacity="0.14"/></filter>
+<filter id="shPhone" x="-15%" y="-10%" width="130%" height="125%"><feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#3B2F8F" flood-opacity="0.22"/></filter>
+<clipPath id="screen-clip"><rect x="0" y="0" width="390" height="844" rx="52"/></clipPath>
+</defs>
+<rect x="0" y="0" width="470" height="996" fill="url(#gBack)"/>
+<text x="235" y="38" font-size="17" fill="#1C1B2E" text-anchor="middle" font-weight="700">MK-17 · SCR-10 Report Submitted</text>
+<text x="235" y="62" font-size="12.5" fill="#4A4760" text-anchor="middle">High-fidelity mockup of WF-17</text>
+<rect x="29" y="93" width="412" height="866" rx="62" fill="#17151F" stroke="url(#gRim)" stroke-width="3" class="deco" filter="url(#shPhone)"/>
+<g id="screen" transform="translate(40 104)" clip-path="url(#screen-clip)">
+<rect x="0" y="0" width="390" height="844" fill="url(#gScreen)" class="bg"/>
+<circle cx="195" cy="210" r="66" fill="#E7E1FD"/>
+<circle cx="195" cy="210" r="46" fill="url(#gPri)" filter="url(#shP)"/>
+<g class="icon" data-cx="195" data-cy="210" transform="translate(173 188) scale(1.83)" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5L10 17L19 7"/></g>
+<text x="195" y="324" font-size="22" fill="#1C1B2E" text-anchor="middle" font-weight="700">Your report was submitted</text>
+<rect x="16" y="352" width="358" height="112" rx="20" fill="#FFFFFF" stroke="#E6E3F5" stroke-width="1" class="deco" filter="url(#sh)"/>
+<rect x="30" y="370" width="64" height="76" rx="14" fill="url(#gAsph)"/>
+<ellipse cx="62" cy="412.56" rx="21.76" ry="15.2" fill="#3B3F4B"/>
+<ellipse cx="64" cy="414.56" rx="14.08" ry="7.6" fill="#7F9AC0"/>
+<path d="M36 392.8L49.2 398.88M74.8 391.28L88 386.72" stroke="#4A4E5A" stroke-width="1.2" fill="none"/>
+<text x="108" y="390" font-size="16" fill="#1C1B2E" font-weight="700">Road and potholes</text>
+<text x="108" y="411" font-size="13" fill="#4A4760">Submitted 13 Nov 2026, 10:05</text>
+<g class="chip" data-status="Submitted">
+<rect x="108" y="422" width="105.83" height="26" rx="13" fill="#ECE7FD"/>
+<g class="icon" data-cx="125" data-cy="435" transform="translate(118 428) scale(0.58)" fill="none" stroke="#4B32B8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5L20 4L13.5 20L11 13Z"/></g>
+<text x="139" y="439.5" font-size="12.5" fill="#4B32B8" font-weight="700">Submitted</text>
+</g>
+<rect x="16" y="492" width="358" height="52" rx="26" fill="url(#gPri)" class="ia" filter="url(#shP)"/>
+<g class="icon" data-cx="145.11" data-cy="517.9" transform="translate(136.11 508.9) scale(0.75)" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12C5.5 6.5 18.5 6.5 21.5 12C18.5 17.5 5.5 17.5 2.5 12Z M12 9.5A2.5 2.5 0 1 0 12 14.5A2.5 2.5 0 1 0 12 9.5Z"/></g>
+<text x="162.11" y="523.5" font-size="16" fill="#FFFFFF" font-weight="700" data-maxw="334">View report</text>
+<rect class="hit" data-for="View report" x="16" y="492" width="358" height="52" fill="none"/>
+<rect x="16" y="558" width="358" height="52" rx="26" fill="#FFFFFF" stroke="#6D4AE0" stroke-width="1.5" class="ctl ia"/>
+<text x="195" y="589.76" font-size="16" fill="#6D4AE0" text-anchor="middle" font-weight="700" data-maxw="338">Done</text>
+<rect class="hit" data-for="Done" x="16" y="558" width="358" height="52" fill="none"/>
+<g class="chrome" id="header">
+<rect x="0" y="0" width="390" height="108" fill="#FFFFFF" fill-opacity="0.62"/>
+<line x1="0" y1="108" x2="390" y2="108" stroke="#FFFFFF" stroke-width="1.2"/>
+<text x="66" y="36" font-size="16" fill="#1C1B2E" text-anchor="middle" font-weight="700">9:41</text>
+<rect x="290" y="30" width="3" height="4" rx="1" fill="#1C1B2E"/>
+<rect x="295" y="27.5" width="3" height="6.5" rx="1" fill="#1C1B2E"/>
+<rect x="300" y="25" width="3" height="9" rx="1" fill="#1C1B2E"/>
+<rect x="305" y="22.5" width="3" height="11.5" rx="1" fill="#1C1B2E"/>
+<path d="M314 27.5A9 9 0 0 1 326 27.5M316.5 30.5A5.5 5.5 0 0 1 323.5 30.5" fill="none" stroke="#1C1B2E" stroke-width="1.8" stroke-linecap="round"/>
+<circle cx="320" cy="33.2" r="1.6" fill="#1C1B2E"/>
+<rect x="332" y="23" width="25" height="12.5" rx="3.5" fill="none" stroke="#1C1B2E" stroke-width="1.2" class="deco"/>
+<rect x="334.2" y="25.2" width="18" height="8.1" rx="2" fill="#1C1B2E"/>
+<rect x="358.3" y="27" width="1.8" height="4.5" rx="0.9" fill="#1C1B2E"/>
+<text x="195" y="88" font-size="18" fill="#1C1B2E" text-anchor="middle" font-weight="700">Report Submitted</text>
+</g>
+<rect x="134" y="11" width="122" height="35" rx="17.5" fill="#0B0A12"/>
+<rect x="128" y="831" width="134" height="5" rx="2.5" fill="#1C1B2E"/>
+</g>
+</svg>

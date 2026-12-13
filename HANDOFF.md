@@ -16,8 +16,8 @@ opened as a pull request for Fdl's review. Backend decided: Firebase (ADR-0001).
 | PRD | `docs/product/PRD.md` **v1.2** (submitted, unchanged): FR-01 to FR-76, US-01 to US-30, 168 acceptance criteria, 59 NFRs, WF-01 to WF-17, DG-01 to DG-05; PDF `docs/product/FixMyCity-PRD-v1.2.pdf` (66 pages) |
 | spec-kit | Initialised (`.specify/`, constitution v1.0.0); `/speckit-*` skills are local in git-ignored `.claude/`. Requirements only until the technical-plan stage |
 | Feature PRDs | All 33 documents (C-01 to C-32, X-01) with spec-kit specs and checklists, reviewed by Codex and Claude to 100/100, approved by Fdl and merged into `main` (PRs #3 to #36). Index: `docs/product/features/README.md`. Seven features still need acceptance criteria written by the team when scheduled (C-07, C-11, C-23, C-26, C-30, C-31, C-32) |
-| Feature PRD PDFs | One `PRD.pdf` next to each `PRD.md` (33 files) in [PR #37](https://github.com/saeedkhoury/FixMyCity/pull/37), awaiting Fdl's review |
-| Mockups | MK-01 to MK-17 on branch `docs/mockups`, [PR #2](https://github.com/saeedkhoury/FixMyCity/pull/2), retargeted to `main`; not part of the PRD |
+| Feature PRD PDFs | One `PRD.pdf` next to each `PRD.md` (33 files); [PR #37](https://github.com/saeedkhoury/FixMyCity/pull/37) approved by Fdl and merged 2026-12-12 |
+| Mockups | MK-01 to MK-17 in `docs/design/mockups/` ([PR #2](https://github.com/saeedkhoury/FixMyCity/pull/2), approved by Fdl, merged 2026-12-13); illustrative only, not part of the PRD — the wireframes stay the requirement |
 | Decision register | Up to D-143 (2026-12-07): Firebase (D-135), feature PRDs (D-136), AC ownership (D-137), FR-07 owner (D-138), X-01 (D-139), Operator display name (D-140), language switch on Sign In and Settings (D-141), no marker for a Resident's own Withdraw (D-142), C-13 leads (D-143) |
 | Backend | **Firebase** — Authentication, Firestore, Storage, Cloud Functions (ADR-0001, D-135). Blaze plan needed; the team creates the project and billing. Nothing created or configured |
 | AI provider / libraries | **Undecided** for the product (PRD OQ-05 to OQ-07, OQ-16; address lookup EXT-10). The MVP demo uses a simulated AI and OpenStreetMap tiles in the CRM |
@@ -43,13 +43,13 @@ opened as a pull request for Fdl's review. Backend decided: Firebase (ADR-0001).
 
 ## Next steps
 
-1. Fdl reviews the MVP pull request (`feat/mvp-demo`) and [PR #37](https://github.com/saeedkhoury/FixMyCity/pull/37)
-   (feature PRD PDFs); merge only after Fdl approves and Saeed agrees.
+1. Fdl reviews the MVP pull request (`feat/mvp-demo`, [PR #38](https://github.com/saeedkhoury/FixMyCity/pull/38));
+   merge only after Fdl approves and Saeed agrees.
 2. Present the MVP in the course (run-sheet `docs/process/DEMO-SCRIPT.md`).
 3. Team decisions raised in the feature PRDs: the MVP duplicate flow versus FR-22 and FR-55 (C-12, C-22), the MVP
    automatic priority versus FR-54 (C-21), and the smaller open questions listed in each feature PRD.
 4. Write acceptance criteria for C-07, C-11, C-23, C-26, C-30, C-31 and C-32 when each is scheduled.
-5. Fdl reviews [PR #2](https://github.com/saeedkhoury/FixMyCity/pull/2) (mockups).
+5. Open each mockup once before the demo (Fdl's note on PR #2).
 6. Create the shared team privacy contact address (stage I-2) before account deletion is built.
 
 ## Notes for the next session
