@@ -8,10 +8,10 @@
 | Owned acceptance criteria (D-137) | AC-05.5, AC-08.1 to AC-08.5 (6) |
 | Referenced, owned elsewhere | FR-09 one to three photos and FR-17 photo required (C-03); FR-24 the first photo sent for AI analysis (C-24); FR-35 and FR-44 photos shown to the owner and to Operators (C-08, C-17); FR-39 replacing a photo of a Submitted report (C-09, Should); FR-30 replacing the first photo clears its AI suggestion (C-24); FR-73 replacing the first photo restarts the AI priority suggestion (C-27, Should) |
 | Screens and wireframes | SCR-06 New Report, Photos section (WF-03, WF-04) |
-| Lead | Fdl Abo Shaheen (Resident side: creating a report, photos) — PRD Section 1 |
+| Responsible student | **Fdl Abo Shaheen** — specification and development (Sprint 01, 2026-12-13). |
 | Specification | [`specs/C-04-photos/spec.md`](../../../../specs/C-04-photos/spec.md) — governs implementation |
 | Source of truth | [PRD v1.2](../../PRD.md) and the [decision register](../../DECISION-REGISTER.md); this document restates them for one feature and adds nothing new |
-| Status | DRAFT — requirements only; technical plan pending |
+| Status | Implemented with stated gaps in the Sprint 01 MVP — see [Implementation](#implementation-sprint-01) |
 
 ## Problem
 
@@ -168,9 +168,27 @@ apply to every stored photo; C-04 is where they take effect.
 
 | # | Milestone | Outcome | Status | Plan |
 |---|---|---|---|---|
-| 1 | Two photo sources | A Resident takes or chooses up to three photos and can view, remove and replace them | pending | — |
-| 2 | Fallbacks and messages | Refused or missing sources and unusable photos are explained, and no photo disappears silently | pending | — |
-| 3 | Photos ready to store | Stored photos have no embedded metadata and meet the NFR-P7 limits | pending | — |
+| 1 | Two photo sources | A Resident takes or chooses up to three photos and can view, remove and replace them | complete (Sprint 01) | [Implementation](#implementation-sprint-01) |
+| 2 | Fallbacks and messages | Refused or missing sources and unusable photos are explained, and no photo disappears silently | partial (Sprint 01) | [Implementation](#implementation-sprint-01) |
+| 3 | Photos ready to store | Stored photos have no embedded metadata and meet the NFR-P7 limits | partial (Sprint 01) | [Implementation](#implementation-sprint-01) |
+
+## Implementation (Sprint 01)
+
+Built in the FixMyCity Flutter app (`lib/`, pull request #38). The MVP uses synthetic data, a simulated sign-in and a simulated AI; the resident app and the municipal CRM share data through a local demo server (`tool/demo.sh`). **Done** = works and is covered by the tests listed or a demo step; **Partial** = works with the gap stated below.
+
+| Requirement | Status | What the app does | Code | Tests |
+|---|---|---|---|---|
+| FR-10 | Done | Take a photo or choose from the library, or use a sample photo; add, view, replace and remove, at most three | `lib/ui/screens/new_report_screen.dart (image_picker)` | `test/new_report_controller_test.dart` |
+| FR-11 | Partial | If one source is refused, the attempt shows "photo could not be added" and the other source stays in the same sheet | `lib/ui/screens/new_report_screen.dart` | — |
+| FR-12 | Partial | Photos are reduced before upload; an unreadable photo is reported and earlier photos stay; embedded metadata (GPS, device) is removed when stored | `lib/ui/screens/new_report_screen.dart`, `lib/server/demo_server.dart (stripJpegMetadata)` | `test/demo_server_test.dart` |
+
+**Try it:** New report → Add photo → Take photo / Choose from library / sample photo; replace or remove one; try to add a fourth (not offered).
+
+**Known gaps and deviations**
+
+- FR-11: there is no dedicated message explaining how to allow camera or library access.
+- Real photos are uploaded through the local demo server (tool/demo.sh); metadata removal covers JPEG files (a JPEG that cannot be parsed is refused).
+- Real-device camera tests are pending (OQ-23).
 
 ## Open questions
 
@@ -204,4 +222,4 @@ apply to every stored photo; C-04 is where they take effect.
 | Open questions | OQ-09, OQ-11, OQ-13, OQ-23 |
 
 ---
-*Status: DRAFT — requirements only. Technical plan pending (`/speckit-plan` after stage 2).*
+*Status: Implemented with stated gaps in the Sprint 01 MVP. The requirements are those of PRD v1.2; gaps are listed under Implementation.*

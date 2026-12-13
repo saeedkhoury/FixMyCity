@@ -8,10 +8,10 @@
 | Owned acceptance criteria (D-137) | AC-25.1 to AC-25.7, AC-26.1 to AC-26.7, AC-27.1 to AC-27.6 (20) |
 | Referenced, owned elsewhere | FR-71 simulation notice and privacy contact (C-01); FR-01, FR-02 Create Account and Sign In (C-01); FR-07 language switch on Sign In and in Settings, not on Home (C-28, D-141); FR-17 submission refused without a street or area (C-03); FR-14 the position used for the address lookup (C-05); FR-15 typed location (C-06); FR-58 history entries and FR-60 server-side checks (C-29); FR-44 Operator report detail (C-17); FR-76 City Reports map (C-31, Should) |
 | Screens and wireframes | SCR-17 Home (WF-10), SCR-18 City Reports (WF-11), SCR-06 New Report — street or area and public-fields notice (WF-03, WF-04), SCR-13 Operator Report Detail — Hide from City Reports (WF-07), SCR-05 My Reports and SCR-04 Settings for a Guest (WF-02, WF-14) |
-| Lead | Saeed Khoury: FR-65, FR-67, FR-70 (Guest Home, City Reports, hiding). Fdl Abo Shaheen: FR-66, FR-68, FR-69 (sign-in hand-over, public street or area, public-fields notice). Confirmed by the team on 2026-12-07 (D-143); completes the proposal in PRD Section 1 |
+| Responsible student | **Saeed Khoury** — specification and development (Sprint 01, 2026-12-13). FR-66, FR-68 and FR-69 were led by Fdl Abo Shaheen (D-143). |
 | Specification | [`specs/C-13-guest-city-reports/spec.md`](../../../../specs/C-13-guest-city-reports/spec.md) — governs implementation |
 | Source of truth | [PRD v1.2](../../PRD.md) and the [decision register](../../DECISION-REGISTER.md); this document restates them for one feature and adds nothing new |
-| Status | DRAFT — requirements only; technical plan pending |
+| Status | Implemented in the Sprint 01 MVP — see [Implementation](#implementation-sprint-01) |
 
 ## Problem
 
@@ -204,10 +204,29 @@ street or area (FR-68), the public-fields notice (FR-69) and Operator hiding and
 
 | # | Milestone | Outcome | Status | Plan |
 |---|---|---|---|---|
-| 1 | Guest access | A Guest opens Home, City Reports and Settings without an account; New Report leads to Sign In and back to the form | pending | — |
-| 2 | Public City Reports | Everyone sees the limited list, newest first, with empty, error and paging behaviour; returned data contains only the public fields | pending | — |
-| 3 | Public parts of a report | New Report shows the public street or area and the notice of what will be public | pending | — |
-| 4 | Operator hiding | An Operator hides or shows a report with a reason, recorded in the history and visible to the owner | pending | — |
+| 1 | Guest access | A Guest opens Home, City Reports and Settings without an account; New Report leads to Sign In and back to the form | complete (Sprint 01) | [Implementation](#implementation-sprint-01) |
+| 2 | Public City Reports | Everyone sees the limited list, newest first, with empty, error and paging behaviour; returned data contains only the public fields | complete (Sprint 01) | [Implementation](#implementation-sprint-01) |
+| 3 | Public parts of a report | New Report shows the public street or area and the notice of what will be public | complete (Sprint 01) | [Implementation](#implementation-sprint-01) |
+| 4 | Operator hiding | An Operator hides or shows a report with a reason, recorded in the history and visible to the owner | complete (Sprint 01) | [Implementation](#implementation-sprint-01) |
+
+## Implementation (Sprint 01)
+
+Built in the FixMyCity Flutter app (`lib/`, pull request #38). The MVP uses synthetic data, a simulated sign-in and a simulated AI; the resident app and the municipal CRM share data through a local demo server (`tool/demo.sh`). **Done** = works and is covered by the tests listed or a demo step; **Partial** = works with the gap stated below.
+
+| Requirement | Status | What the app does | Code | Tests |
+|---|---|---|---|---|
+| FR-65 | Done | Guests open Home, City Reports and Settings; My Reports asks them to sign in | `lib/ui/screens/home_screen.dart`, `lib/ui/screens/my_reports_screen.dart` | `test/widget_test.dart` |
+| FR-66 | Done | New Report as a Guest opens Sign In first | `lib/ui/screens/auth_screens.dart`, `lib/ui/screens/shell.dart` | `test/widget_test.dart` |
+| FR-67 | Done | City Reports shows only category, status, date, street or area and description | `lib/ui/screens/city_reports_screen.dart`, `lib/data/report_repository.dart (PublicReport has no private fields)` | `test/report_repository_test.dart` |
+| FR-68 | Done | The street or area is filled in from the position and can be corrected; empty is refused | `lib/state/new_report_controller.dart`, `lib/domain/rules.dart` | `test/new_report_controller_test.dart`, `test/demo_address_test.dart` |
+| FR-69 | Done | New Report says which fields will be public | `lib/ui/screens/new_report_screen.dart` | — |
+| FR-70 | Done | Operators hide a report from City Reports, or show it again, with a reason (app and CRM) | `lib/ui/screens/operator_screens.dart`, `lib/crm/crm_actions.dart`, `lib/data/report_repository.dart` | `test/report_repository_test.dart` |
+
+**Try it:** Open the app without signing in → City Reports (public fields only) → New (Sign In opens). As the Operator, hide a report with a reason: it leaves City Reports but stays in its owner's My Reports.
+
+**Known gaps and deviations**
+
+- The address lookup is simulated for the demo area; the real service is still to be chosen (OQ-04).
 
 ## Open questions
 
@@ -238,4 +257,4 @@ street or area (FR-68), the public-fields notice (FR-69) and Operator hiding and
 | Open questions | OQ-04, OQ-10 |
 
 ---
-*Status: DRAFT — requirements only. Technical plan pending (`/speckit-plan` after stage 2).*
+*Status: Implemented in the Sprint 01 MVP. The requirements are those of PRD v1.2; gaps are listed under Implementation.*

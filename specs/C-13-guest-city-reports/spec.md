@@ -4,7 +4,9 @@
 
 **Created**: 2026-12-06
 
-**Status**: Draft
+**Status**: Implemented in the Sprint 01 MVP (see the feature PRD, section "Implementation (Sprint 01)")
+
+**Responsible student**: Saeed Khoury
 
 **Input**: User description: "C-13 Guest access and the public City Reports list (limited summary), with Operator hiding, for FixMyCity. Source of truth: PRD v1.2 FR-65 to FR-70 and the owned acceptance criteria AC-25.1 to AC-27.6 (D-137)."
 

@@ -8,10 +8,10 @@
 | Owned acceptance criteria (D-137) | AC-05.1 to AC-05.4, AC-05.6, AC-06.1, AC-06.2, AC-06.4, AC-06.5, AC-13.1 to AC-13.7 (16) |
 | Referenced, owned elsewhere | FR-10 to FR-12 photos (C-04); FR-14 automatic location (C-05); FR-15 manual location (C-06); FR-23 to FR-32 AI category suggestion (C-24); FR-68, FR-69 public street or area and the public-fields notice (C-13); FR-72 end of session (C-01); FR-58 history entry (C-29); FR-22 duplicate suggestions (C-12, Should); FR-33 suggested description (C-25, Should) |
 | Screens and wireframes | SCR-06 New Report (WF-03, WF-04, WF-09), SCR-10 Report Submitted (WF-17) |
-| Lead | Fdl Abo Shaheen (Resident side: creating a report) — PRD Section 1 |
+| Responsible student | **Fdl Abo Shaheen** — specification and development (Sprint 01, 2026-12-13). |
 | Specification | [`specs/C-03-create-report/spec.md`](../../../../specs/C-03-create-report/spec.md) — governs implementation |
 | Source of truth | [PRD v1.2](../../PRD.md) and the [decision register](../../DECISION-REGISTER.md); this document restates them for one feature and adds nothing new |
-| Status | DRAFT — requirements only; technical plan pending |
+| Status | Implemented with stated gaps in the Sprint 01 MVP — see [Implementation](#implementation-sprint-01) |
 
 ## Problem
 
@@ -209,9 +209,29 @@ reports (FR-17), storing a submitted report with its first history entry and the
 
 | # | Milestone | Outcome | Status | Plan |
 |---|---|---|---|---|
-| 1 | Complete report form | A Resident fills in photos, category, location and description; incomplete submissions are refused with messages next to the fields | pending | — |
-| 2 | Submit and confirm | A complete report is stored as Submitted with its first history entry, and Report Submitted appears | pending | — |
-| 3 | Reliable submission | Lost connections and timeouts keep the form, show the right message and never create a second report | pending | — |
+| 1 | Complete report form | A Resident fills in photos, category, location and description; incomplete submissions are refused with messages next to the fields | complete (Sprint 01) | [Implementation](#implementation-sprint-01) |
+| 2 | Submit and confirm | A complete report is stored as Submitted with its first history entry, and Report Submitted appears | complete (Sprint 01) | [Implementation](#implementation-sprint-01) |
+| 3 | Reliable submission | Lost connections and timeouts keep the form, show the right message and never create a second report | partial (Sprint 01) | [Implementation](#implementation-sprint-01) |
+
+## Implementation (Sprint 01)
+
+Built in the FixMyCity Flutter app (`lib/`, pull request #38). The MVP uses synthetic data, a simulated sign-in and a simulated AI; the resident app and the municipal CRM share data through a local demo server (`tool/demo.sh`). **Done** = works and is covered by the tests listed or a demo step; **Partial** = works with the gap stated below.
+
+| Requirement | Status | What the app does | Code | Tests |
+|---|---|---|---|---|
+| FR-09 | Done | One to three photos; a fourth is not offered | `lib/domain/rules.dart (maxPhotos)`, `lib/ui/screens/new_report_screen.dart` | `test/new_report_controller_test.dart` |
+| FR-13 | Done | Exactly one of the six categories | `lib/domain/models.dart`, `lib/l10n/` | — |
+| FR-16 | Done | Optional description of at most 500 characters | `lib/domain/rules.dart (maxTextLength)` | `test/rules_test.dart` |
+| FR-17 | Done | Each missing field named next to its field; nothing sent | `lib/domain/rules.dart`, `lib/state/new_report_controller.dart` | `test/rules_test.dart`, `test/new_report_controller_test.dart`, `test/widget_test.dart` |
+| FR-18 | Done | Stored with its first history entry; Report Submitted confirmation | `lib/data/report_repository.dart`, `lib/ui/screens/new_report_parts.dart` | `test/report_repository_test.dart` |
+| FR-19 | Done | One report per submission, also on a double press or Retry | `lib/data/report_repository.dart`, `lib/state/new_report_controller.dart` | `test/report_repository_test.dart`, `test/demo_server_test.dart` |
+| FR-20 | Partial | With the demo server: no connection keeps the form and Retry re-sends the same submission | `lib/data/report_gateway.dart` | `test/demo_server_test.dart` |
+
+**Try it:** Sign in as the Resident → New → add a photo, choose a category, set the location → Submit with a field missing (it is named), then complete it and submit: "Your report was submitted".
+
+**Known gaps and deviations**
+
+- FR-20: the gateway waits 10 seconds, not the 15 seconds of NFR-R4; without the demo server the in-memory store cannot fail, so the "could not confirm" path is shown only with the server.
 
 ## Open questions
 
@@ -246,4 +266,4 @@ reports (FR-17), storing a submitted report with its first history entry and the
 | Open questions | OQ-11, OQ-13, OQ-24; 1 open team question without a PRD number (listed under Open questions) |
 
 ---
-*Status: DRAFT — requirements only. Technical plan pending (`/speckit-plan` after stage 2).*
+*Status: Implemented with stated gaps in the Sprint 01 MVP. The requirements are those of PRD v1.2; gaps are listed under Implementation.*

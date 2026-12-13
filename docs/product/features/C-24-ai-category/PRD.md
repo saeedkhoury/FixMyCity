@@ -8,10 +8,10 @@
 | Owned acceptance criteria (D-137) | AC-09.1 to AC-09.7, AC-10.1 to AC-10.7, AC-11.1 to AC-11.6, AC-12.1 to AC-12.5 (25) |
 | Referenced, owned elsewhere | FR-13 the six categories, FR-17 category required (C-03); FR-10 the first photo (C-04); FR-44 "AI Suggested" shown to Operators (C-17); FR-53 Operator category correction (C-20, Should); FR-33 description suggestion (C-25, Should); FR-73 priority suggestion (C-27, Should); FR-57 AI duplicate detection (C-26, Could) |
 | Screens and wireframes | SCR-06 New Report (WF-03, WF-04, WF-09), SCR-07 AI Explanation (WF-15), SCR-04 Settings — AI suggestions switch (WF-14) |
-| Lead | Fdl Abo Shaheen (creating a report with the AI suggestion; Settings FR-08; the AI relay EXT-5 and the AI evaluation, Section 11.5; proposed, confirmed at stage I-1) — PRD Section 1 |
+| Responsible student | **Fdl Abo Shaheen** — specification and development (Sprint 01, 2026-12-13). |
 | Specification | [`specs/C-24-ai-category/spec.md`](../../../../specs/C-24-ai-category/spec.md) — governs implementation |
 | Source of truth | [PRD v1.2](../../PRD.md) and the [decision register](../../DECISION-REGISTER.md); this document restates them for one feature and adds nothing new |
-| Status | DRAFT — requirements only; technical plan pending |
+| Status | Implemented with stated gaps in the Sprint 01 MVP — see [Implementation](#implementation-sprint-01) |
 
 ## Problem
 
@@ -217,10 +217,28 @@ evaluation of Section 11.5.
 
 | # | Milestone | Outcome | Status | Plan |
 |---|---|---|---|---|
-| 1 | Consent and control | The explanation with Accept and Decline and the Settings switch govern whether any photo is sent | pending | — |
-| 2 | Suggestion on the form | The first photo produces a labelled suggestion the Resident accepts or changes, while the form stays usable | pending | — |
-| 3 | Fallback and limits | Timeouts, invalid answers and no connection lead to manual selection; at most two analyses per report; photo replacement handled | pending | — |
-| 4 | Record and evaluation | Suggestion and decision recorded per report; the evaluation set measured against G-6 | pending | — |
+| 1 | Consent and control | The explanation with Accept and Decline and the Settings switch govern whether any photo is sent | partial (Sprint 01) | [Implementation](#implementation-sprint-01) |
+| 2 | Suggestion on the form | The first photo produces a labelled suggestion the Resident accepts or changes, while the form stays usable | partial (Sprint 01) | [Implementation](#implementation-sprint-01) |
+| 3 | Fallback and limits | Timeouts, invalid answers and no connection lead to manual selection; at most two analyses per report; photo replacement handled | partial (Sprint 01) | [Implementation](#implementation-sprint-01) |
+| 4 | Record and evaluation | Suggestion and decision recorded per report; the evaluation set measured against G-6 | partial (Sprint 01) | [Implementation](#implementation-sprint-01) |
+
+## Implementation (Sprint 01)
+
+Built in the FixMyCity Flutter app (`lib/`, pull request #38). The MVP uses synthetic data, a simulated sign-in and a simulated AI; the resident app and the municipal CRM share data through a local demo server (`tool/demo.sh`). **Done** = works and is covered by the tests listed or a demo step; **Partial** = works with the gap stated below.
+
+| Requirement | Status | What the app does | Code | Tests |
+|---|---|---|---|---|
+| FR-08 | Done | AI suggestions switch in Settings | `lib/ui/screens/settings_screen.dart`, `lib/state/app_state.dart` | `test/new_report_controller_test.dart` |
+| FR-23 | Done | The AI explanation appears before the first analysis; declining switches AI off and continues manually | `lib/ui/screens/new_report_parts.dart`, `lib/state/app_state.dart` | `test/app_state_test.dart`, `test/widget_test.dart`, `test/new_report_controller_test.dart` |
+| FR-24 to FR-30 | Done | Automatic analysis of the first photo; "AI Suggestion" label with no percentage; accept or choose another; two analyses at most; "no suggestion is available" fallback; replacing the first photo clears the suggestion and ignores late results | `lib/state/new_report_controller.dart`, `lib/ui/screens/new_report_parts.dart`, `lib/data/ai_service.dart` | `test/new_report_controller_test.dart` |
+| FR-31 | Partial | Only the first photo is used; the analysis is simulated on the device, so no photo is sent to an AI service | `lib/data/ai_service.dart` | — |
+| FR-32 | Done | The suggestion and the Resident's decision are recorded with the report; the Operator sees "AI Suggested" | `lib/domain/models.dart`, `lib/state/new_report_controller.dart` | — |
+
+**Try it:** New report → add the pothole sample → accept the AI explanation → "AI Suggestion: Road and potholes" → Accept. Then Settings → Demo controls → switch the simulated AI off: "No AI suggestion is available", manual category.
+
+**Known gaps and deviations**
+
+- The AI is simulated per sample photo: no AI provider is chosen yet (OQ-05), so there is no AI relay (EXT-5) and no daily limit (NFR-S9).
 
 ## Open questions
 
@@ -253,4 +271,4 @@ evaluation of Section 11.5.
 | Open questions | OQ-05, OQ-06, OQ-24 |
 
 ---
-*Status: DRAFT — requirements only. Technical plan pending (`/speckit-plan` after stage 2).*
+*Status: Implemented with stated gaps in the Sprint 01 MVP. The requirements are those of PRD v1.2; gaps are listed under Implementation.*

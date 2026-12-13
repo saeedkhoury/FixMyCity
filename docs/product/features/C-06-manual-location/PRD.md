@@ -8,10 +8,10 @@
 | Owned acceptance criteria (D-137) | AC-06.3, AC-07.1, AC-07.3, AC-07.4 (4) |
 | Referenced, owned elsewhere | FR-14 automatic location and the hand-over after 10 seconds or refusal (C-05); FR-17 location required (C-03); FR-68 public street or area, entered by the Resident when the location was only typed (C-13); FR-44 the location shown to Operators (C-17); FR-21 map pin on the same screen (C-07, Should) |
 | Screens and wireframes | SCR-06 New Report, Location section (WF-03, WF-04); SCR-08 Set Location (WF-16) |
-| Lead | Fdl Abo Shaheen (Resident side: creating a report, location) — PRD Section 1 |
+| Responsible student | **Fdl Abo Shaheen** — specification and development (Sprint 01, 2026-12-13). |
 | Specification | [`specs/C-06-manual-location/spec.md`](../../../../specs/C-06-manual-location/spec.md) — governs implementation |
 | Source of truth | [PRD v1.2](../../PRD.md) and the [decision register](../../DECISION-REGISTER.md); this document restates them for one feature and adds nothing new |
-| Status | DRAFT — requirements only; technical plan pending |
+| Status | Implemented in the Sprint 01 MVP — see [Implementation](#implementation-sprint-01) |
 
 ## Problem
 
@@ -154,8 +154,22 @@ without location access; refusing empty or blank text; storing and showing typed
 
 | # | Milestone | Outcome | Status | Plan |
 |---|---|---|---|---|
-| 1 | Type a location | A Resident types a location with guidance on Set Location; blank text is refused | pending | — |
-| 2 | Shown as text | A typed location is stored and shown as text to the Resident and Operators, never as coordinates | pending | — |
+| 1 | Type a location | A Resident types a location with guidance on Set Location; blank text is refused | complete (Sprint 01) | [Implementation](#implementation-sprint-01) |
+| 2 | Shown as text | A typed location is stored and shown as text to the Resident and Operators, never as coordinates | complete (Sprint 01) | [Implementation](#implementation-sprint-01) |
+
+## Implementation (Sprint 01)
+
+Built in the FixMyCity Flutter app (`lib/`, pull request #38). The MVP uses synthetic data, a simulated sign-in and a simulated AI; the resident app and the municipal CRM share data through a local demo server (`tool/demo.sh`). **Done** = works and is covered by the tests listed or a demo step; **Partial** = works with the gap stated below.
+
+| Requirement | Status | What the app does | Code | Tests |
+|---|---|---|---|---|
+| FR-15 | Done | Set Location: type a street, address or landmark with guidance; blank text refused; stored and shown as text, never as coordinates | `lib/ui/screens/new_report_parts.dart`, `lib/state/new_report_controller.dart`, `lib/domain/rules.dart`, `lib/ui/screens/report_detail_screen.dart` | `test/new_report_controller_test.dart` |
+
+**Try it:** New report → Location → type it manually → submit; open the report as the Operator: the location appears as text, with no coordinates.
+
+**Known gaps and deviations**
+
+- None known. The public street or area is entered separately (FR-68, C-13).
 
 ## Open questions
 
@@ -181,4 +195,4 @@ without location access; refusing empty or blank text; storing and showing typed
 | Open questions | OQ-10 |
 
 ---
-*Status: DRAFT — requirements only. Technical plan pending (`/speckit-plan` after stage 2).*
+*Status: Implemented in the Sprint 01 MVP. The requirements are those of PRD v1.2; gaps are listed under Implementation.*

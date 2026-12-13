@@ -4,7 +4,9 @@
 
 **Created**: 2026-12-03
 
-**Status**: Draft
+**Status**: Implemented in the Sprint 01 MVP (see the feature PRD, section "Implementation (Sprint 01)")
+
+**Responsible student**: Fdl Abo Shaheen
 
 **Input**: User description: "C-02 Profile for FixMyCity — display name and language. Source of truth: PRD v1.2 FR-06 and the owned acceptance criteria AC-01.5 and AC-01.6 (D-137); FR-07 is owned by C-28 (D-138)."
 

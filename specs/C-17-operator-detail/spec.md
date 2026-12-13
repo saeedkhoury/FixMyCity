@@ -4,7 +4,9 @@
 
 **Created**: 2026-12-06
 
-**Status**: Draft
+**Status**: Implemented in the Sprint 01 MVP (see the feature PRD, section "Implementation (Sprint 01)")
+
+**Responsible student**: Saeed Khoury
 
 **Input**: User description: "C-17 Operator report detail for FixMyCity. Source of truth: PRD v1.2 FR-44, FR-45 and the owned acceptance criteria AC-15.2, AC-15.3 and AC-15.4 (D-137)."
 

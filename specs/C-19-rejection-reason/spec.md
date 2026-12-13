@@ -4,7 +4,9 @@
 
 **Created**: 2026-12-06
 
-**Status**: Draft
+**Status**: Implemented in the Sprint 01 MVP (see the feature PRD, section "Implementation (Sprint 01)")
+
+**Responsible student**: Saeed Khoury
 
 **Input**: User description: "C-19 Rejection with a mandatory reason for FixMyCity. Source of truth: PRD v1.2 FR-48 and the owned acceptance criteria AC-17.1 and AC-17.2 (D-137)."
 

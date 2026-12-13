@@ -4,7 +4,9 @@
 
 **Created**: 2026-12-07
 
-**Status**: Draft — acceptance criteria pending (team decision)
+**Status**: Implemented with stated gaps in the Sprint 01 MVP (see the feature PRD, section "Implementation (Sprint 01)")
+
+**Responsible student**: Fdl Abo Shaheen — acceptance criteria pending (team decision)
 
 **Input**: User description: "C-32 Liquid Glass visual style for FixMyCity (Should). Source of truth: PRD v1.2 Section 7.3 and NFR-U4 (held in X-01, D-139); decisions D-084 and D-055. PRD v1.2 has no story or acceptance criteria for C-32."
 

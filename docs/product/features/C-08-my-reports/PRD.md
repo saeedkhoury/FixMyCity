@@ -8,10 +8,10 @@
 | Owned acceptance criteria (D-137) | AC-14.1, AC-14.2, AC-14.4, AC-14.5, AC-14.6 (5) |
 | Referenced, owned elsewhere | FR-36 "Updated" marker and count (C-10); FR-58 history entries and FR-60 server-side checks (C-29); FR-46, FR-47, FR-49 to FR-51 status changes and notes (C-18), FR-48 rejection reason (C-19); FR-67 public summary in City Reports (C-13); FR-22 duplicate suggestions (C-12, Should); FR-39, FR-40 Edit and Withdraw (C-09, Should); FR-55 duplicate link (C-22, Should) |
 | Screens and wireframes | SCR-05 My Reports (WF-02), SCR-11 Report Detail (WF-05) |
-| Lead | Fdl Abo Shaheen (Resident side: My Reports, report detail and status tracking) — PRD Section 1 |
+| Responsible student | **Fdl Abo Shaheen** — specification and development (Sprint 01, 2026-12-13). |
 | Specification | [`specs/C-08-my-reports/spec.md`](../../../../specs/C-08-my-reports/spec.md) — governs implementation |
 | Source of truth | [PRD v1.2](../../PRD.md) and the [decision register](../../DECISION-REGISTER.md); this document restates them for one feature and adds nothing new |
-| Status | DRAFT — requirements only; technical plan pending |
+| Status | Implemented in the Sprint 01 MVP — see [Implementation](#implementation-sprint-01) |
 
 ## Problem
 
@@ -158,9 +158,26 @@ keeping other residents' reports private (FR-38).
 
 | # | Milestone | Outcome | Status | Plan |
 |---|---|---|---|---|
-| 1 | My Reports list | A Resident sees only their own reports, newest first, with empty, loading and error states | pending | — |
-| 2 | Report Detail and history | A Resident opens a report and sees the complete timestamped history with notes and reasons | pending | — |
-| 3 | Current and private | Opening or refreshing shows the stored status; other residents' reports are refused | pending | — |
+| 1 | My Reports list | A Resident sees only their own reports, newest first, with empty, loading and error states | complete (Sprint 01) | [Implementation](#implementation-sprint-01) |
+| 2 | Report Detail and history | A Resident opens a report and sees the complete timestamped history with notes and reasons | complete (Sprint 01) | [Implementation](#implementation-sprint-01) |
+| 3 | Current and private | Opening or refreshing shows the stored status; other residents' reports are refused | complete (Sprint 01) | [Implementation](#implementation-sprint-01) |
+
+## Implementation (Sprint 01)
+
+Built in the FixMyCity Flutter app (`lib/`, pull request #38). The MVP uses synthetic data, a simulated sign-in and a simulated AI; the resident app and the municipal CRM share data through a local demo server (`tool/demo.sh`). **Done** = works and is covered by the tests listed or a demo step; **Partial** = works with the gap stated below.
+
+| Requirement | Status | What the app does | Code | Tests |
+|---|---|---|---|---|
+| FR-34 | Done | My Reports lists the Resident's own reports, newest first | `lib/ui/screens/my_reports_screen.dart`, `lib/data/report_repository.dart` | `test/report_repository_test.dart` |
+| FR-35 | Done | Report Detail with the current status and the complete history with date and time | `lib/ui/screens/report_detail_screen.dart` | `test/report_detail_tabs_test.dart` |
+| FR-37 | Done | The stored status is shown on opening and on refresh | `lib/ui/screens/my_reports_screen.dart`, `lib/state/app_state.dart` | — |
+| FR-38 | Done | Another resident's report is refused where the data is held | `lib/data/report_repository.dart`, `lib/server/demo_server.dart` | `test/report_repository_test.dart`, `test/demo_server_test.dart` |
+
+**Try it:** Sign in as the Resident → My Reports → open a report: status and timestamped history; after the Operator changes it, refresh.
+
+**Known gaps and deviations**
+
+- Data is synthetic and held in memory or by the local demo server (no Firebase yet).
 
 ## Open questions
 
@@ -188,4 +205,4 @@ keeping other residents' reports private (FR-38).
 | Open questions | — |
 
 ---
-*Status: DRAFT — requirements only. Technical plan pending (`/speckit-plan` after stage 2).*
+*Status: Implemented in the Sprint 01 MVP. The requirements are those of PRD v1.2; gaps are listed under Implementation.*

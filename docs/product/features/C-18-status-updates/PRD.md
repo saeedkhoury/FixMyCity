@@ -8,10 +8,10 @@
 | Owned acceptance criteria (D-137) | AC-16.1 to AC-16.4, AC-17.3, AC-18.1 to AC-18.4 (9) |
 | Referenced, owned elsewhere | FR-48 rejection reason (C-19); FR-58 history entry saved with the change, FR-59 and FR-60 (C-29); FR-36 "Updated" marker (C-10); FR-44 Operator report detail (C-17); FR-40 Withdraw (C-09, Should); FR-55 In Review to Duplicate (C-22, Should) |
 | Screens and wireframes | SCR-13 Operator Report Detail (WF-07), SCR-14 Update Status (WF-08) |
-| Lead | Saeed Khoury (Municipal Operator side: status updates and notes) — PRD Section 1 |
+| Responsible student | **Saeed Khoury** — specification and development (Sprint 01, 2026-12-13). |
 | Specification | [`specs/C-18-status-updates/spec.md`](../../../../specs/C-18-status-updates/spec.md) — governs implementation |
 | Source of truth | [PRD v1.2](../../PRD.md) and the [decision register](../../DECISION-REGISTER.md); this document restates them for one feature and adds nothing new |
-| Status | DRAFT — requirements only; technical plan pending |
+| Status | Implemented in the Sprint 01 MVP — see [Implementation](#implementation-sprint-01) |
 
 ## Problem
 
@@ -174,9 +174,27 @@ Owned by the cross-cutting document X-01 (D-139); listed here by reference.
 
 | # | Milestone | Outcome | Status | Plan |
 |---|---|---|---|---|
-| 1 | Allowed transitions | Update Status offers only the allowed next statuses; final statuses offer none; other changes are refused | pending | — |
-| 2 | Notes | An Operator adds an optional note of up to 500 characters that the owner sees | pending | — |
-| 3 | Conflict protection | A change to a report that changed meanwhile is refused and shows the current state | pending | — |
+| 1 | Allowed transitions | Update Status offers only the allowed next statuses; final statuses offer none; other changes are refused | complete (Sprint 01) | [Implementation](#implementation-sprint-01) |
+| 2 | Notes | An Operator adds an optional note of up to 500 characters that the owner sees | complete (Sprint 01) | [Implementation](#implementation-sprint-01) |
+| 3 | Conflict protection | A change to a report that changed meanwhile is refused and shows the current state | complete (Sprint 01) | [Implementation](#implementation-sprint-01) |
+
+## Implementation (Sprint 01)
+
+Built in the FixMyCity Flutter app (`lib/`, pull request #38). The MVP uses synthetic data, a simulated sign-in and a simulated AI; the resident app and the municipal CRM share data through a local demo server (`tool/demo.sh`). **Done** = works and is covered by the tests listed or a demo step; **Partial** = works with the gap stated below.
+
+| Requirement | Status | What the app does | Code | Tests |
+|---|---|---|---|---|
+| FR-46 | Done | Only the allowed next statuses are offered and accepted | `lib/domain/rules.dart`, `lib/data/report_repository.dart` | `test/rules_test.dart`, `test/report_repository_test.dart`, `test/widget_test.dart` |
+| FR-47 | Done | Optional note of up to 500 characters with a status change | `lib/domain/rules.dart` | `test/rules_test.dart` |
+| FR-49 | Done | Resolved, Rejected, Duplicate and Withdrawn are final | `lib/domain/rules.dart` | `test/rules_test.dart`, `test/report_repository_test.dart` |
+| FR-50 | Done | A save based on an older version of the report is refused and the current state is shown | `lib/data/report_repository.dart`, `lib/crm/crm_actions.dart` | `test/report_repository_test.dart`, `test/demo_server_test.dart` |
+| FR-51 | Done | Operators cannot delete reports or change photos or descriptions | `lib/data/report_repository.dart`, `lib/crm/crm_detail.dart` | — |
+
+**Try it:** As the Operator: Update status on a Submitted report (only In Review offered) → add a note → save; the history shows it with date and time.
+
+**Known gaps and deviations**
+
+- The CRM can also reject a report as "Duplicate of …" (MVP duplicate flow, team decision pending under C-22).
 
 ## Open questions
 
@@ -203,4 +221,4 @@ Owned by the cross-cutting document X-01 (D-139); listed here by reference.
 | Open questions | — |
 
 ---
-*Status: DRAFT — requirements only. Technical plan pending (`/speckit-plan` after stage 2).*
+*Status: Implemented in the Sprint 01 MVP. The requirements are those of PRD v1.2; gaps are listed under Implementation.*

@@ -8,10 +8,10 @@
 | Owned acceptance criteria (D-137) | None — PRD v1.2 has no story or acceptance criteria for C-32 (Appendix A: "None yet"); NFR-U4 is verified by design review |
 | Referenced, owned elsewhere | NFR-A1, NFR-A2 contrast, NFR-A12 reduced motion, NFR-A13 reduced transparency, NFR-A7 not by colour alone, NFR-P4 feedback time (X-01); FR-62 right-to-left (C-28) |
 | Screens and wireframes | All screens — navigation bars, sheets and the New Report action only |
-| Lead | Both team members (design and testing) — PRD Section 1 |
+| Responsible student | **Fdl Abo Shaheen** — specification and development (Sprint 01, 2026-12-13). |
 | Specification | [`specs/C-32-liquid-glass/spec.md`](../../../../specs/C-32-liquid-glass/spec.md) — governs implementation |
 | Source of truth | [PRD v1.2](../../PRD.md), the [decision register](../../DECISION-REGISTER.md) and the [design system](../../../design/DESIGN-SYSTEM.md); this document restates them for one feature and adds nothing new |
-| Status | DRAFT — requirements only; acceptance criteria pending (team); technical plan pending |
+| Status | Implemented with stated gaps in the Sprint 01 MVP — see [Implementation](#implementation-sprint-01) |
 
 ## Problem
 
@@ -121,8 +121,25 @@ NFR-U4.
 
 | # | Milestone | Outcome | Status | Plan |
 |---|---|---|---|---|
-| 0 | Criteria (optional) | The team decides whether design review alone verifies NFR-U4 or writes acceptance criteria | pending | — |
-| 1 | Glass surfaces | Navigation bars, sheets and the New Report action use glass within NFR-U4 | pending | — |
+| 0 | Criteria (optional) | The team decides whether design review alone verifies NFR-U4 or writes acceptance criteria | partial (Sprint 01) | [Implementation](#implementation-sprint-01) |
+| 1 | Glass surfaces | Navigation bars, sheets and the New Report action use glass within NFR-U4 | partial (Sprint 01) | [Implementation](#implementation-sprint-01) |
+
+## Implementation (Sprint 01)
+
+Built in the FixMyCity Flutter app (`lib/`, pull request #38). The MVP uses synthetic data, a simulated sign-in and a simulated AI; the resident app and the municipal CRM share data through a local demo server (`tool/demo.sh`). **Done** = works and is covered by the tests listed or a demo step; **Partial** = works with the gap stated below.
+
+| Requirement | Status | What the app does | Code | Tests |
+|---|---|---|---|---|
+| NFR-U4 | Partial | Glass navigation bar, glass buttons, glass segmented control (language) and glass switch | `lib/ui/glass_nav_bar.dart`, `lib/ui/glass_button.dart`, `lib/ui/glass_controls.dart`, `lib/ui/widgets.dart` | `test/glass_button_test.dart`, `test/glass_controls_test.dart` |
+| NFR-A12, NFR-A13 | Partial | Reduced motion removes the glass animations; surfaces become solid when the system asks for high contrast | `lib/ui/glass_button.dart`, `lib/ui/glass_nav_bar.dart` | `test/glass_button_test.dart` |
+
+**Try it:** Open the app on any screen: the bottom navigation bar and buttons are glass; turn on Reduce Motion or Increase Contrast in the device settings to see the plain versions.
+
+**Known gaps and deviations**
+
+- Deviation: glass is used on every button, beyond the navigation bars, sheets and New Report action that NFR-U4 allows; the team decides whether to keep it.
+- Flutter exposes no "Reduce Transparency" setting, so high contrast is used as the trigger for solid surfaces.
+- Contrast over real backgrounds and performance on target devices are not measured yet.
 
 ## Open questions
 
@@ -150,4 +167,4 @@ NFR-U4.
 | Open questions | none numbered in PRD v1.2; 2 open team questions without a PRD number (listed under Open questions) |
 
 ---
-*Status: DRAFT — requirements only; acceptance criteria pending team decision. Technical plan pending.*
+*Status: Implemented with stated gaps in the Sprint 01 MVP. The requirements are those of PRD v1.2; gaps are listed under Implementation.*

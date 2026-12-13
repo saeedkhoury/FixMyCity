@@ -4,7 +4,9 @@
 
 **Created**: 2026-12-06
 
-**Status**: Draft
+**Status**: Implemented in the Sprint 01 MVP (see the feature PRD, section "Implementation (Sprint 01)")
+
+**Responsible student**: Fdl Abo Shaheen
 
 **Input**: User description: "C-06 Manual location for FixMyCity — type the location when location access is refused, unavailable or wrong. Source of truth: PRD v1.2 FR-15 and the owned acceptance criteria AC-06.3, AC-07.1, AC-07.3 and AC-07.4 (D-137)."
 

@@ -8,10 +8,10 @@
 | Owned acceptance criteria (D-137) | AC-01.5, AC-01.6 (2) |
 | Referenced, owned elsewhere | FR-07 language choice (C-28, D-138); FR-08 AI switch (C-24); FR-03 sign out, FR-71 privacy contact (C-01); FR-75 Delete account (C-14, Should) |
 | Screens and wireframes | SCR-04 Settings (WF-14) |
-| Lead | Fdl Abo Shaheen (Settings, FR-06 to FR-08; proposed, confirmed at stage I-1) — PRD Section 1 |
+| Responsible student | **Fdl Abo Shaheen** — specification and development (Sprint 01, 2026-12-13). |
 | Specification | [`specs/C-02-profile/spec.md`](../../../../specs/C-02-profile/spec.md) — governs implementation |
 | Source of truth | [PRD v1.2](../../PRD.md) and the [decision register](../../DECISION-REGISTER.md); this document restates them for one feature and adds nothing new |
-| Status | DRAFT — requirements only; technical plan pending |
+| Status | Implemented in the Sprint 01 MVP — see [Implementation](#implementation-sprint-01) |
 
 ## Problem
 
@@ -137,7 +137,23 @@ and keeping the preferred language in the profile.
 
 | # | Milestone | Outcome | Status | Plan |
 |---|---|---|---|---|
-| 1 | Change display name | A signed-in user changes the display name in Settings; invalid names are refused; Operators see the new name | pending | — |
+| 1 | Change display name | A signed-in user changes the display name in Settings; invalid names are refused; Operators see the new name | complete (Sprint 01) | [Implementation](#implementation-sprint-01) |
+
+## Implementation (Sprint 01)
+
+Built in the FixMyCity Flutter app (`lib/`, pull request #38). The MVP uses synthetic data, a simulated sign-in and a simulated AI; the resident app and the municipal CRM share data through a local demo server (`tool/demo.sh`). **Done** = works and is covered by the tests listed or a demo step; **Partial** = works with the gap stated below.
+
+| Requirement | Status | What the app does | Code | Tests |
+|---|---|---|---|---|
+| FR-06 | Done | Settings → display name, validated 2 to 40 characters; Operators then see the new name | `lib/ui/screens/settings_screen.dart`, `lib/state/app_state.dart`, `lib/domain/rules.dart`, `lib/data/auth_service.dart` | `test/app_state_test.dart` |
+| Preferred language kept in the profile | Done | One app-wide language setting (chosen through C-28) | `lib/state/app_state.dart` | `test/app_state_test.dart` |
+
+**Try it:** Sign in as the Resident → Settings → change the display name → Save. Sign in as the Operator and open one of that Resident's reports: the new name is shown.
+
+**Known gaps and deviations**
+
+- Accounts live in the demo's simulated account service (in memory), not yet in Firebase (ADR-0001).
+- A save with no connection at all is still unspecified in PRD v1.2 (open question below).
 
 ## Open questions
 
@@ -169,4 +185,4 @@ and keeping the preferred language in the profile.
 | Open questions | OQ-12; 1 open team question without a PRD number (listed under Open questions) |
 
 ---
-*Status: DRAFT — requirements only. Technical plan pending (`/speckit-plan` after stage 2).*
+*Status: Implemented in the Sprint 01 MVP. The requirements are those of PRD v1.2; gaps are listed under Implementation.*

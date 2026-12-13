@@ -8,10 +8,10 @@
 | Owned acceptance criteria (D-137) | AC-15.2, AC-15.3, AC-15.4 (3) |
 | Referenced, owned elsewhere | FR-43 Operator Reports (C-15); FR-46, FR-47, FR-49 to FR-51 Update status (C-18), FR-48 rejection reason (C-19); FR-70 Hide from City Reports (C-13); FR-26, FR-32 AI suggestion and its record (C-24); FR-58 history (C-29); FR-53 category correction (C-20, Should); FR-54 priority (C-21, Should); FR-55 link duplicate (C-22, Should); FR-73 AI-suggested priority (C-27, Should) |
 | Screens and wireframes | SCR-13 Operator Report Detail (WF-07) |
-| Lead | Saeed Khoury (Municipal Operator side: operator report detail) — PRD Section 1 |
+| Responsible student | **Saeed Khoury** — specification and development (Sprint 01, 2026-12-13). |
 | Specification | [`specs/C-17-operator-detail/spec.md`](../../../../specs/C-17-operator-detail/spec.md) — governs implementation |
 | Source of truth | [PRD v1.2](../../PRD.md) and the [decision register](../../DECISION-REGISTER.md); this document restates them for one feature and adds nothing new |
-| Status | DRAFT — requirements only; technical plan pending |
+| Status | Implemented in the Sprint 01 MVP — see [Implementation](#implementation-sprint-01) |
 
 ## Problem
 
@@ -144,8 +144,23 @@ Owned by the cross-cutting document X-01 (D-139); listed here by reference.
 
 | # | Milestone | Outcome | Status | Plan |
 |---|---|---|---|---|
-| 1 | Operator report view | An Operator opens a report and sees all its details with the display name only and the AI-suggestion mark | pending | — |
-| 2 | Read-only viewing | Opening and leaving a report changes neither status nor history | pending | — |
+| 1 | Operator report view | An Operator opens a report and sees all its details with the display name only and the AI-suggestion mark | complete (Sprint 01) | [Implementation](#implementation-sprint-01) |
+| 2 | Read-only viewing | Opening and leaving a report changes neither status nor history | complete (Sprint 01) | [Implementation](#implementation-sprint-01) |
+
+## Implementation (Sprint 01)
+
+Built in the FixMyCity Flutter app (`lib/`, pull request #38). The MVP uses synthetic data, a simulated sign-in and a simulated AI; the resident app and the municipal CRM share data through a local demo server (`tool/demo.sh`). **Done** = works and is covered by the tests listed or a demo step; **Partial** = works with the gap stated below.
+
+| Requirement | Status | What the app does | Code | Tests |
+|---|---|---|---|---|
+| FR-44 | Done | Photos, category with the "AI Suggested" mark, location, description and history; the display name is the only account detail | `lib/ui/screens/operator_screens.dart`, `lib/ui/screens/report_detail_screen.dart`, `lib/crm/crm_detail.dart` | — |
+| FR-45 | Done | Opening a report changes neither its status nor its history | `lib/ui/screens/operator_screens.dart` | — |
+
+**Try it:** Sign in as the Operator → open a report → go back: nothing changed.
+
+**Known gaps and deviations**
+
+- The CRM detail also shows MVP-only items (automatic priority, linked duplicates) that belong to C-21 and C-22, pending the team decision.
 
 ## Open questions
 
@@ -171,4 +186,4 @@ Owned by the cross-cutting document X-01 (D-139); listed here by reference.
 | Open questions | — |
 
 ---
-*Status: DRAFT — requirements only. Technical plan pending (`/speckit-plan` after stage 2).*
+*Status: Implemented in the Sprint 01 MVP. The requirements are those of PRD v1.2; gaps are listed under Implementation.*

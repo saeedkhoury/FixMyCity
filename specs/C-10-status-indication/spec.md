@@ -4,7 +4,9 @@
 
 **Created**: 2026-12-06
 
-**Status**: Draft
+**Status**: Implemented in the Sprint 01 MVP (see the feature PRD, section "Implementation (Sprint 01)")
+
+**Responsible student**: Fdl Abo Shaheen
 
 **Input**: User description: "C-10 In-app indication of status changes for FixMyCity. Source of truth: PRD v1.2 FR-36 and the owned acceptance criterion AC-14.3 (D-137)."
 
