@@ -25,7 +25,7 @@ over effect**.
 
 ## 3. Components (planned)
 Glass app bar, glass bottom navigation, glass sheet/modal, glass card, primary/secondary
-buttons, status chip, AI-suggestion banner (with confidence + "AI" label), photo capture tile,
+buttons, status chip, AI-suggestion banner ("AI Suggestion" label, no confidence value — PRD FR-25), photo capture tile,
 location picker, empty/error/loading states, timeline.
 
 ## 4. Motion
