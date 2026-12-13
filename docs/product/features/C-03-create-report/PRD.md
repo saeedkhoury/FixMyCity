@@ -209,29 +209,34 @@ reports (FR-17), storing a submitted report with its first history entry and the
 
 | # | Milestone | Outcome | Status | Plan |
 |---|---|---|---|---|
-| 1 | Complete report form | A Resident fills in photos, category, location and description; incomplete submissions are refused with messages next to the fields | complete (Sprint 01) | [Implementation](#implementation-sprint-01) |
+| 1 | Complete report form | A Resident fills in photos, category, location and description; incomplete submissions are refused with messages next to the fields | partial (Sprint 01) | [Implementation](#implementation-sprint-01) |
 | 2 | Submit and confirm | A complete report is stored as Submitted with its first history entry, and Report Submitted appears | complete (Sprint 01) | [Implementation](#implementation-sprint-01) |
 | 3 | Reliable submission | Lost connections and timeouts keep the form, show the right message and never create a second report | partial (Sprint 01) | [Implementation](#implementation-sprint-01) |
 
 ## Implementation (Sprint 01)
 
-Built in the FixMyCity Flutter app (`lib/`, pull request #38). The MVP uses synthetic data, a simulated sign-in and a simulated AI; the resident app and the municipal CRM share data through a local demo server (`tool/demo.sh`). **Done** = works and is covered by the tests listed or a demo step; **Partial** = works with the gap stated below.
+Built in the FixMyCity Flutter app (`lib/`, pull request #38). The MVP uses synthetic data, a simulated sign-in, a simulated device position and a simulated AI; the resident app and the municipal CRM share data through a local demo server (`tool/demo.sh`), which accepts the account and role that the app sends without checking them (see C-29). **Done** = the requirement as written in PRD v1.2 is met, shown by the tests listed or by the Try-it step; **Partial** = works with the gap stated below. Demo accounts: Resident `dana@example.com` / `resident123`, Operator `operator@example.com` / `operator123`.
 
 | Requirement | Status | What the app does | Code | Tests |
 |---|---|---|---|---|
 | FR-09 | Done | One to three photos; a fourth is not offered | `lib/domain/rules.dart (maxPhotos)`, `lib/ui/screens/new_report_screen.dart` | `test/new_report_controller_test.dart` |
-| FR-13 | Done | Exactly one of the six categories | `lib/domain/models.dart`, `lib/l10n/` | — |
-| FR-16 | Done | Optional description of at most 500 characters | `lib/domain/rules.dart (maxTextLength)` | `test/rules_test.dart` |
+| FR-13 | Done | Exactly one of the six categories, chosen from a list | `lib/domain/models.dart`, `lib/ui/screens/new_report_parts.dart` | Try-it step; `test/widget_test.dart` (a report submitted with a category) |
+| FR-16 | Partial | Optional description; the field stops at 500 characters | `lib/domain/rules.dart (maxTextLength)`, `lib/ui/screens/new_report_screen.dart` | `test/rules_test.dart` (501 characters refused) |
 | FR-17 | Done | Each missing field named next to its field; nothing sent | `lib/domain/rules.dart`, `lib/state/new_report_controller.dart` | `test/rules_test.dart`, `test/new_report_controller_test.dart`, `test/widget_test.dart` |
 | FR-18 | Done | Stored with its first history entry; Report Submitted confirmation | `lib/data/report_repository.dart`, `lib/ui/screens/new_report_parts.dart` | `test/report_repository_test.dart` |
-| FR-19 | Done | One report per submission, also on a double press or Retry | `lib/data/report_repository.dart`, `lib/state/new_report_controller.dart` | `test/report_repository_test.dart`, `test/demo_server_test.dart` |
-| FR-20 | Partial | With the demo server: no connection keeps the form and Retry re-sends the same submission | `lib/data/report_gateway.dart` | `test/demo_server_test.dart` |
+| FR-19 | Done | One report per submission identifier, also when Submit is pressed twice or pressed again after a failure | `lib/data/report_repository.dart`, `lib/state/new_report_controller.dart` | `test/report_repository_test.dart`, `test/demo_server_test.dart` |
+| FR-20 | Partial | When the demo server does not answer, the entries stay in the form, a message says the submission could not be confirmed, and pressing Submit again sends the same submission | `lib/ui/screens/new_report_screen.dart`, `lib/data/report_gateway.dart` | `test/demo_server_test.dart` (same submission stored once) |
 
-**Try it:** Sign in as the Resident → New → add a photo, choose a category, set the location → Submit with a field missing (it is named), then complete it and submit: "Your report was submitted".
+**Try it:** Sign in as the Resident → New → add a photo, choose a category, set the location → Submit with a field missing (it is named next to the field), then complete it and submit: "Your report was submitted".
 
 **Known gaps and deviations**
 
-- FR-20: the gateway waits 10 seconds, not the 15 seconds of NFR-R4; without the demo server the in-memory store cannot fail, so the "could not confirm" path is shown only with the server.
+- The device position (FR-14, C-05) is simulated: "Use current location" always gives the same demo position and street, and no location permission is requested.
+- Deviation: reports whose detected position lies outside the demo service area (Tiberias) are refused. PRD v1.2 has no such rule; it keeps the demo inside the area of the simulated address lookup.
+- FR-16: the description is trimmed of leading and trailing spaces when stored, and the length is counted in text units, so some emoji count as two characters.
+- FR-20 and AC-13.1: every failure to reach the server shows the same "could not confirm" message; there is no separate "not submitted" message and no Retry button (Submit is pressed again). The wait is 10 seconds, not the 15 seconds of NFR-R4, and the upload limits of NFR-R4 (30 and 120 seconds) are not built. Without the demo server the in-memory store cannot fail, so this path is shown only with the server.
+- AC-05.6: a refusal by the service shows the general message "You are not allowed to do this." instead of naming the problem.
+- AC-13.5 (DP-06): leaving New Report with unsent content gives no warning; the content is lost.
 
 ## Open questions
 
@@ -242,7 +247,8 @@ Built in the FixMyCity Flutter app (`lib/`, pull request #38). The MVP uses synt
 - [ ] OQ-13 — Are the photo-upload limits of NFR-R4 (30 seconds without progress, 120 seconds in
   total) confirmed by tests with real photos and networks?
 - [ ] OQ-24 — Technical design questions that affect exactly-once submission (FR-19), such as how a
-  report is identified before it is submitted; answered in the technical plan.
+  report is identified before it is submitted; to be answered in the technical plan (the Sprint 01
+  MVP uses a submission identifier created on the device).
 
 ## Risks
 
@@ -250,8 +256,8 @@ Built in the FixMyCity Flutter app (`lib/`, pull request #38). The MVP uses synt
 |---|---|---|---|
 | A retry after a lost confirmation creates a second report | Medium | High | FR-19 and FR-20 (4): the same submission is sent again and recognised; tested by AC-13.2, AC-13.3, AC-13.7 |
 | The form says "not submitted" when the report was in fact stored | Medium | Medium | FR-20 (2) and (3) separate "not submitted" from "could not confirm"; AC-13.7 |
-| Large photos make submission slow on mobile networks | Medium | Medium | Photos reduced to NFR-P7 before sending; NFR-P3 timed runs; upload limits of NFR-R4 |
-| Residents lose a long form by leaving or closing the application | Medium | Low | Warning before leaving (DP-06, AC-13.5); no offline drafts in this version (NFR-C4) |
+| Large photos make submission slow on mobile networks | Medium | Medium | Planned: photos reduced to NFR-P7 before sending; NFR-P3 timed runs; upload limits of NFR-R4. Sprint 01: size reduction requested from the picker only; no timed runs or upload limits yet |
+| Residents lose a long form by leaving or closing the application | Medium | Low | Planned: warning before leaving (DP-06, AC-13.5), not built in Sprint 01 (see Known gaps); no offline drafts in this version (NFR-C4) |
 
 ## Traceability
 

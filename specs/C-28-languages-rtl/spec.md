@@ -1,6 +1,6 @@
 # Feature Specification: C-28 Languages and right-to-left
 
-**Feature Branch**: `docs/feature-C-28-languages-rtl` (requirements only; implementation branch created at build time)
+**Feature Branch**: `docs/feature-C-28-languages-rtl` (requirements); implemented on `feat/mvp-demo`, pull request #38 (Sprint 01)
 
 **Created**: 2026-12-06
 

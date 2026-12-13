@@ -141,18 +141,19 @@ submission date and location, and its empty and error states (FR-43).
 
 ## Implementation (Sprint 01)
 
-Built in the FixMyCity Flutter app (`lib/`, pull request #38). The MVP uses synthetic data, a simulated sign-in and a simulated AI; the resident app and the municipal CRM share data through a local demo server (`tool/demo.sh`). **Done** = works and is covered by the tests listed or a demo step; **Partial** = works with the gap stated below.
+Built in the FixMyCity Flutter app (`lib/`, pull request #38). The MVP uses synthetic data, a simulated sign-in, a simulated device position and a simulated AI; the resident app and the municipal CRM share data through a local demo server (`tool/demo.sh`), which accepts the account and role that the app sends without checking them (see C-29). **Done** = the requirement as written in PRD v1.2 is met, shown by the tests listed or by the Try-it step; **Partial** = works with the gap stated below. Demo accounts: Resident `dana@example.com` / `resident123`, Operator `operator@example.com` / `operator123`.
 
 | Requirement | Status | What the app does | Code | Tests |
 |---|---|---|---|---|
-| FR-43 | Partial | One list of all residents' reports with category, status, date and location, with empty and error states (app and CRM queue) | `lib/ui/screens/operator_screens.dart`, `lib/crm/crm_queue.dart`, `lib/data/report_repository.dart` | `test/report_repository_test.dart`, `test/crm_test.dart` |
+| FR-43 | Partial | CRM Reports Queue: every report with category, status, date and location, sortable "Newest first"; app Operator Reports: one row per problem, the most-reported first; both have an empty state | `lib/crm/crm_queue.dart`, `lib/ui/screens/operator_screens.dart`, `lib/data/report_repository.dart` | `test/report_repository_test.dart`, `test/crm_test.dart` |
 
-**Try it:** Sign in as the Operator: all reports in one list; switch to "Newest first".
+**Try it:** Open the CRM (`http://localhost:8091/crm/` with `tool/demo.sh`) and sign in as the Operator → Reports Queue → sort "Newest first": every report in one list. In the app, sign in as the Operator: Operator Reports shows one row per problem.
 
 **Known gaps and deviations**
 
-- Deviation: by default the list shows one row per problem with the most-reported first (from the MVP duplicate flow); a switch shows "Newest first", which is the FR-43 order. Team decision pending (C-12, C-21, C-22).
-- Paging of 20 (NFR-P8) is not built.
+- Deviation from FR-43: by default both lists put the most-reported problem first (MVP duplicate flow), and the app folds duplicate reports under their original; the FR-43 order is the CRM's "Newest first" sort. Team decision pending (C-12, C-21, C-22).
+- AC-15.6: When the demo server cannot be reached, the app shows one app-wide banner ("Cannot reach the server. Reports are not synced yet; retrying…") and keeps the last data it received on screen; this screen has no connection-error state with Retry and no loading state of its own.
+- NFR-P8: the list is not shown 20 reports at a time.
 
 ## Open questions
 

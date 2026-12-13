@@ -1,6 +1,6 @@
 # Feature Specification: C-19 Rejection with a reason
 
-**Feature Branch**: `docs/feature-C-19-rejection-reason` (requirements only; implementation branch created at build time)
+**Feature Branch**: `docs/feature-C-19-rejection-reason` (requirements); implemented on `feat/mvp-demo`, pull request #38 (Sprint 01)
 
 **Created**: 2026-12-06
 

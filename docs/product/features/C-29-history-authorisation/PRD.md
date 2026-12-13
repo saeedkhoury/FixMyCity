@@ -177,19 +177,22 @@ including that no user changes their own role (FR-60).
 
 ## Implementation (Sprint 01)
 
-Built in the FixMyCity Flutter app (`lib/`, pull request #38). The MVP uses synthetic data, a simulated sign-in and a simulated AI; the resident app and the municipal CRM share data through a local demo server (`tool/demo.sh`). **Done** = works and is covered by the tests listed or a demo step; **Partial** = works with the gap stated below.
+Built in the FixMyCity Flutter app (`lib/`, pull request #38). The MVP uses synthetic data, a simulated sign-in, a simulated device position and a simulated AI; the resident app and the municipal CRM share data through a local demo server (`tool/demo.sh`), which accepts the account and role that the app sends without checking them (see C-29). **Done** = the requirement as written in PRD v1.2 is met, shown by the tests listed or by the Try-it step; **Partial** = works with the gap stated below. Demo accounts: Resident `dana@example.com` / `resident123`, Operator `operator@example.com` / `operator123`.
 
 | Requirement | Status | What the app does | Code | Tests |
 |---|---|---|---|---|
-| FR-58 | Done | A history entry is saved together with each listed change | `lib/domain/models.dart`, `lib/data/report_repository.dart` | `test/report_repository_test.dart` |
-| FR-59 | Done | History entries cannot be edited or deleted | `lib/domain/models.dart` | — |
-| FR-60 | Partial | Every read and write is checked by role and ownership in the repository; the demo server reuses the same rules | `lib/data/report_repository.dart`, `lib/server/demo_server.dart`, `lib/data/report_gateway.dart` | `test/report_repository_test.dart`, `test/demo_server_test.dart`, `test/gateway_race_test.dart` |
+| FR-58 | Partial | A history entry with date, time and author is saved together with each status change, hiding or showing, and duplicate link | `lib/domain/models.dart`, `lib/data/report_repository.dart` | `test/report_repository_test.dart` |
+| FR-59 | Partial | No screen or request edits or deletes a history entry | `lib/domain/models.dart`, `lib/data/report_repository.dart`, `lib/server/demo_server.dart` | — (no edit or delete request exists) |
+| FR-60 | Partial | The repository checks the role and the owner on every read and write; the demo server applies the same rules to the account and role named in each request | `lib/data/report_repository.dart`, `lib/server/demo_server.dart`, `lib/data/report_gateway.dart` | `test/report_repository_test.dart`, `test/demo_server_test.dart`, `test/gateway_race_test.dart` (a stale poll cannot undo a saved change) |
 
-**Try it:** Try to open another resident's report or change a status as a Resident: refused. The history of every report keeps each change with date and time.
+**Try it:** In the CRM, as the Operator, change the status of one of the Resident's reports with a note; in the app, as the Resident, open that report: the history shows the change with date, time and note. Refused requests (a Resident changing a status, reading another Resident's report) are shown by `test/report_repository_test.dart` and `test/demo_server_test.dart`.
 
 **Known gaps and deviations**
 
-- FR-60: the local demo server trusts the role the client sends, because sign-in is simulated. Real server-side identity comes with Firebase Authentication (ADR-0001).
+- FR-60: sign-in is simulated, so the demo server believes the account and role that each request names; a request that claims the Operator role or another account is accepted. Report photos are fetched by their random address without any check (AC-19.5, NFR-S5). Real server-side identity comes with Firebase Authentication (ADR-0001).
+- FR-58: when a duplicate report is moved to another original, the history records the new original but not the previous one.
+- FR-59: the CRM's "Reset demo data" (Operators only) replaces all reports and their history with the starting data, and the demo server keeps data in memory only, so history is lost when it stops.
+- FR-58 and AC-16.5: the repository replaces the report and its history in one step, but no test forces a failure between the two, and a failed save shows a message without a Retry button.
 
 ## Open questions
 

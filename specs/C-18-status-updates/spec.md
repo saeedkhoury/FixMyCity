@@ -1,10 +1,10 @@
 # Feature Specification: C-18 Operator status updates
 
-**Feature Branch**: `docs/feature-C-18-status-updates` (requirements only; implementation branch created at build time)
+**Feature Branch**: `docs/feature-C-18-status-updates` (requirements); implemented on `feat/mvp-demo`, pull request #38 (Sprint 01)
 
 **Created**: 2026-12-06
 
-**Status**: Implemented in the Sprint 01 MVP (see the feature PRD, section "Implementation (Sprint 01)")
+**Status**: Implemented with stated gaps in the Sprint 01 MVP (see the feature PRD, section "Implementation (Sprint 01)")
 
 **Responsible student**: Saeed Khoury
 

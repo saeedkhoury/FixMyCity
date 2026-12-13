@@ -11,7 +11,7 @@
 | Responsible student | **Saeed Khoury** — specification and development (Sprint 01, 2026-12-13). |
 | Specification | [`specs/C-18-status-updates/spec.md`](../../../../specs/C-18-status-updates/spec.md) — governs implementation |
 | Source of truth | [PRD v1.2](../../PRD.md) and the [decision register](../../DECISION-REGISTER.md); this document restates them for one feature and adds nothing new |
-| Status | Implemented in the Sprint 01 MVP — see [Implementation](#implementation-sprint-01) |
+| Status | Implemented with stated gaps in the Sprint 01 MVP — see [Implementation](#implementation-sprint-01) |
 
 ## Problem
 
@@ -174,26 +174,29 @@ Owned by the cross-cutting document X-01 (D-139); listed here by reference.
 
 | # | Milestone | Outcome | Status | Plan |
 |---|---|---|---|---|
-| 1 | Allowed transitions | Update Status offers only the allowed next statuses; final statuses offer none; other changes are refused | complete (Sprint 01) | [Implementation](#implementation-sprint-01) |
+| 1 | Allowed transitions | Update Status offers only the allowed next statuses; final statuses offer none; other changes are refused | partial (Sprint 01) | [Implementation](#implementation-sprint-01) |
 | 2 | Notes | An Operator adds an optional note of up to 500 characters that the owner sees | complete (Sprint 01) | [Implementation](#implementation-sprint-01) |
-| 3 | Conflict protection | A change to a report that changed meanwhile is refused and shows the current state | complete (Sprint 01) | [Implementation](#implementation-sprint-01) |
+| 3 | Conflict protection | A change to a report that changed meanwhile is refused and shows the current state | partial (Sprint 01) | [Implementation](#implementation-sprint-01) |
 
 ## Implementation (Sprint 01)
 
-Built in the FixMyCity Flutter app (`lib/`, pull request #38). The MVP uses synthetic data, a simulated sign-in and a simulated AI; the resident app and the municipal CRM share data through a local demo server (`tool/demo.sh`). **Done** = works and is covered by the tests listed or a demo step; **Partial** = works with the gap stated below.
+Built in the FixMyCity Flutter app (`lib/`, pull request #38). The MVP uses synthetic data, a simulated sign-in, a simulated device position and a simulated AI; the resident app and the municipal CRM share data through a local demo server (`tool/demo.sh`), which accepts the account and role that the app sends without checking them (see C-29). **Done** = the requirement as written in PRD v1.2 is met, shown by the tests listed or by the Try-it step; **Partial** = works with the gap stated below. Demo accounts: Resident `dana@example.com` / `resident123`, Operator `operator@example.com` / `operator123`.
 
 | Requirement | Status | What the app does | Code | Tests |
 |---|---|---|---|---|
-| FR-46 | Done | Only the allowed next statuses are offered and accepted | `lib/domain/rules.dart`, `lib/data/report_repository.dart` | `test/rules_test.dart`, `test/report_repository_test.dart`, `test/widget_test.dart` |
-| FR-47 | Done | Optional note of up to 500 characters with a status change | `lib/domain/rules.dart` | `test/rules_test.dart` |
-| FR-49 | Done | Resolved, Rejected, Duplicate and Withdrawn are final | `lib/domain/rules.dart` | `test/rules_test.dart`, `test/report_repository_test.dart` |
-| FR-50 | Done | A save based on an older version of the report is refused and the current state is shown | `lib/data/report_repository.dart`, `lib/crm/crm_actions.dart` | `test/report_repository_test.dart`, `test/demo_server_test.dart` |
-| FR-51 | Done | Operators cannot delete reports or change photos or descriptions | `lib/data/report_repository.dart`, `lib/crm/crm_detail.dart` | — |
+| FR-46 | Done | Only the allowed next statuses are offered and accepted | `lib/domain/rules.dart (nextStatuses)`, `lib/data/report_repository.dart`, `lib/ui/screens/operator_screens.dart` | `test/rules_test.dart`, `test/report_repository_test.dart`, `test/widget_test.dart` |
+| FR-47 | Done | Optional note of up to 500 characters with a status change, shown to the owner in the history | `lib/data/report_repository.dart`, `lib/crm/crm_actions.dart` | `test/report_repository_test.dart` (note stored); the 500 limit is a Try-it step |
+| FR-49 | Partial | Resolved, Rejected, Duplicate and Withdrawn are final: any change is refused | `lib/domain/rules.dart (isFinal)`, `lib/data/report_repository.dart` | `test/rules_test.dart`, `test/report_repository_test.dart` |
+| FR-50 | Partial | A save based on an older version of the report is refused | `lib/data/report_repository.dart`, `lib/server/demo_server.dart` | `test/report_repository_test.dart`, `test/demo_server_test.dart` |
+| FR-51 | Done | Operators have no action to delete a report or change its photos or description | `lib/data/report_repository.dart`, `lib/crm/crm_report_page.dart` | Try-it step (no such action exists) |
 
-**Try it:** As the Operator: Update status on a Submitted report (only In Review offered) → add a note → save; the history shows it with date and time.
+**Try it:** As the Operator: Update status on a Submitted report (only In Review is offered) → add a note → save; the history shows it with date and time, and the Resident sees the note.
 
 **Known gaps and deviations**
 
+- FR-49 and AC-17.3: in the CRM, a final report still shows the "Update status" button; pressing it explains that the status is final and changes nothing. The app's Operator screen offers no change.
+- FR-50: after a refused save the CRM shows a message; the current state appears with the next automatic refresh (a few seconds), not at once.
+- AC-16.5 and SCR-14: a failed save shows a message without a Retry button; the Operator saves again.
 - The CRM can also reject a report as "Duplicate of …" (MVP duplicate flow, team decision pending under C-22).
 
 ## Open questions
@@ -221,4 +224,4 @@ Built in the FixMyCity Flutter app (`lib/`, pull request #38). The MVP uses synt
 | Open questions | — |
 
 ---
-*Status: Implemented in the Sprint 01 MVP. The requirements are those of PRD v1.2; gaps are listed under Implementation.*
+*Status: Implemented with stated gaps in the Sprint 01 MVP. The requirements are those of PRD v1.2; gaps are listed under Implementation.*

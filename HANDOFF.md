@@ -43,7 +43,7 @@ opened as a pull request for Fdl's review. Backend decided: Firebase (ADR-0001).
 
 ## Next steps
 
-0. Sprint 01 (by 15 December 2026, 23:59): make the repository public (Saeed, GitHub settings); Fdl commits code for his features; merge PR #38; submit on Moodle using `docs/course/SPRINT-01-SUBMISSION.md`. Team decision still open on C-12, C-21 and C-22 (not part of this submission).
+0. Sprint 01 (by 15 December 2026, 23:59): the 15 feature PRDs, their PDFs, the README and the submission sheet were reviewed by Codex and Claude (100/100 each, 2026-12-13); each feature's stated gaps are optional code work for its responsible student. Make the repository public (Saeed, GitHub settings); Fdl commits code for his features; merge PR #38; submit on Moodle using `docs/course/SPRINT-01-SUBMISSION.md`. Team decision still open on C-12, C-21 and C-22 (not part of this submission).
 1. Fdl reviews the MVP pull request (`feat/mvp-demo`, [PR #38](https://github.com/saeedkhoury/FixMyCity/pull/38));
    merge only after Fdl approves and Saeed agrees.
 2. Present the MVP in the course (run-sheet `docs/process/DEMO-SCRIPT.md`).

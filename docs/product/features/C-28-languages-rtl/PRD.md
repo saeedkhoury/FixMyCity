@@ -166,20 +166,24 @@ digits, dates and times (FR-64).
 
 ## Implementation (Sprint 01)
 
-Built in the FixMyCity Flutter app (`lib/`, pull request #38). The MVP uses synthetic data, a simulated sign-in and a simulated AI; the resident app and the municipal CRM share data through a local demo server (`tool/demo.sh`). **Done** = works and is covered by the tests listed or a demo step; **Partial** = works with the gap stated below.
+Built in the FixMyCity Flutter app (`lib/`, pull request #38). The MVP uses synthetic data, a simulated sign-in, a simulated device position and a simulated AI; the resident app and the municipal CRM share data through a local demo server (`tool/demo.sh`), which accepts the account and role that the app sends without checking them (see C-29). **Done** = the requirement as written in PRD v1.2 is met, shown by the tests listed or by the Try-it step; **Partial** = works with the gap stated below. Demo accounts: Resident `dana@example.com` / `resident123`, Operator `operator@example.com` / `operator123`.
 
 | Requirement | Status | What the app does | Code | Tests |
 |---|---|---|---|---|
-| FR-07 | Done (D-141) | First launch follows the device language (English otherwise); the switch is on Sign In and Settings, one app-wide setting, applied at once | `lib/state/app_state.dart`, `lib/ui/screens/auth_screens.dart`, `lib/ui/screens/settings_screen.dart` | `test/app_state_test.dart`, `test/duplicates_ui_test.dart` |
-| FR-61 | Done | Every interface text in English, Arabic and Hebrew | `lib/l10n/strings_en.dart`, `lib/l10n/strings_ar.dart`, `lib/l10n/strings_he.dart` | `test/app_state_test.dart` (key parity) |
-| FR-62 | Done | Right-to-left mirroring for Arabic and Hebrew | `lib/ui/widgets.dart`, `app.dart` | `test/widget_test.dart` |
-| FR-63 | Done | User text shown as written, wrapped in a direction isolate | `lib/ui/widgets.dart` | — |
-| FR-64 | Done | Digits 0 to 9 and localised dates and times | `app.dart`, `lib/l10n/strings.dart` | `test/app_state_test.dart` |
+| FR-07 | Partial (D-141) | First launch follows the device language (English otherwise); the switch is on Sign In and in Settings, one app-wide setting, applied at once | `lib/state/app_state.dart`, `lib/ui/screens/auth_screens.dart`, `lib/ui/screens/settings_screen.dart` | `test/app_state_test.dart`, `test/duplicates_ui_test.dart` |
+| FR-61 | Partial | Every interface text exists in English, Arabic and Hebrew | `lib/l10n/strings_en.dart`, `lib/l10n/strings_ar.dart`, `lib/l10n/strings_he.dart` | `test/app_state_test.dart` (same keys in all three) |
+| FR-62 | Done | Right-to-left layout for Arabic and Hebrew | `lib/app.dart`, `lib/ui/widgets.dart` | `test/widget_test.dart` |
+| FR-63 | Done | User text shown as written, in its own text direction | `lib/ui/widgets.dart (userText)` | Try-it step |
+| FR-64 | Partial | Digits 0 to 9; month names in the chosen language | `lib/app.dart`, `lib/l10n/strings.dart` | `test/app_state_test.dart` |
 
-**Try it:** Sign In → switch to العربية or עברית: the whole app mirrors right to left; Settings shows the same choice.
+**Try it:** Sign In → switch to العربية or עברית: the whole app turns right to left; Settings shows the same choice. A report description typed in English stays left to right inside the Arabic screen.
 
 **Known gaps and deviations**
 
+- FR-07: PRD v1.2 also lists Home; the language switch is on Sign In and in Settings only (team decision D-141). The chosen language is not stored: it is kept while the app runs and the next launch follows the device language again (NFR-V6). An error already shown on the CRM sign-in page stays in the language it was shown in after the language is switched.
+- FR-61: one screen-reader label ("Report photo") is fixed in English.
+- FR-64: all three languages use the same date layout (day, month name, year) and the 24-hour clock; only the month names change.
+- AC-04.8: a failed submission or save shows a translated message but no Retry button (see C-03 and C-18).
 - The Arabic and Hebrew texts are drafts that a native speaker should review.
 - 200% text size and narrow widths (NFR-U3, NFR-U5, NFR-A4) are not measured yet.
 

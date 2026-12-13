@@ -1,5 +1,6 @@
 /// SCR-17 Home (MK-10): how reporting works, the six categories, the
-/// simulation notice and the language switch (FR-07, FR-65, FR-71).
+/// simulation notice (FR-65, FR-71); the language switch is on Sign In and
+/// in Settings (D-141).
 library;
 
 import 'package:flutter/material.dart';

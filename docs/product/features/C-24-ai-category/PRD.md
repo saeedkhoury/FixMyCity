@@ -224,21 +224,28 @@ evaluation of Section 11.5.
 
 ## Implementation (Sprint 01)
 
-Built in the FixMyCity Flutter app (`lib/`, pull request #38). The MVP uses synthetic data, a simulated sign-in and a simulated AI; the resident app and the municipal CRM share data through a local demo server (`tool/demo.sh`). **Done** = works and is covered by the tests listed or a demo step; **Partial** = works with the gap stated below.
+Built in the FixMyCity Flutter app (`lib/`, pull request #38). The MVP uses synthetic data, a simulated sign-in, a simulated device position and a simulated AI; the resident app and the municipal CRM share data through a local demo server (`tool/demo.sh`), which accepts the account and role that the app sends without checking them (see C-29). **Done** = the requirement as written in PRD v1.2 is met, shown by the tests listed or by the Try-it step; **Partial** = works with the gap stated below. Demo accounts: Resident `dana@example.com` / `resident123`, Operator `operator@example.com` / `operator123`.
 
 | Requirement | Status | What the app does | Code | Tests |
 |---|---|---|---|---|
-| FR-08 | Done | AI suggestions switch in Settings | `lib/ui/screens/settings_screen.dart`, `lib/state/app_state.dart` | `test/new_report_controller_test.dart` |
-| FR-23 | Done | The AI explanation appears before the first analysis; declining switches AI off and continues manually | `lib/ui/screens/new_report_parts.dart`, `lib/state/app_state.dart` | `test/app_state_test.dart`, `test/widget_test.dart`, `test/new_report_controller_test.dart` |
-| FR-24 to FR-30 | Done | Automatic analysis of the first photo; "AI Suggestion" label with no percentage; accept or choose another; two analyses at most; "no suggestion is available" fallback; replacing the first photo clears the suggestion and ignores late results | `lib/state/new_report_controller.dart`, `lib/ui/screens/new_report_parts.dart`, `lib/data/ai_service.dart` | `test/new_report_controller_test.dart` |
+| FR-08 | Done | AI suggestions switch in Settings; while it is off no analysis starts | `lib/ui/screens/settings_screen.dart`, `lib/state/app_state.dart` | `test/new_report_controller_test.dart` (no analysis while AI is not allowed); Try-it step for the switch |
+| FR-23 | Partial | The AI explanation appears before the first analysis; Accept starts it; Decline switches AI off and the form continues manually | `lib/ui/screens/new_report_parts.dart (AiExplanationScreen)`, `lib/state/app_state.dart` | `test/app_state_test.dart`, `test/widget_test.dart`, `test/new_report_controller_test.dart` |
+| FR-24, FR-25, FR-27 | Done | Automatic analysis of the first photo; "AI Suggestion" label with no percentage; the form stays usable meanwhile | `lib/state/new_report_controller.dart`, `lib/ui/screens/new_report_parts.dart` | `test/new_report_controller_test.dart`, `test/widget_test.dart` |
+| FR-26 | Partial | Accept or choose another category; a category already chosen is not replaced, and the suggestion is shown separately | `lib/state/new_report_controller.dart`, `lib/ui/screens/new_report_parts.dart (_SuggestionCard)` | `test/new_report_controller_test.dart` |
+| FR-28 | Partial | At most two analyses per report (Try again once); the simulated service stops an analysis after 10 seconds | `lib/state/new_report_controller.dart`, `lib/data/ai_service.dart (aiTimeLimit)` | `test/new_report_controller_test.dart` (two analyses at most) |
+| FR-30 | Done | Replacing or removing the first photo clears the suggestion and ignores a late result | `lib/state/new_report_controller.dart` | `test/new_report_controller_test.dart` |
+| FR-29 | Partial | When the simulated AI service is switched off, "No AI suggestion is available" is shown and the category is chosen manually | `lib/state/new_report_controller.dart`, `lib/data/ai_service.dart` | Try-it step |
 | FR-31 | Partial | Only the first photo is used; the analysis is simulated on the device, so no photo is sent to an AI service | `lib/data/ai_service.dart` | — |
-| FR-32 | Done | The suggestion and the Resident's decision are recorded with the report; the Operator sees "AI Suggested" | `lib/domain/models.dart`, `lib/state/new_report_controller.dart` | — |
+| FR-32 | Partial | The suggested category and its time, whether the submitted category is the accepted suggestion, and the submitted category are stored with the report; Operators see "AI Suggested" | `lib/domain/models.dart (AiRecord)`, `lib/data/report_repository.dart` | `test/report_repository_test.dart` (accepted flag and submitted category) |
 
-**Try it:** New report → add the pothole sample → accept the AI explanation → "AI Suggestion: Road and potholes" → Accept. Then Settings → Demo controls → switch the simulated AI off: "No AI suggestion is available", manual category.
+**Try it:** Sign in as the Resident → New → add the pothole sample → accept the AI explanation → "AI Suggestion: Road and potholes" → Accept. Then go to Settings → Demo controls → switch "Simulated AI service is available" off, start a new report and add a sample photo: "No AI suggestion is available", and the category is chosen manually.
 
 **Known gaps and deviations**
 
-- The AI is simulated per sample photo: no AI provider is chosen yet (OQ-05), so there is no AI relay (EXT-5) and no daily limit (NFR-S9).
+- The AI is simulated per sample photo: no AI provider is chosen yet (OQ-05), so there is no AI relay (EXT-5) and no daily limit (NFR-S9). The simulation answers after about 1.4 seconds, never returns an invalid value and does not react to a lost connection. Switching the simulated service off shows only the "service unavailable" fallback; no test or demo step exercises the 10-second limit of FR-28, and FR-29 (no connection) and AC-11.5 are not built.
+- FR-23: the explanation has no version number, the acceptance is kept for the signed-in session only (it is asked again after the next sign-in), and AC-09.7 (acceptance that cannot be saved) does not arise because nothing is saved to a server.
+- FR-26: while the suggestion is shown separately, it still offers Accept, which replaces the chosen category when pressed.
+- FR-32: the time of the Resident's decision is not stored, and "changed" is recorded only as "not the accepted suggestion".
 
 ## Open questions
 

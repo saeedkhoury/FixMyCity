@@ -1,6 +1,6 @@
 # Feature Specification: C-04 Photos
 
-**Feature Branch**: `docs/feature-C-04-photos` (requirements only; implementation branch created at build time)
+**Feature Branch**: `docs/feature-C-04-photos` (requirements); implemented on `feat/mvp-demo`, pull request #38 (Sprint 01)
 
 **Created**: 2026-12-06
 

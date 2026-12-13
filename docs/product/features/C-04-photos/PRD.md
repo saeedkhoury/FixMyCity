@@ -174,21 +174,23 @@ apply to every stored photo; C-04 is where they take effect.
 
 ## Implementation (Sprint 01)
 
-Built in the FixMyCity Flutter app (`lib/`, pull request #38). The MVP uses synthetic data, a simulated sign-in and a simulated AI; the resident app and the municipal CRM share data through a local demo server (`tool/demo.sh`). **Done** = works and is covered by the tests listed or a demo step; **Partial** = works with the gap stated below.
+Built in the FixMyCity Flutter app (`lib/`, pull request #38). The MVP uses synthetic data, a simulated sign-in, a simulated device position and a simulated AI; the resident app and the municipal CRM share data through a local demo server (`tool/demo.sh`), which accepts the account and role that the app sends without checking them (see C-29). **Done** = the requirement as written in PRD v1.2 is met, shown by the tests listed or by the Try-it step; **Partial** = works with the gap stated below. Demo accounts: Resident `dana@example.com` / `resident123`, Operator `operator@example.com` / `operator123`.
 
 | Requirement | Status | What the app does | Code | Tests |
 |---|---|---|---|---|
-| FR-10 | Done | Take a photo or choose from the library, or use a sample photo; add, view, replace and remove, at most three | `lib/ui/screens/new_report_screen.dart (image_picker)` | `test/new_report_controller_test.dart` |
-| FR-11 | Partial | If one source is refused, the attempt shows "photo could not be added" and the other source stays in the same sheet | `lib/ui/screens/new_report_screen.dart` | — |
-| FR-12 | Partial | Photos are reduced before upload; an unreadable photo is reported and earlier photos stay; embedded metadata (GPS, device) is removed when stored | `lib/ui/screens/new_report_screen.dart`, `lib/server/demo_server.dart (stripJpegMetadata)` | `test/demo_server_test.dart` |
+| FR-10 | Done | Take a photo or choose one from the library (with the demo server), or use a sample photo; each photo shows as a thumbnail and can be replaced or removed; at most three | `lib/ui/screens/new_report_screen.dart (image_picker)` | `test/new_report_controller_test.dart` |
+| FR-11 | Partial | If a source fails, the message "The photo could not be added" is shown; the Resident opens the photo choice again to use the other source | `lib/ui/screens/new_report_screen.dart` | Try-it step |
+| FR-12 | Partial | The camera and library ask for a reduced photo; an unreadable photo is reported and earlier photos stay; the demo server removes embedded metadata from JPEG photos when they are stored | `lib/ui/screens/new_report_screen.dart`, `lib/server/demo_server.dart (stripJpegMetadata)` | `test/demo_server_test.dart` (JPEG metadata) |
 
-**Try it:** New report → Add photo → Take photo / Choose from library / sample photo; replace or remove one; try to add a fourth (not offered).
+**Try it:** With the demo server (`tool/demo.sh`): New report → Add photo → Take photo / Choose from library / sample photo; tap a thumbnail to replace or remove it; with three photos no fourth is offered.
 
 **Known gaps and deviations**
 
-- FR-11: there is no dedicated message explaining how to allow camera or library access.
-- Real photos are uploaded through the local demo server (tool/demo.sh); metadata removal covers JPEG files (a JPEG that cannot be parsed is refused).
-- Real-device camera tests are pending (OQ-23).
+- FR-11 and AC-08.1, AC-08.2: the app cannot tell a refused permission from any other failure, so there is no message explaining how to allow camera or library access, and the photo choice closes after a failure. Without the demo server only the sample photos are offered.
+- FR-12 and NFR-P7: the size limits are requested from the device picker only. The demo server accepts photos of up to 8 MB, does not check the 1,600-pixel limit, and stores PNG and WebP photos as received, so their metadata is kept and their readability is not checked (AC-05.6 for an oversized photo is not met).
+- NFR-S5: a stored photo is fetched by its random address without checking who asks (see C-29).
+- NFR-R4: a photo upload stops after 10 seconds; the 30-second and 120-second upload limits are not built.
+- Photos are chosen one at a time, so AC-08.5 (several selected at once) does not arise. Real-device camera tests are pending (OQ-23).
 
 ## Open questions
 
@@ -196,8 +198,8 @@ Built in the FixMyCity Flutter app (`lib/`, pull request #38). The MVP uses synt
   real photos?
 - [ ] OQ-23 — Are physical Android and iOS devices available to test the camera?
 - [ ] OQ-09 — Must faces, number plates or similar details be hidden before a photo is sent for
-  analysis or stored? Removing embedded metadata (NFR-V1) does not answer this; it must be decided
-  before implementation.
+  analysis or stored? Removing embedded metadata (NFR-V1) does not answer this; PRD v1.2 asks for a
+  decision before implementation; it is still open after Sprint 01, where nothing is hidden.
 - [ ] OQ-13 — Are the photo-upload limits of NFR-R4 confirmed by tests with real photos and
   networks?
 
@@ -205,9 +207,9 @@ Built in the FixMyCity Flutter app (`lib/`, pull request #38). The MVP uses synt
 
 | Risk | Likelihood | Impact | Mitigation |
 |---|---|---|---|
-| Location metadata in a photo reveals more than the Resident intended | Medium | High | Metadata removed before storage and before AI analysis (NFR-V1), tested with sample photos |
+| Location metadata in a photo reveals more than the Resident intended | Medium | High | Metadata removed before storage and before AI analysis (NFR-V1). Sprint 01: done for JPEG photos on the demo server; PNG and WebP still keep it (see Known gaps) |
 | Some phone photo formats cannot be read or reduced | Medium | Medium | FR-12 message and another choice; formats confirmed by OQ-11 |
-| Camera untested without a physical device | Medium | Low | Library path fully tested on emulators; camera listed as untested unless verified (OQ-23) |
+| Camera untested without a physical device | Medium | Low | Library path to be tested on emulators; camera listed as untested unless verified (OQ-23). Sprint 01: neither is tested yet |
 
 ## Traceability
 

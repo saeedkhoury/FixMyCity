@@ -131,17 +131,17 @@ Owned by the cross-cutting document X-01 (D-139); listed here by reference.
 
 ## Implementation (Sprint 01)
 
-Built in the FixMyCity Flutter app (`lib/`, pull request #38). The MVP uses synthetic data, a simulated sign-in and a simulated AI; the resident app and the municipal CRM share data through a local demo server (`tool/demo.sh`). **Done** = works and is covered by the tests listed or a demo step; **Partial** = works with the gap stated below.
+Built in the FixMyCity Flutter app (`lib/`, pull request #38). The MVP uses synthetic data, a simulated sign-in, a simulated device position and a simulated AI; the resident app and the municipal CRM share data through a local demo server (`tool/demo.sh`), which accepts the account and role that the app sends without checking them (see C-29). **Done** = the requirement as written in PRD v1.2 is met, shown by the tests listed or by the Try-it step; **Partial** = works with the gap stated below. Demo accounts: Resident `dana@example.com` / `resident123`, Operator `operator@example.com` / `operator123`.
 
 | Requirement | Status | What the app does | Code | Tests |
 |---|---|---|---|---|
-| FR-48 | Done | Rejected requires a reason of 1 to 500 characters, shown to the owner in the history | `lib/domain/rules.dart`, `lib/data/report_repository.dart` | `test/report_repository_test.dart` |
+| FR-48 | Done | Rejected requires a reason of 1 to 500 characters that is not only spaces; it is stored in the history and shown to the owner | `lib/data/report_repository.dart`, `lib/crm/crm_actions.dart`, `lib/ui/screens/operator_screens.dart` | `test/report_repository_test.dart` (blank reason refused); the accepted reason and the 500 limit are Try-it steps |
 
-**Try it:** As the Operator: Update status → Rejected without a reason (refused) → add a reason → save; as the Resident, the reason appears in the history.
+**Try it:** In the CRM, as the Operator, open the Resident's report that is In Progress → Update status → Rejected without a reason (refused) → add a reason → save; in the app, as the Resident (`dana@example.com`), open that report: the reason appears in its history.
 
 **Known gaps and deviations**
 
-- None known.
+- None beyond those shared by every status change (C-18, C-29).
 
 ## Open questions
 

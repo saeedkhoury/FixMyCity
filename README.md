@@ -70,25 +70,28 @@ code is, which tests cover it, and the known gaps.
 
 | ID | Feature | Responsible student | Status | Documents |
 |---|---|---|---|---|
-| C-02 | Profile: display name and language | Fdl Abo Shaheen | Implemented | [PRD](docs/product/features/C-02-profile/PRD.md) · [PDF](docs/product/features/C-02-profile/PRD.pdf) |
-| C-03 | Create a report | Fdl Abo Shaheen | Implemented with gaps | [PRD](docs/product/features/C-03-create-report/PRD.md) · [PDF](docs/product/features/C-03-create-report/PRD.pdf) |
-| C-04 | Photos: camera or library | Fdl Abo Shaheen | Implemented with gaps | [PRD](docs/product/features/C-04-photos/PRD.md) · [PDF](docs/product/features/C-04-photos/PRD.pdf) |
+| C-02 | Profile: display name and language | Fdl Abo Shaheen | Implemented with stated gaps | [PRD](docs/product/features/C-02-profile/PRD.md) · [PDF](docs/product/features/C-02-profile/PRD.pdf) |
+| C-03 | Create a report | Fdl Abo Shaheen | Implemented with stated gaps | [PRD](docs/product/features/C-03-create-report/PRD.md) · [PDF](docs/product/features/C-03-create-report/PRD.pdf) |
+| C-04 | Photos: camera or library | Fdl Abo Shaheen | Implemented with stated gaps | [PRD](docs/product/features/C-04-photos/PRD.md) · [PDF](docs/product/features/C-04-photos/PRD.pdf) |
 | C-06 | Manual location | Fdl Abo Shaheen | Implemented | [PRD](docs/product/features/C-06-manual-location/PRD.md) · [PDF](docs/product/features/C-06-manual-location/PRD.pdf) |
-| C-08 | My Reports and Report Detail | Fdl Abo Shaheen | Implemented | [PRD](docs/product/features/C-08-my-reports/PRD.md) · [PDF](docs/product/features/C-08-my-reports/PRD.pdf) |
-| C-10 | "Updated" status markers | Fdl Abo Shaheen | Implemented | [PRD](docs/product/features/C-10-status-indication/PRD.md) · [PDF](docs/product/features/C-10-status-indication/PRD.pdf) |
-| C-24 | AI category suggestion (simulated AI) | Fdl Abo Shaheen | Implemented with gaps | [PRD](docs/product/features/C-24-ai-category/PRD.md) · [PDF](docs/product/features/C-24-ai-category/PRD.pdf) |
-| C-32 | Liquid Glass style | Fdl Abo Shaheen | Implemented with gaps | [PRD](docs/product/features/C-32-liquid-glass/PRD.md) · [PDF](docs/product/features/C-32-liquid-glass/PRD.pdf) |
-| C-13 | Guest access and public City Reports | Saeed Khoury | Implemented | [PRD](docs/product/features/C-13-guest-city-reports/PRD.md) · [PDF](docs/product/features/C-13-guest-city-reports/PRD.pdf) |
-| C-15 | Operator report list | Saeed Khoury | Implemented with gaps | [PRD](docs/product/features/C-15-operator-list/PRD.md) · [PDF](docs/product/features/C-15-operator-list/PRD.pdf) |
-| C-17 | Operator report detail | Saeed Khoury | Implemented | [PRD](docs/product/features/C-17-operator-detail/PRD.md) · [PDF](docs/product/features/C-17-operator-detail/PRD.pdf) |
-| C-18 | Status updates with notes | Saeed Khoury | Implemented | [PRD](docs/product/features/C-18-status-updates/PRD.md) · [PDF](docs/product/features/C-18-status-updates/PRD.pdf) |
+| C-08 | My Reports and Report Detail | Fdl Abo Shaheen | Implemented with stated gaps | [PRD](docs/product/features/C-08-my-reports/PRD.md) · [PDF](docs/product/features/C-08-my-reports/PRD.pdf) |
+| C-10 | "Updated" status markers | Fdl Abo Shaheen | Implemented with stated gaps | [PRD](docs/product/features/C-10-status-indication/PRD.md) · [PDF](docs/product/features/C-10-status-indication/PRD.pdf) |
+| C-24 | AI category suggestion (simulated AI) | Fdl Abo Shaheen | Implemented with stated gaps | [PRD](docs/product/features/C-24-ai-category/PRD.md) · [PDF](docs/product/features/C-24-ai-category/PRD.pdf) |
+| C-32 | Liquid Glass style | Fdl Abo Shaheen | Implemented with stated gaps | [PRD](docs/product/features/C-32-liquid-glass/PRD.md) · [PDF](docs/product/features/C-32-liquid-glass/PRD.pdf) |
+| C-13 | Guest access and public City Reports | Saeed Khoury | Implemented with stated gaps | [PRD](docs/product/features/C-13-guest-city-reports/PRD.md) · [PDF](docs/product/features/C-13-guest-city-reports/PRD.pdf) |
+| C-15 | Operator report list | Saeed Khoury | Implemented with stated gaps | [PRD](docs/product/features/C-15-operator-list/PRD.md) · [PDF](docs/product/features/C-15-operator-list/PRD.pdf) |
+| C-17 | Operator report detail | Saeed Khoury | Implemented with stated gaps | [PRD](docs/product/features/C-17-operator-detail/PRD.md) · [PDF](docs/product/features/C-17-operator-detail/PRD.pdf) |
+| C-18 | Status updates with notes | Saeed Khoury | Implemented with stated gaps | [PRD](docs/product/features/C-18-status-updates/PRD.md) · [PDF](docs/product/features/C-18-status-updates/PRD.pdf) |
 | C-19 | Rejection with a reason | Saeed Khoury | Implemented | [PRD](docs/product/features/C-19-rejection-reason/PRD.md) · [PDF](docs/product/features/C-19-rejection-reason/PRD.pdf) |
-| C-28 | English, Arabic, Hebrew and right-to-left | Saeed Khoury | Implemented with gaps | [PRD](docs/product/features/C-28-languages-rtl/PRD.md) · [PDF](docs/product/features/C-28-languages-rtl/PRD.pdf) |
-| C-29 | History and authorisation | Saeed Khoury | Implemented with gaps | [PRD](docs/product/features/C-29-history-authorisation/PRD.md) · [PDF](docs/product/features/C-29-history-authorisation/PRD.pdf) |
+| C-28 | English, Arabic, Hebrew and right-to-left | Saeed Khoury | Implemented with stated gaps | [PRD](docs/product/features/C-28-languages-rtl/PRD.md) · [PDF](docs/product/features/C-28-languages-rtl/PRD.pdf) |
+| C-29 | History and authorisation | Saeed Khoury | Implemented with stated gaps | [PRD](docs/product/features/C-29-history-authorisation/PRD.md) · [PDF](docs/product/features/C-29-history-authorisation/PRD.pdf) |
 
-Demo-only parts: sign-in, the AI and the address lookup are simulated; data is synthetic and
-kept in memory or by the local demo server. Not built yet: the other Should and Could features
-in [the feature index](docs/product/features/README.md). Details:
+Demo-only parts: sign-in, the device position, the AI and the address lookup are simulated;
+data is synthetic and kept in memory or by the local demo server, which accepts the account and
+role that the app sends without checking them (see C-29). The other features in
+[the feature index](docs/product/features/README.md) are not part of this submission; some of
+them (withdrawing a report, possible duplicates and linking them) already have demo
+functionality in the MVP. Details:
 [MVP demo guide](docs/mvp/MVP-DEMO.md) · [CRM demo](docs/mvp/CRM-DEMO.md) ·
 [technical handoff](docs/mvp/TECHNICAL-HANDOFF.md).
 
@@ -139,8 +142,10 @@ flowchart LR
 
 ## Who can do what
 
-What each account can do is enforced where the data is stored, not only hidden in the
-interface.
+Each account is offered only its own actions, and the app's report repository checks every
+read and write against the account's role and ownership. In the Sprint 01 demo the server
+believes the account and role that the app sends; real server-side identity comes with
+Firebase Authentication ([C-29](docs/product/features/C-29-history-authorisation/PRD.md)).
 
 | Guest | Resident | Municipal Operator |
 |---|---|---|
@@ -159,11 +164,16 @@ interface.
 | Description | Reporter's name, email or contact details |
 | | Operator notes, rejection reasons, history |
 
-Before submitting, the resident is told exactly which parts will be public.
+Before submitting, the resident is told exactly which parts will be public. In the Sprint 01
+demo, a stored photo is fetched by an unguessable address without a sign-in check (see C-29).
 
 ## How the AI works
 
 The AI **suggests**; the resident **decides**. Reporting never depends on it.
+
+This is the design in PRD v1.2. In the Sprint 01 MVP the AI is **simulated on the device** for
+the sample photos: no photo is sent, and there is no relay and no daily limit yet
+(see [C-24](docs/product/features/C-24-ai-category/PRD.md)).
 
 ```mermaid
 flowchart LR
@@ -244,7 +254,7 @@ Prioritised with MoSCoW. See [PRD Section 7](docs/product/PRD.md#7-product-scope
 | | |
 |---|---|
 | **Human in control** | AI output is always a suggestion; manual reporting always works. |
-| **Privacy by default** | Only a limited summary is public; photos are private and stripped of metadata; operators never see contact details; minimal data is sent to AI. |
+| **Privacy by default** | Only a limited summary is public; photos are private and stripped of metadata (Sprint 01 demo: JPEG only, see C-04); operators never see contact details; minimal data is sent to AI. |
 | **Accessible** | 13 testable requirements: 4.5:1 contrast, 48×48 touch targets, 200% text size, screen-reader labels, reduced motion and transparency. |
 | **Truly multilingual** | English, Arabic and Hebrew from the first version, with full right-to-left mirroring. |
 | **Honest data** | Requirements trace to recorded decisions; no invented research, metrics or claims. |
@@ -273,7 +283,6 @@ git clone https://github.com/saeedkhoury/FixMyCity.git
 cd FixMyCity
 flutter pub get
 flutter run                      # the resident app (choose a simulator, a device or Chrome)
-flutter run -t lib/main_crm.dart -d chrome   # the municipal CRM
 ```
 
 **Live demo with the app and the CRM in sync** (recommended for the presentation):
@@ -284,7 +293,12 @@ tool/demo.sh --local    # the same, reachable from this computer only
 ```
 
 It opens `http://localhost:8091/app/` (resident app) and `http://localhost:8091/crm/` (CRM).
-Without the demo server the app still runs on its own, with data in memory.
+The municipal CRM runs in the browser from the demo server (`/crm/`), so use `tool/demo.sh` to
+try it. `flutter run -d chrome` runs the resident app on its own, with data in memory. On a
+simulator, an emulator or a desktop build the resident app connects to the demo server, so
+start `tool/demo.sh` first; on a real phone add `--dart-define=DEMO_SERVER=http://<this computer's address>:8091`.
+The demo server has no real sign-in check: use `--local` unless phones on the same Wi-Fi need
+it, and never expose it to the internet.
 
 **Demo accounts** (synthetic; the Sign In screen has a "Fill in" button):
 

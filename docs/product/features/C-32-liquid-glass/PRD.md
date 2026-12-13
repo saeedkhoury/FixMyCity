@@ -126,19 +126,20 @@ NFR-U4.
 
 ## Implementation (Sprint 01)
 
-Built in the FixMyCity Flutter app (`lib/`, pull request #38). The MVP uses synthetic data, a simulated sign-in and a simulated AI; the resident app and the municipal CRM share data through a local demo server (`tool/demo.sh`). **Done** = works and is covered by the tests listed or a demo step; **Partial** = works with the gap stated below.
+Built in the FixMyCity Flutter app (`lib/`, pull request #38). The MVP uses synthetic data, a simulated sign-in, a simulated device position and a simulated AI; the resident app and the municipal CRM share data through a local demo server (`tool/demo.sh`), which accepts the account and role that the app sends without checking them (see C-29). **Done** = the requirement as written in PRD v1.2 is met, shown by the tests listed or by the Try-it step; **Partial** = works with the gap stated below. Demo accounts: Resident `dana@example.com` / `resident123`, Operator `operator@example.com` / `operator123`.
 
 | Requirement | Status | What the app does | Code | Tests |
 |---|---|---|---|---|
-| NFR-U4 | Partial | Glass navigation bar, glass buttons, glass segmented control (language) and glass switch | `lib/ui/glass_nav_bar.dart`, `lib/ui/glass_button.dart`, `lib/ui/glass_controls.dart`, `lib/ui/widgets.dart` | `test/glass_button_test.dart`, `test/glass_controls_test.dart` |
-| NFR-A12, NFR-A13 | Partial | Reduced motion removes the glass animations; surfaces become solid when the system asks for high contrast | `lib/ui/glass_button.dart`, `lib/ui/glass_nav_bar.dart` | `test/glass_button_test.dart` |
+| NFR-U4 | Partial | Glass (translucent, blurred) navigation bar, top bar, buttons, filter and tab pills, language segmented control and switches; content cards are slightly translucent | `lib/ui/glass_nav_bar.dart`, `lib/ui/glass_button.dart`, `lib/ui/glass_controls.dart`, `lib/ui/widgets.dart (AppCard)` | `test/glass_button_test.dart`, `test/glass_controls_test.dart` |
+| NFR-A12 | Done | With Reduce Motion on, the glass controls do not animate | `lib/ui/glass_button.dart`, `lib/ui/glass_controls.dart` | `test/glass_button_test.dart` (pill with reduced motion) |
+| NFR-A13 | Partial | When the system asks for high contrast, the navigation bar, the buttons with a glass fill and the content cards become solid | `lib/ui/glass_button.dart`, `lib/ui/glass_nav_bar.dart`, `lib/ui/widgets.dart` | Try-it step |
 
-**Try it:** Open the app on any screen: the bottom navigation bar and buttons are glass; turn on Reduce Motion or Increase Contrast in the device settings to see the plain versions.
+**Try it:** Open the app on any screen: the bottom navigation bar, the top bar and the buttons are glass. Turn on Reduce Motion in the device settings (the controls stop animating) or Increase Contrast (the main surfaces become solid).
 
 **Known gaps and deviations**
 
-- Deviation: glass is used on every button, beyond the navigation bars, sheets and New Report action that NFR-U4 allows; the team decides whether to keep it.
-- Flutter exposes no "Reduce Transparency" setting, so high contrast is used as the trigger for solid surfaces.
+- Deviation from NFR-U4: glass is used beyond the navigation bars, sheets and New Report action it allows: on every button, the top bar, the pills, the segmented control and the switches; and content cards behind body text are slightly translucent (82% opaque), which NFR-U4 rules out. The sheets themselves are not glass. The team decides whether to keep this.
+- NFR-A13: Flutter exposes no "Reduce Transparency" setting, so high contrast is used as the trigger. Under it, secondary buttons, outlined fields and the switch's off track stay translucent, and the top bar keeps a vertical blur. No automated test covers the solid versions.
 - Contrast over real backgrounds and performance on target devices are not measured yet.
 
 ## Open questions

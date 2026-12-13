@@ -159,17 +159,18 @@ without location access; refusing empty or blank text; storing and showing typed
 
 ## Implementation (Sprint 01)
 
-Built in the FixMyCity Flutter app (`lib/`, pull request #38). The MVP uses synthetic data, a simulated sign-in and a simulated AI; the resident app and the municipal CRM share data through a local demo server (`tool/demo.sh`). **Done** = works and is covered by the tests listed or a demo step; **Partial** = works with the gap stated below.
+Built in the FixMyCity Flutter app (`lib/`, pull request #38). The MVP uses synthetic data, a simulated sign-in, a simulated device position and a simulated AI; the resident app and the municipal CRM share data through a local demo server (`tool/demo.sh`), which accepts the account and role that the app sends without checking them (see C-29). **Done** = the requirement as written in PRD v1.2 is met, shown by the tests listed or by the Try-it step; **Partial** = works with the gap stated below. Demo accounts: Resident `dana@example.com` / `resident123`, Operator `operator@example.com` / `operator123`.
 
 | Requirement | Status | What the app does | Code | Tests |
 |---|---|---|---|---|
-| FR-15 | Done | Set Location: type a street, address or landmark with guidance; blank text refused; stored and shown as text, never as coordinates | `lib/ui/screens/new_report_parts.dart`, `lib/state/new_report_controller.dart`, `lib/domain/rules.dart`, `lib/ui/screens/report_detail_screen.dart` | `test/new_report_controller_test.dart` |
+| FR-15 | Done | Set Location: type a street, address or landmark with guidance; blank text is refused; the text is stored and shown as text, never as coordinates, to the Resident and to Operators. Because the device position is simulated, AC-07.1 is shown as typing offered next to "Use current location" | `lib/ui/screens/new_report_parts.dart (SetLocationScreen)`, `lib/state/new_report_controller.dart`, `lib/domain/rules.dart`, `lib/ui/screens/report_detail_screen.dart`, `lib/crm/crm_report_page.dart` | `test/rules_test.dart` (blank location refused), `test/new_report_controller_test.dart`; Try-it step for the Operator view |
 
-**Try it:** New report → Location → type it manually → submit; open the report as the Operator: the location appears as text, with no coordinates.
+**Try it:** Sign in as the Resident → New → Location → type it manually (blank text is refused) → complete and submit; open the report as the Operator: the location appears as the typed text, with no coordinates.
 
 **Known gaps and deviations**
 
-- None known. The public street or area is entered separately (FR-68, C-13).
+- The device position is simulated (FR-14, C-05), so a refusal of location access (AC-07.1) cannot happen in the MVP; typing the location is always offered next to "Use current location".
+- The public street or area is entered separately (FR-68, C-13).
 
 ## Open questions
 
