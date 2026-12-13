@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 996" width="470" height="996" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif" role="img" aria-label="MK-02: high-fidelity mockup of SCR-05 My Reports (styled version of WF-02)">
+<title>MK-02: high-fidelity mockup of SCR-05 My Reports (styled version of WF-02)</title>
+<defs>
+<linearGradient id="gBack" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#DCE1F5"/><stop offset="0.55" stop-color="#E9ECFA"/><stop offset="1" stop-color="#DAD7F4"/></linearGradient>
+<linearGradient id="gScreen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6F5FE"/><stop offset="0.5" stop-color="#EFEEFB"/><stop offset="1" stop-color="#E9E7F9"/></linearGradient>
+<linearGradient id="gPri" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7356E6"/><stop offset="1" stop-color="#5B3BD6"/></linearGradient>
+<linearGradient id="gRim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D9DCE8"/><stop offset="0.5" stop-color="#8E92A6"/><stop offset="1" stop-color="#E3E5EE"/></linearGradient>
+<linearGradient id="gTile" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#ECE8FD"/></linearGradient>
+<linearGradient id="gAsph" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A3A8B4"/><stop offset="1" stop-color="#6A6F7D"/></linearGradient>
+<linearGradient id="gMap" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EEF2F8"/><stop offset="1" stop-color="#E2E8F2"/></linearGradient>
+<filter id="sh" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#5B4BB5" flood-opacity="0.12"/></filter>
+<filter id="shP" x="-20%" y="-30%" width="140%" height="190%"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#5B3BD6" flood-opacity="0.32"/></filter>
+<filter id="shG" x="-10%" y="-40%" width="120%" height="200%"><feDropShadow dx="0" dy="4" stdDeviation="10" flood-color="#5B4BB5" flood-opacity="0.14"/></filter>
+<filter id="shPhone" x="-15%" y="-10%" width="130%" height="125%"><feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#3B2F8F" flood-opacity="0.22"/></filter>
+<clipPath id="screen-clip"><rect x="0" y="0" width="390" height="844" rx="52"/></clipPath>
+</defs>
+<rect x="0" y="0" width="470" height="996" fill="url(#gBack)"/>
+<text x="235" y="38" font-size="17" fill="#1C1B2E" text-anchor="middle" font-weight="700">MK-02 · SCR-05 My Reports</text>
+<text x="235" y="62" font-size="12.5" fill="#4A4760" text-anchor="middle">High-fidelity mockup of WF-02</text>
+<rect x="29" y="93" width="412" height="866" rx="62" fill="#17151F" stroke="url(#gRim)" stroke-width="3" class="deco" filter="url(#shPhone)"/>
+<g id="screen" transform="translate(40 104)" clip-path="url(#screen-clip)">
+<rect x="0" y="0" width="390" height="844" fill="url(#gScreen)" class="bg"/>
+<rect x="16" y="128" width="358" height="100" rx="20" fill="#FFFFFF" stroke="#E6E3F5" stroke-width="1" class="deco" filter="url(#sh)"/>
+<rect class="hit" data-for="Road and potholes" x="16" y="128" width="358" height="100" fill="none"/>
+<rect x="30" y="142" width="72" height="72" rx="14" fill="url(#gAsph)"/>
+<ellipse cx="66" cy="182.32" rx="24.48" ry="14.4" fill="#3B3F4B"/>
+<ellipse cx="68" cy="184.32" rx="15.84" ry="7.2" fill="#7F9AC0"/>
+<path d="M36 163.6L51.6 169.36M80.4 162.16L96 157.84" stroke="#4A4E5A" stroke-width="1.2" fill="none"/>
+<text x="116" y="161" font-size="16" fill="#1C1B2E" font-weight="700" data-maxw="226">Road and potholes</text>
+<text x="116" y="181" font-size="13" fill="#4A4760">Submitted 13 Nov 2026</text>
+<g class="chip" data-status="In Review">
+<rect x="116" y="191" width="104.24" height="26" rx="13" fill="#FFF0DB"/>
+<g class="icon" data-cx="133" data-cy="204" transform="translate(126 197) scale(0.58)" fill="none" stroke="#8A4A00" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12C5.5 6.5 18.5 6.5 21.5 12C18.5 17.5 5.5 17.5 2.5 12Z M12 9.5A2.5 2.5 0 1 0 12 14.5A2.5 2.5 0 1 0 12 9.5Z"/></g>
+<text x="147" y="208.5" font-size="12.5" fill="#8A4A00" font-weight="700">In Review</text>
+</g>
+<g class="icon" data-cx="354" data-cy="158" transform="translate(345 149) scale(0.75)" fill="none" stroke="#4A4760" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5.5L15.5 12L9 18.5"/></g>
+<g class="tag">
+<rect x="280.41" y="191" width="77.59" height="26" rx="13" fill="#6D4AE0"/>
+<text x="292.41" y="208.5" font-size="12.5" fill="#FFFFFF" font-weight="700">Updated</text>
+</g>
+<rect x="16" y="240" width="358" height="100" rx="20" fill="#FFFFFF" stroke="#E6E3F5" stroke-width="1" class="deco" filter="url(#sh)"/>
+<rect class="hit" data-for="Streetlights" x="16" y="240" width="358" height="100" fill="none"/>
+<rect x="30" y="254" width="72" height="72" rx="14" fill="url(#gAsph)"/>
+<ellipse cx="66" cy="294.32" rx="24.48" ry="14.4" fill="#3B3F4B"/>
+<ellipse cx="68" cy="296.32" rx="15.84" ry="7.2" fill="#7F9AC0"/>
+<path d="M36 275.6L51.6 281.36M80.4 274.16L96 269.84" stroke="#4A4E5A" stroke-width="1.2" fill="none"/>
+<text x="116" y="273" font-size="16" fill="#1C1B2E" font-weight="700" data-maxw="226">Streetlights</text>
+<text x="116" y="293" font-size="13" fill="#4A4760">Submitted 9 Nov 2026</text>
+<g class="chip" data-status="Submitted">
+<rect x="116" y="303" width="105.83" height="26" rx="13" fill="#ECE7FD"/>
+<g class="icon" data-cx="133" data-cy="316" transform="translate(126 309) scale(0.58)" fill="none" stroke="#4B32B8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5L20 4L13.5 20L11 13Z"/></g>
+<text x="147" y="320.5" font-size="12.5" fill="#4B32B8" font-weight="700">Submitted</text>
+</g>
+<g class="icon" data-cx="354" data-cy="270" transform="translate(345 261) scale(0.75)" fill="none" stroke="#4A4760" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5.5L15.5 12L9 18.5"/></g>
+<rect x="16" y="352" width="358" height="100" rx="20" fill="#FFFFFF" stroke="#E6E3F5" stroke-width="1" class="deco" filter="url(#sh)"/>
+<rect class="hit" data-for="Waste and illegal dumping" x="16" y="352" width="358" height="100" fill="none"/>
+<rect x="30" y="366" width="72" height="72" rx="14" fill="url(#gAsph)"/>
+<ellipse cx="66" cy="406.32" rx="24.48" ry="14.4" fill="#3B3F4B"/>
+<ellipse cx="68" cy="408.32" rx="15.84" ry="7.2" fill="#7F9AC0"/>
+<path d="M36 387.6L51.6 393.36M80.4 386.16L96 381.84" stroke="#4A4E5A" stroke-width="1.2" fill="none"/>
+<text x="116" y="385" font-size="16" fill="#1C1B2E" font-weight="700" data-maxw="226">Waste and illegal dumping</text>
+<text x="116" y="405" font-size="13" fill="#4A4760">Submitted 2 Nov 2026</text>
+<g class="chip" data-status="Resolved">
+<rect x="116" y="415" width="101.09" height="26" rx="13" fill="#DFF4E7"/>
+<g class="icon" data-cx="133" data-cy="428" transform="translate(126 421) scale(0.58)" fill="none" stroke="#17683A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5L10 17L19 7"/></g>
+<text x="147" y="432.5" font-size="12.5" fill="#17683A" font-weight="700">Resolved</text>
+</g>
+<g class="icon" data-cx="354" data-cy="382" transform="translate(345 373) scale(0.75)" fill="none" stroke="#4A4760" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5.5L15.5 12L9 18.5"/></g>
+<g class="chrome" id="header">
+<rect x="0" y="0" width="390" height="108" fill="#FFFFFF" fill-opacity="0.62"/>
+<line x1="0" y1="108" x2="390" y2="108" stroke="#FFFFFF" stroke-width="1.2"/>
+<text x="66" y="36" font-size="16" fill="#1C1B2E" text-anchor="middle" font-weight="700">9:41</text>
+<rect x="290" y="30" width="3" height="4" rx="1" fill="#1C1B2E"/>
+<rect x="295" y="27.5" width="3" height="6.5" rx="1" fill="#1C1B2E"/>
+<rect x="300" y="25" width="3" height="9" rx="1" fill="#1C1B2E"/>
+<rect x="305" y="22.5" width="3" height="11.5" rx="1" fill="#1C1B2E"/>
+<path d="M314 27.5A9 9 0 0 1 326 27.5M316.5 30.5A5.5 5.5 0 0 1 323.5 30.5" fill="none" stroke="#1C1B2E" stroke-width="1.8" stroke-linecap="round"/>
+<circle cx="320" cy="33.2" r="1.6" fill="#1C1B2E"/>
+<rect x="332" y="23" width="25" height="12.5" rx="3.5" fill="none" stroke="#1C1B2E" stroke-width="1.2" class="deco"/>
+<rect x="334.2" y="25.2" width="18" height="8.1" rx="2" fill="#1C1B2E"/>
+<rect x="358.3" y="27" width="1.8" height="4.5" rx="0.9" fill="#1C1B2E"/>
+<rect x="266" y="63" width="108" height="36" rx="18" fill="#FFFFFF" stroke="#6D4AE0" stroke-width="1.5" class="ctl ia"/>
+<g class="icon" data-cx="289.2" data-cy="81.28" transform="translate(280.2 72.28) scale(0.75)" fill="none" stroke="#6D4AE0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 12A7.5 7.5 0 1 1 17.3 6.7 M19.5 3.5V8.5H14.5"/></g>
+<text x="306.2" y="86" font-size="13.5" fill="#6D4AE0" font-weight="700" data-maxw="96">Refresh</text>
+<rect class="hit" data-for="Refresh" x="266" y="57" width="108" height="48" fill="none"/>
+<text x="20" y="89" font-size="22" fill="#1C1B2E" font-weight="700">My Reports</text>
+</g>
+<g class="chrome" id="bottom-bar">
+<rect x="10" y="748" width="370" height="72" rx="36" fill="#FFFFFF" fill-opacity="0.62" stroke="#FFFFFF" stroke-width="1" class="deco" filter="url(#shG)"/>
+<g class="icon" data-cx="47" data-cy="773" transform="translate(36 762) scale(0.92)" fill="none" stroke="#4A4760" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11L12 4L20 11V20H14.5V14.5H9.5V20H4Z"/></g>
+<text x="47" y="806" font-size="11.5" fill="#4A4760" text-anchor="middle" font-weight="500" data-maxw="74">Home</text>
+<rect class="hit" data-for="Home" x="10" y="748" width="74" height="72" fill="none"/>
+<g class="icon" data-cx="121" data-cy="773" transform="translate(110 762) scale(0.92)" fill="none" stroke="#4A4760" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6H20M9 12H20M9 18H20M4.5 6H5M4.5 12H5M4.5 18H5"/></g>
+<text x="121" y="806" font-size="11.5" fill="#4A4760" text-anchor="middle" font-weight="500" data-maxw="74">City Reports</text>
+<rect class="hit" data-for="City Reports" x="84" y="748" width="74" height="72" fill="none"/>
+<circle cx="195" cy="750" r="28" fill="url(#gPri)" stroke="#FFFFFF" stroke-width="2" class="ia deco" filter="url(#shP)"/>
+<g class="icon" data-cx="195" data-cy="750" transform="translate(182 737) scale(1.08)" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5V19M5 12H19"/></g>
+<text x="195" y="806" font-size="11.5" fill="#6D4AE0" text-anchor="middle" font-weight="700">+ New</text>
+<rect class="hit" data-for="+ New" x="159" y="720" width="72" height="96" fill="none"/>
+<g class="icon" data-cx="269" data-cy="773" transform="translate(258 762) scale(0.92)" fill="none" stroke="#6D4AE0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3.5H15V6.5H9Z M8 5H5.5V20.5H18.5V5H16 M8.5 11H15.5M8.5 15H13.5"/></g>
+<text x="269" y="806" font-size="11.5" fill="#6D4AE0" text-anchor="middle" font-weight="700" data-maxw="74">My Reports</text>
+<rect x="257" y="811" width="24" height="4" rx="2" fill="#6D4AE0" class="state"/>
+<circle cx="284" cy="763" r="9.5" fill="#C8221A"/>
+<text x="284" y="767" font-size="11" fill="#FFFFFF" text-anchor="middle" font-weight="700">1</text>
+<rect class="hit" data-for="My Reports" x="232" y="748" width="74" height="72" fill="none"/>
+<g class="icon" data-cx="343" data-cy="773" transform="translate(332 762) scale(0.92)" fill="none" stroke="#4A4760" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8.8A3.2 3.2 0 1 0 12 15.2A3.2 3.2 0 1 0 12 8.8Z M12 2.5V5M12 19V21.5M2.5 12H5M19 12H21.5M5.3 5.3L7 7M17 17L18.7 18.7M5.3 18.7L7 17M17 7L18.7 5.3"/></g>
+<text x="343" y="806" font-size="11.5" fill="#4A4760" text-anchor="middle" font-weight="500" data-maxw="74">Settings</text>
+<rect class="hit" data-for="Settings" x="306" y="748" width="74" height="72" fill="none"/>
+</g>
+<rect x="134" y="11" width="122" height="35" rx="17.5" fill="#0B0A12"/>
+<rect x="128" y="831" width="134" height="5" rx="2.5" fill="#1C1B2E"/>
+</g>
+</svg>
