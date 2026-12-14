@@ -142,14 +142,13 @@ Built in the FixMyCity Flutter app (`lib/`, pull request #38). The MVP uses synt
 
 | Requirement | Status | What the app does | Code | Tests |
 |---|---|---|---|---|
-| FR-36 | Partial | An "Updated" label on each report whose status changed since the Resident last opened it, and the count on the My Reports tab; opening the report clears it; only Operator status changes count (D-142) | `lib/state/app_state.dart (isUpdated, markSeen)`, `lib/ui/screens/my_reports_screen.dart`, `lib/ui/screens/shell.dart` | `test/app_state_test.dart` (marker logic); Try-it step for the screen |
+| FR-36 | Partial | An "Updated" label with a bell icon on each report whose status changed since the Resident last opened it, and the count on the My Reports tab; a screen reader reads the tab as "My Reports, 2 updated" (the number says what it counts, NFR-A5); opening the report clears it; only Operator status changes count (D-142) | `lib/state/app_state.dart (isUpdated, markSeen)`, `lib/ui/screens/my_reports_screen.dart`, `lib/ui/screens/shell.dart` | `test/app_state_test.dart` (marker logic); `test/updated_marker_test.dart` (tab label read by a screen reader, icon on the marker); Try-it step for the screen |
 
 **Try it:** In the CRM, change the status of one of the Resident's reports; in the app, as that Resident, see "Updated" on the report and the count on the My Reports tab; open the report and the marker disappears.
 
 **Known gaps and deviations**
 
 - FR-36: the time a report was last opened is held in the running app only, not stored with the report, so it is lost when the app restarts and is not shared between devices. After a restart, reports outside the demo's starting data (including newly submitted ones) show "Updated" again.
-- The marker is text only, without the icon described for SCR-05, and screen readers read the tab as "My Reports, 2", which does not say that the number counts updated reports.
 - When the server cannot be reached, the markers are worked out from the last data received (see C-08).
 
 ## Open questions

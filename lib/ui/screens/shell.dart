@@ -141,6 +141,7 @@ class _RootShellState extends State<RootShell> {
             label: s.t('nav.mine'),
             selected: index == 2,
             badge: badge,
+            badgeLabel: s.t('nav.mineUpdated', {'n': badge}),
             onTap: () => _select(2),
           ),
           _NavItem(
@@ -162,6 +163,7 @@ class _NavItem extends StatelessWidget {
     required this.selected,
     required this.onTap,
     this.badge = 0,
+    this.badgeLabel,
   });
 
   final IconData icon;
@@ -170,13 +172,17 @@ class _NavItem extends StatelessWidget {
   final VoidCallback onTap;
   final int badge;
 
+  /// What a screen reader says when [badge] is above zero. It must say what
+  /// the number counts (NFR-A5), not just read it after the name.
+  final String? badgeLabel;
+
   @override
   Widget build(BuildContext context) {
     final color = selected ? Palette.blue : Palette.textSecondary;
     return Semantics(
       selected: selected,
       button: true,
-      label: badge > 0 ? '$label, $badge' : label,
+      label: badge > 0 ? (badgeLabel ?? '$label, $badge') : label,
       child: InkWell(
         onTap: onTap,
         child: ConstrainedBox(

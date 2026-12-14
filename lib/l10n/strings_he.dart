@@ -6,6 +6,7 @@ const Map<String, String> stringsHe = {
   'nav.city': 'דיווחי העיר',
   'nav.new': 'חדש',
   'nav.mine': 'הדיווחים שלי',
+  'nav.mineUpdated': 'הדיווחים שלי, עדכונים: {n}',
   'nav.settings': 'הגדרות',
   'nav.operator': 'דיווחים למפעיל',
   'common.signIn': 'כניסה',

@@ -202,13 +202,25 @@ class _UpdatedMarker extends StatelessWidget {
       gradient: Palette.primary,
       borderRadius: BorderRadius.circular(14),
     ),
-    child: Text(
-      AppScope.of(context).strings.t('mine.updated'),
-      style: const TextStyle(
-        color: Colors.white,
-        fontWeight: FontWeight.w700,
-        fontSize: 12.5,
-      ),
+    child: Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        // Decorative: the text beside it carries the meaning.
+        const Icon(
+          Icons.notifications_active_outlined,
+          color: Colors.white,
+          size: 14,
+        ),
+        const SizedBox(width: 4),
+        Text(
+          AppScope.of(context).strings.t('mine.updated'),
+          style: const TextStyle(
+            color: Colors.white,
+            fontWeight: FontWeight.w700,
+            fontSize: 12.5,
+          ),
+        ),
+      ],
     ),
   );
 }

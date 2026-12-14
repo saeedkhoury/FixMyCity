@@ -6,6 +6,7 @@ const Map<String, String> stringsEn = {
   'nav.city': 'City Reports',
   'nav.new': 'New',
   'nav.mine': 'My Reports',
+  'nav.mineUpdated': 'My Reports, {n} updated',
   'nav.settings': 'Settings',
   'nav.operator': 'Operator Reports',
   // Common

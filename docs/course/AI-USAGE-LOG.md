@@ -66,3 +66,7 @@ Claude Code found why a report/status did not sync (app not connected to the dem
 ## 2026-12-07 Settlement map, glass buttons and glass controls
 
 Claude Code added the per-settlement service area (developer-only, Tiberias for the MVP), the OpenStreetMap CRM map, Liquid Glass buttons and filter pills, fixed the photo-chooser overflow, and added drag-to-select glass controls (language switch, switches, draggable bottom-bar lens, card press). Styling follows Apple's published Liquid Glass conventions as approximated in Flutter; the apple-design skill's reference files were not available. Tests were written alongside; all were run by the team lead's session (159 passing).
+
+## 2026-12-14 Screen-reader label and icon for the Updated marker (C-10)
+
+Claude wrote this change and its tests (a new test file, written before the fix) for Fdl Abo Shaheen, who owns C-10: the My Reports tab is read as "My Reports, 2 updated" instead of "My Reports, 2", and the "Updated" marker gets a bell icon. Claude could not run Flutter, so the tests, `dart format` and `flutter analyze` are run by Fdl on his computer before the pull request. The Arabic and Hebrew wording of the new label is a draft and needs a native check by Fdl. Reviewed by Saeed in the pull request.

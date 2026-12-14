@@ -6,6 +6,7 @@ const Map<String, String> stringsAr = {
   'nav.city': 'بلاغات المدينة',
   'nav.new': 'جديد',
   'nav.mine': 'بلاغاتي',
+  'nav.mineUpdated': 'بلاغاتي، التحديثات: {n}',
   'nav.settings': 'الإعدادات',
   'nav.operator': 'بلاغات المشغّل',
   'common.signIn': 'تسجيل الدخول',
