@@ -66,3 +66,7 @@ Claude Code found why a report/status did not sync (app not connected to the dem
 ## 2026-12-07 Settlement map, glass buttons and glass controls
 
 Claude Code added the per-settlement service area (developer-only, Tiberias for the MVP), the OpenStreetMap CRM map, Liquid Glass buttons and filter pills, fixed the photo-chooser overflow, and added drag-to-select glass controls (language switch, switches, draggable bottom-bar lens, card press). Styling follows Apple's published Liquid Glass conventions as approximated in Flutter; the apple-design skill's reference files were not available. Tests were written alongside; all were run by the team lead's session (159 passing).
+
+## 2026-12-14 Message when camera or photo access is refused (C-04)
+
+Claude wrote this change and its tests (a new test file) for Fdl Abo Shaheen, who owns C-04: the app now tells the Resident when the device refused camera or photo library access and how to allow it, instead of the general "could not be added" message. The Arabic and Hebrew wording is a draft for Fdl to check. Claude could not run Flutter or a real device, so Fdl runs `dart format`, `flutter analyze` and the tests on his computer, and the message has not been tried on a real phone. Reviewed by Saeed in the pull request.
