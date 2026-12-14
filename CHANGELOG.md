@@ -7,6 +7,7 @@ Versioning will follow [Semantic Versioning](https://semver.org/) once releases 
 ## [Unreleased]
 
 ### Fixed
+- Layout bug sweep (2026-12-14): new `test/layout_sweep_test.dart` opens every resident, operator and CRM screen at small phones, large text (up to 1.6x), English, Hebrew and Arabic, and CRM windows from 820 to 1440 px, and fails on any overflow. It found and fixed: CRM sidebar overflow on short windows (now scrolls); CRM top bar overflow at about 1100 px (search field now shrinks); CRM dashboard overflow in Arabic and Duplicates page overflow; operator report card (priority badge) overflow on small phones; New Report add-photo tile and AI-suggestion card overflow with large text (tile content scales, buttons stack); Create Account data-notice title overflow; Home recent-report rows squeezed by the status column; primary buttons had no side padding so long Hebrew/Arabic labels touched the rounded ends. 206 tests pass, analyze and format clean.
 - Photo chooser (2026-12-07): the sample photos no longer overflow on iPhones (yellow-black "bottom overflowed" stripes); the sheet fits any screen and scrolls on short ones. The glass sheen no longer draws a box around the label of Material buttons (Save, Cancel).
 
 ### Added

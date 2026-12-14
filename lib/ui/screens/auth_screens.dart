@@ -248,9 +248,11 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                 children: [
                   const Icon(Icons.shield_outlined, color: Palette.blue),
                   const SizedBox(width: 8),
-                  Text(
-                    s.t('account.dataTitle'),
-                    style: const TextStyle(fontWeight: FontWeight.w700),
+                  Expanded(
+                    child: Text(
+                      s.t('account.dataTitle'),
+                      style: const TextStyle(fontWeight: FontWeight.w700),
+                    ),
                   ),
                 ],
               ),
