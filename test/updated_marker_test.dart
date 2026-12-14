@@ -22,17 +22,18 @@ Future<AppState> _launchSignedIn(
 }
 
 void main() {
-  testWidgets('the My Reports tab says what its number counts (FR-36, NFR-A5)', (
-    tester,
-  ) async {
-    final handle = tester.ensureSemantics();
-    final state = await _launchSignedIn(tester);
-    expect(state.updatedCount, 1);
-    // Not "My Reports, 1": the screen reader must say what the 1 is.
-    expect(find.bySemanticsLabel('My Reports, 1 updated'), findsOne);
-    expect(find.bySemanticsLabel('My Reports, 1'), findsNothing);
-    handle.dispose();
-  });
+  testWidgets(
+    'the My Reports tab says what its number counts (FR-36, NFR-A5)',
+    (tester) async {
+      final handle = tester.ensureSemantics();
+      final state = await _launchSignedIn(tester);
+      expect(state.updatedCount, 1);
+      // Not "My Reports, 1": the screen reader must say what the 1 is.
+      expect(find.bySemanticsLabel('My Reports, 1 updated'), findsOne);
+      expect(find.bySemanticsLabel('My Reports, 1'), findsNothing);
+      handle.dispose();
+    },
+  );
 
   testWidgets('with no updated report the tab is just "My Reports" (FR-36)', (
     tester,
