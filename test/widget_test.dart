@@ -136,6 +136,37 @@ void main() {
     }
   });
 
+  testWidgets('leaving New Report with unsent content asks first (AC-13.5)', (
+    tester,
+  ) async {
+    await _launch(tester);
+    await _tap(tester, find.text('New'));
+    await _signIn(tester, operator: false);
+
+    // An empty form can be left without a question.
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    expect(find.text('Leave without submitting?'), findsNothing);
+    expect(find.text('New Report'), findsNothing);
+
+    // With something typed, a warning appears and the Resident can stay.
+    await _tap(tester, find.text('New'));
+    await tester.enterText(find.byType(TextField).last, 'Broken pavement');
+    await tester.pump(); // let the form rebuild
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    expect(find.text('Leave without submitting?'), findsOne);
+    await _tap(tester, find.text('Stay'));
+    expect(find.text('Leave without submitting?'), findsNothing);
+    expect(find.text('New Report'), findsWidgets);
+
+    // Confirming leaves the form.
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    await _tap(tester, find.text('Leave'));
+    expect(find.text('New Report'), findsNothing);
+  });
+
   testWidgets('an Operator moves a report to In Review (FR-46)', (
     tester,
   ) async {
