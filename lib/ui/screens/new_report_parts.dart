@@ -232,7 +232,9 @@ class _SuggestionCard extends StatelessWidget {
                 ],
               ],
             ),
-          if (!accepted) ...[
+          // FR-26: once the Resident has chosen a category, the suggestion is
+          // only shown; it offers no button that would replace the choice.
+          if (!accepted && !manualChoice) ...[
             const SizedBox(height: 10),
             Row(
               children: [
@@ -242,15 +244,13 @@ class _SuggestionCard extends StatelessWidget {
                     onPressed: form.acceptSuggestion,
                   ),
                 ),
-                if (!manualChoice) ...[
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: SecondaryButton(
-                      label: s.t('new.chooseAnother'),
-                      onPressed: () => _chooseAnother(context),
-                    ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: SecondaryButton(
+                    label: s.t('new.chooseAnother'),
+                    onPressed: () => _chooseAnother(context),
                   ),
-                ],
+                ),
               ],
             ),
           ],

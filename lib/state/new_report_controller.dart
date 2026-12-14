@@ -129,9 +129,11 @@ class NewReportController extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// FR-26: the suggestion becomes the category only on Accept.
+  /// FR-26: the suggestion becomes the category only on Accept, and never
+  /// replaces a category the Resident has already chosen.
   void acceptSuggestion() {
     if (_suggestion == null) return;
+    if (_category != null && !_categoryFromAi) return;
     _category = _suggestion;
     _categoryFromAi = true;
     _clearError(DraftField.category);

@@ -66,3 +66,7 @@ Claude Code found why a report/status did not sync (app not connected to the dem
 ## 2026-12-07 Settlement map, glass buttons and glass controls
 
 Claude Code added the per-settlement service area (developer-only, Tiberias for the MVP), the OpenStreetMap CRM map, Liquid Glass buttons and filter pills, fixed the photo-chooser overflow, and added drag-to-select glass controls (language switch, switches, draggable bottom-bar lens, card press). Styling follows Apple's published Liquid Glass conventions as approximated in Flutter; the apple-design skill's reference files were not available. Tests were written alongside; all were run by the team lead's session (159 passing).
+
+## 2026-12-14 No Accept on a separately shown AI suggestion (C-24, FR-26)
+
+Claude wrote this change and its tests (a new test file) for Fdl Abo Shaheen, who owns C-24: when the Resident has already chosen a category, the AI suggestion is only shown and no longer offers an Accept button that would replace the choice. Claude could not run Flutter, so Fdl runs `dart format`, `flutter analyze` and the tests on his computer before the pull request. Reviewed by Saeed in the pull request.
