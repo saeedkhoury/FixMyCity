@@ -26,7 +26,8 @@ const Map<String, String> stringsEn = {
       'Could not reach the server. Nothing was changed; try again.',
   'new.unconfirmed': 'We could not confirm whether your report was submitted. Your entries are kept: press Submit to try again.',
   'new.leaveTitle': 'Leave without submitting?',
-  'new.leaveBody': 'Your entries are not saved. If you leave now, they will be lost.',
+  'new.leaveBody':
+      'Your entries are not saved. If you leave now, they will be lost.',
   'new.leaveStay': 'Stay',
   'new.leaveDiscard': 'Leave',
   'common.demo': 'Demo',
