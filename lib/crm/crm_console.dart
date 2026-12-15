@@ -8,6 +8,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import '../domain/models.dart';
+import '../l10n/strings.dart';
 import '../state/app_state.dart';
 import '../ui/theme.dart';
 import '../ui/widgets.dart';
@@ -279,82 +280,103 @@ class _Sidebar extends StatelessWidget {
     return Container(
       padding: const EdgeInsetsDirectional.fromSTEB(14, 20, 14, 14),
       decoration: const BoxDecoration(gradient: Palette.sidebar),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          const Center(child: AppLogo(size: 76)),
-          const SizedBox(height: 10),
-          const Center(
-            child: Text(
-              'FixMyCity',
-              style: TextStyle(
-                color: Colors.white,
-                fontWeight: FontWeight.w800,
-                fontSize: 24,
-              ),
+      // Scrolls on a short window instead of overflowing; the Spacer still
+      // pushes the status card to the bottom on a tall one.
+      child: LayoutBuilder(
+        builder: (context, box) => SingleChildScrollView(
+          child: ConstrainedBox(
+            constraints: BoxConstraints(minHeight: box.maxHeight),
+            child: IntrinsicHeight(
+              child: _sidebarColumn(s, live, item, newCount, groups),
             ),
           ),
-          Center(
-            child: Text(
-              s.t('crm.title'),
-              style: const TextStyle(color: Colors.white70),
-            ),
-          ),
-          const SizedBox(height: 22),
-          item(CrmPage.dashboard, Icons.home_outlined, null),
-          item(CrmPage.queue, Icons.layers_outlined, newCount),
-          item(CrmPage.map, Icons.map_outlined, null),
-          item(CrmPage.duplicates, Icons.link, groups),
-          item(CrmPage.analytics, Icons.bar_chart, null),
-          item(CrmPage.categories, Icons.grid_view, null),
-          item(CrmPage.users, Icons.people_outline, null),
-          item(CrmPage.settings, Icons.settings_outlined, null),
-          const Spacer(),
-          Container(
-            padding: const EdgeInsetsDirectional.all(12),
-            decoration: BoxDecoration(
-              color: Colors.white10,
-              borderRadius: BorderRadius.circular(16),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  s.t('crm.operations'),
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-                const Text(
-                  'FixMyCity CRM v1.0',
-                  style: TextStyle(color: Colors.white70, fontSize: 12),
-                ),
-                const SizedBox(height: 6),
-                Row(
-                  children: [
-                    Icon(
-                      Icons.circle,
-                      size: 10,
-                      color: live
-                          ? const Color(0xFF3DDC84)
-                          : const Color(0xFFFF6B6B),
-                    ),
-                    const SizedBox(width: 6),
-                    Flexible(
-                      child: Text(
-                        live ? s.t('crm.online') : s.t('crm.offlineShort'),
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(color: Colors.white),
-                      ),
-                    ),
-                  ],
-                ),
-              ],
-            ),
-          ),
-        ],
+        ),
       ),
+    );
+  }
+
+  Widget _sidebarColumn(
+    Strings s,
+    bool live,
+    Widget Function(CrmPage, IconData, int?) item,
+    int newCount,
+    int groups,
+  ) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        const Center(child: AppLogo(size: 76)),
+        const SizedBox(height: 10),
+        const Center(
+          child: Text(
+            'FixMyCity',
+            style: TextStyle(
+              color: Colors.white,
+              fontWeight: FontWeight.w800,
+              fontSize: 24,
+            ),
+          ),
+        ),
+        Center(
+          child: Text(
+            s.t('crm.title'),
+            style: const TextStyle(color: Colors.white70),
+          ),
+        ),
+        const SizedBox(height: 22),
+        item(CrmPage.dashboard, Icons.home_outlined, null),
+        item(CrmPage.queue, Icons.layers_outlined, newCount),
+        item(CrmPage.map, Icons.map_outlined, null),
+        item(CrmPage.duplicates, Icons.link, groups),
+        item(CrmPage.analytics, Icons.bar_chart, null),
+        item(CrmPage.categories, Icons.grid_view, null),
+        item(CrmPage.users, Icons.people_outline, null),
+        item(CrmPage.settings, Icons.settings_outlined, null),
+        const Spacer(),
+        Container(
+          padding: const EdgeInsetsDirectional.all(12),
+          decoration: BoxDecoration(
+            color: Colors.white10,
+            borderRadius: BorderRadius.circular(16),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                s.t('crm.operations'),
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+              const Text(
+                'FixMyCity CRM v1.0',
+                style: TextStyle(color: Colors.white70, fontSize: 12),
+              ),
+              const SizedBox(height: 6),
+              Row(
+                children: [
+                  Icon(
+                    Icons.circle,
+                    size: 10,
+                    color: live
+                        ? const Color(0xFF3DDC84)
+                        : const Color(0xFFFF6B6B),
+                  ),
+                  const SizedBox(width: 6),
+                  Flexible(
+                    child: Text(
+                      live ? s.t('crm.online') : s.t('crm.offlineShort'),
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(color: Colors.white),
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ],
     );
   }
 }

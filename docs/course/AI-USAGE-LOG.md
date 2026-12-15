@@ -67,6 +67,19 @@ Claude Code found why a report/status did not sync (app not connected to the dem
 
 Claude Code added the per-settlement service area (developer-only, Tiberias for the MVP), the OpenStreetMap CRM map, Liquid Glass buttons and filter pills, fixed the photo-chooser overflow, and added drag-to-select glass controls (language switch, switches, draggable bottom-bar lens, card press). Styling follows Apple's published Liquid Glass conventions as approximated in Flutter; the apple-design skill's reference files were not available. Tests were written alongside; all were run by the team lead's session (159 passing).
 
+## 2026-12-14 Leave warning on New Report (C-03)
+
+Claude (claude.ai, working with Fdl) wrote the leave warning for New Report (AC-13.5) from the gap named in the C-03 PRD: a controller getter, a `PopScope` with a confirmation dialog, strings in three languages, two unit tests, one widget test, and the matching document updates. Claude had no Flutter installed in its workspace, so it did not run the code; the tests, `flutter analyze` and `dart format` must be run by the student before committing, and the dialog checked by hand on the running app. The Arabic and Hebrew wording is a draft for a native speaker to check.
+
+## 2026-12-14 No Accept on a separately shown AI suggestion (C-24, FR-26)
+
+Claude wrote this change and its tests (a new test file) for Fdl Abo Shaheen, who owns C-24: when the Resident has already chosen a category, the AI suggestion is only shown and no longer offers an Accept button that would replace the choice. Claude could not run Flutter, so Fdl runs `dart format`, `flutter analyze` and the tests on his computer before the pull request. Reviewed by Saeed in the pull request.
+
+## 2026-12-14 Message when camera or photo access is refused (C-04)
+
+Claude wrote this change and its tests (a new test file) for Fdl Abo Shaheen, who owns C-04: the app now tells the Resident when the device refused camera or photo library access and how to allow it, instead of the general "could not be added" message. The Arabic and Hebrew wording is a draft for Fdl to check. Claude could not run Flutter or a real device, so Fdl runs `dart format`, `flutter analyze` and the tests on his computer, and the message has not been tried on a real phone. Reviewed by Saeed in the pull request.
+
 ## 2026-12-14 Screen-reader label and icon for the Updated marker (C-10)
 
 Claude wrote this change and its tests (a new test file, written before the fix) for Fdl Abo Shaheen, who owns C-10: the My Reports tab is read as "My Reports, 2 updated" instead of "My Reports, 2", and the "Updated" marker gets a bell icon. Claude could not run Flutter, so the tests, `dart format` and `flutter analyze` are run by Fdl on his computer before the pull request. The Arabic and Hebrew wording of the new label is a draft and needs a native check by Fdl. Reviewed by Saeed in the pull request.
+

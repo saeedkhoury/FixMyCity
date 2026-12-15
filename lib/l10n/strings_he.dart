@@ -25,6 +25,10 @@ const Map<String, String> stringsHe = {
   'common.offline': 'לא ניתן להגיע לשרת. שום דבר לא השתנה; נסו שוב.',
   'new.unconfirmed':
       'לא ניתן לאשר אם הדיווח נשלח. הפרטים נשמרו: הקישו שליחה כדי לנסות שוב.',
+  'new.leaveTitle': 'לצאת בלי לשלוח?',
+  'new.leaveBody': 'הפרטים שהזנתם לא נשמרו. אם תצאו עכשיו, הם יאבדו.',
+  'new.leaveStay': 'להישאר',
+  'new.leaveDiscard': 'יציאה',
   'common.demo': 'הדגמה',
   'cat.roadAndPotholes': 'כבישים ובורות',
   'cat.streetlights': 'תאורת רחוב',
@@ -114,6 +118,7 @@ const Map<String, String> stringsHe = {
   'new.camera': 'צילום תמונה',
   'new.library': 'בחירה מהגלריה',
   'new.photoFailed': 'לא ניתן להוסיף את התמונה. בחרו תמונה אחרת.',
+  'new.photoPermission': 'הגישה למצלמה או לתמונות כבויה. כדי להוסיף תמונה, אפשרו גישה בהגדרות המכשיר ונסו שוב.',
   'new.orSample': 'או השתמשו בתמונה לדוגמה:',
   'new.unclearPhoto': 'תמונה לא ברורה',
   'new.remove': 'הסרה',

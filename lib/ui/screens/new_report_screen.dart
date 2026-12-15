@@ -6,6 +6,7 @@ library;
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
 
 import '../../data/report_gateway.dart';
@@ -38,6 +39,9 @@ class _NewReportScreenState extends State<NewReportScreen> {
   final _description = TextEditingController();
   bool _locating = false;
   bool _submitting = false;
+
+  /// The Resident confirmed leaving with unsent content (AC-13.5).
+  bool _discard = false;
 
   /// The Resident already answered the duplicate question for this form.
   String? _duplicateAskedFor;
@@ -159,6 +163,32 @@ class _NewReportScreenState extends State<NewReportScreen> {
     return true;
   }
 
+  /// AC-13.5 (DP-06): leaving with unsent content says it will be lost and
+  /// lets the Resident stay.
+  Future<void> _confirmLeave() async {
+    final s = AppScope.read(context).strings;
+    final leave = await showDialog<bool>(
+      context: context,
+      builder: (dialog) => AlertDialog(
+        title: Text(s.t('new.leaveTitle')),
+        content: Text(s.t('new.leaveBody')),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialog, false),
+            child: Text(s.t('new.leaveStay')),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(dialog, true),
+            child: Text(s.t('new.leaveDiscard')),
+          ),
+        ],
+      ),
+    );
+    if (leave != true || !mounted) return;
+    setState(() => _discard = true);
+    Navigator.of(context).pop();
+  }
+
   Future<void> _submit() async {
     if (_submitting) return; // FR-19: a second press does nothing
     if (!_form.validate()) return;
@@ -193,22 +223,28 @@ class _NewReportScreenState extends State<NewReportScreen> {
     final s = AppScope.of(context).strings;
     return ListenableBuilder(
       listenable: _form,
-      builder: (context, _) => PageShell(
-        title: s.t('new.title'),
-        children: [
-          _photosSection(s),
-          _categorySection(s),
-          _locationSection(s),
-          _streetSection(s),
-          _descriptionSection(s),
-          const SizedBox(height: 8),
-          InfoBox(text: s.t('new.public'), icon: Icons.public),
-          PrimaryButton(
-            label: s.t('new.submit'),
-            icon: Icons.send,
-            onPressed: _submitting ? null : _submit,
-          ),
-        ],
+      builder: (context, _) => PopScope(
+        canPop: _discard || !_form.hasUnsentContent,
+        onPopInvokedWithResult: (didPop, _) {
+          if (!didPop) _confirmLeave();
+        },
+        child: PageShell(
+          title: s.t('new.title'),
+          children: [
+            _photosSection(s),
+            _categorySection(s),
+            _locationSection(s),
+            _streetSection(s),
+            _descriptionSection(s),
+            const SizedBox(height: 8),
+            InfoBox(text: s.t('new.public'), icon: Icons.public),
+            PrimaryButton(
+              label: s.t('new.submit'),
+              icon: Icons.send,
+              onPressed: _submitting ? null : _submit,
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -413,6 +449,20 @@ class _NewReportScreenState extends State<NewReportScreen> {
   }
 }
 
+/// The error codes `image_picker` reports when the device refused camera or
+/// photo library access.
+const Set<String> _permissionErrorCodes = {
+  'camera_access_denied',
+  'camera_access_restricted',
+  'photo_access_denied',
+  'photo_access_restricted',
+};
+
+/// FR-11, AC-08.1: true when [error] means access was refused, as opposed to
+/// a photo that could not be read or sent.
+bool isPhotoPermissionDenied(Object error) =>
+    error is PlatformException && _permissionErrorCodes.contains(error.code);
+
 const double _maxPhotoSide = 1600; // keeps uploads small (NFR-P7)
 const int _photoQuality = 80;
 
@@ -448,7 +498,12 @@ Future<ReportPhoto?> _pickAndUpload(
     if (context.mounted) showMessage(context, s.t('common.offline'));
   } on Exception catch (e) {
     debugPrint('Photo not added: $e');
-    if (context.mounted) showMessage(context, s.t('new.photoFailed'));
+    if (context.mounted) {
+      final key = isPhotoPermissionDenied(e)
+          ? 'new.photoPermission'
+          : 'new.photoFailed';
+      showMessage(context, s.t(key));
+    }
   }
   return null;
 }

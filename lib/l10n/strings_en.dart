@@ -26,6 +26,11 @@ const Map<String, String> stringsEn = {
   'common.offline':
       'Could not reach the server. Nothing was changed; try again.',
   'new.unconfirmed': 'We could not confirm whether your report was submitted. Your entries are kept: press Submit to try again.',
+  'new.leaveTitle': 'Leave without submitting?',
+  'new.leaveBody':
+      'Your entries are not saved. If you leave now, they will be lost.',
+  'new.leaveStay': 'Stay',
+  'new.leaveDiscard': 'Leave',
   'common.demo': 'Demo',
   // Categories (FR-13)
   'cat.roadAndPotholes': 'Road and potholes',
@@ -131,6 +136,7 @@ const Map<String, String> stringsEn = {
   'new.camera': 'Take a photo',
   'new.library': 'Choose from library',
   'new.photoFailed': 'This photo could not be added. Choose another photo.',
+  'new.photoPermission': 'Camera or photo access is turned off. To add a photo, allow access in your device settings and try again.',
   'new.orSample': 'Or use a sample photo:',
   'new.unclearPhoto': 'Unclear photo',
   'new.remove': 'Remove',

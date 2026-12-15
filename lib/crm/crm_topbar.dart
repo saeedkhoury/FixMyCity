@@ -62,6 +62,7 @@ class _CrmTopBarState extends State<CrmTopBar> {
               ),
             ),
           Expanded(
+            flex: 3,
             child: widget.reportOpen
                 ? _Breadcrumb(strings: s, nav: widget.nav)
                 : Column(
@@ -69,6 +70,8 @@ class _CrmTopBarState extends State<CrmTopBar> {
                     children: [
                       Text(
                         s.t('crm.page.${page.name}.title'),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
                           fontWeight: FontWeight.w800,
                           fontSize: 28,
@@ -77,16 +80,18 @@ class _CrmTopBarState extends State<CrmTopBar> {
                       ),
                       Text(
                         s.t('crm.page.${page.name}.sub'),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
                         style: const TextStyle(color: Palette.textSecondary),
                       ),
                     ],
                   ),
           ),
           if (showSearch)
-            ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 380),
-              child: SizedBox(
-                width: 380,
+            Flexible(
+              flex: 2,
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 380),
                 child: TextField(
                   controller: _search,
                   onSubmitted: widget.nav.search,
