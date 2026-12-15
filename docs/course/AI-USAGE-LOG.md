@@ -66,3 +66,7 @@ Claude Code found why a report/status did not sync (app not connected to the dem
 ## 2026-12-07 Settlement map, glass buttons and glass controls
 
 Claude Code added the per-settlement service area (developer-only, Tiberias for the MVP), the OpenStreetMap CRM map, Liquid Glass buttons and filter pills, fixed the photo-chooser overflow, and added drag-to-select glass controls (language switch, switches, draggable bottom-bar lens, card press). Styling follows Apple's published Liquid Glass conventions as approximated in Flutter; the apple-design skill's reference files were not available. Tests were written alongside; all were run by the team lead's session (159 passing).
+
+## 2026-12-14 Leave warning on New Report (C-03)
+
+Claude (claude.ai, working with Fdl) wrote the leave warning for New Report (AC-13.5) from the gap named in the C-03 PRD: a controller getter, a `PopScope` with a confirmation dialog, strings in three languages, two unit tests, one widget test, and the matching document updates. Claude had no Flutter installed in its workspace, so it did not run the code; the tests, `flutter analyze` and `dart format` must be run by the student before committing, and the dialog checked by hand on the running app. The Arabic and Hebrew wording is a draft for a native speaker to check.

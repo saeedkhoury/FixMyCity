@@ -136,6 +136,28 @@ void main() {
     expect(form.streetOrArea, 'Herzl Street');
   });
 
+  test('only real entries count as unsent content (AC-13.5)', () {
+    expect(form.hasUnsentContent, isFalse);
+    form.setDescription('   ');
+    form.setStreetOrArea('  ');
+    expect(form.hasUnsentContent, isFalse, reason: 'spaces are not content');
+    form.setDescription('Broken pavement');
+    expect(form.hasUnsentContent, isTrue);
+  });
+
+  test('a photo, a category or a location is unsent content (AC-13.5)', () {
+    form.addPhoto(_pothole);
+    expect(form.hasUnsentContent, isTrue);
+    form.removePhoto(0);
+    expect(form.hasUnsentContent, isFalse);
+    form.selectCategory(ReportCategory.sidewalks);
+    expect(form.hasUnsentContent, isTrue);
+
+    final other = NewReportController(ai: ai, aiAllowed: () => allowed);
+    other.setTypedLocation('Behind the school');
+    expect(other.hasUnsentContent, isTrue);
+  });
+
   test('an AI result after the form is closed is ignored', () async {
     form.addPhoto(_pothole);
     form.dispose();

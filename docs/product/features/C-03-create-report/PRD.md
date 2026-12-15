@@ -236,7 +236,6 @@ Built in the FixMyCity Flutter app (`lib/`, pull request #38). The MVP uses synt
 - FR-16: the description is trimmed of leading and trailing spaces when stored, and the length is counted in text units, so some emoji count as two characters.
 - FR-20 and AC-13.1: every failure to reach the server shows the same "could not confirm" message; there is no separate "not submitted" message and no Retry button (Submit is pressed again). The wait is 10 seconds, not the 15 seconds of NFR-R4, and the upload limits of NFR-R4 (30 and 120 seconds) are not built. Without the demo server the in-memory store cannot fail, so this path is shown only with the server.
 - AC-05.6: a refusal by the service shows the general message "You are not allowed to do this." instead of naming the problem.
-- AC-13.5 (DP-06): leaving New Report with unsent content gives no warning; the content is lost.
 
 ## Open questions
 
@@ -257,7 +256,7 @@ Built in the FixMyCity Flutter app (`lib/`, pull request #38). The MVP uses synt
 | A retry after a lost confirmation creates a second report | Medium | High | FR-19 and FR-20 (4): the same submission is sent again and recognised; tested by AC-13.2, AC-13.3, AC-13.7 |
 | The form says "not submitted" when the report was in fact stored | Medium | Medium | FR-20 (2) and (3) separate "not submitted" from "could not confirm"; AC-13.7 |
 | Large photos make submission slow on mobile networks | Medium | Medium | Planned: photos reduced to NFR-P7 before sending; NFR-P3 timed runs; upload limits of NFR-R4. Sprint 01: size reduction requested from the picker only; no timed runs or upload limits yet |
-| Residents lose a long form by leaving or closing the application | Medium | Low | Planned: warning before leaving (DP-06, AC-13.5), not built in Sprint 01 (see Known gaps); no offline drafts in this version (NFR-C4) |
+| Residents lose a long form by leaving or closing the application | Medium | Low | Warning before leaving (DP-06, AC-13.5), built after the first Sprint 01 review: leaving New Report with entries asks first and the Resident can stay; no offline drafts in this version (NFR-C4) |
 
 ## Traceability
 

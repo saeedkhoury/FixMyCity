@@ -63,6 +63,16 @@ class NewReportController extends ChangeNotifier {
   String? get duplicateOf => _duplicateOf;
   bool get canAddPhoto => _photos.length < maxPhotos;
 
+  /// AC-13.5 (DP-06): true when the form holds entries that were not
+  /// submitted, so leaving it needs a confirmation.
+  bool get hasUnsentContent =>
+      _photos.isNotEmpty ||
+      _category != null ||
+      _coordinates != null ||
+      hasText(_typedLocation) ||
+      hasText(_streetOrArea) ||
+      hasText(_description);
+
   /// FR-28: a second analysis only on request, only when no category is
   /// selected and the first gave none or the first photo has changed.
   bool get canRetryAi =>
