@@ -70,3 +70,7 @@ Claude Code added the per-settlement service area (developer-only, Tiberias for 
 ## 2026-12-14 Leave warning on New Report (C-03)
 
 Claude (claude.ai, working with Fdl) wrote the leave warning for New Report (AC-13.5) from the gap named in the C-03 PRD: a controller getter, a `PopScope` with a confirmation dialog, strings in three languages, two unit tests, one widget test, and the matching document updates. Claude had no Flutter installed in its workspace, so it did not run the code; the tests, `flutter analyze` and `dart format` must be run by the student before committing, and the dialog checked by hand on the running app. The Arabic and Hebrew wording is a draft for a native speaker to check.
+
+## 2026-12-14 No Accept on a separately shown AI suggestion (C-24, FR-26)
+
+Claude wrote this change and its tests (a new test file) for Fdl Abo Shaheen, who owns C-24: when the Resident has already chosen a category, the AI suggestion is only shown and no longer offers an Accept button that would replace the choice. Claude could not run Flutter, so Fdl runs `dart format`, `flutter analyze` and the tests on his computer before the pull request. Reviewed by Saeed in the pull request.
