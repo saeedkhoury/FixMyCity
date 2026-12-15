@@ -24,6 +24,10 @@ const Map<String, String> stringsHe = {
   'common.offline': 'לא ניתן להגיע לשרת. שום דבר לא השתנה; נסו שוב.',
   'new.unconfirmed':
       'לא ניתן לאשר אם הדיווח נשלח. הפרטים נשמרו: הקישו שליחה כדי לנסות שוב.',
+  'new.leaveTitle': 'לצאת בלי לשלוח?',
+  'new.leaveBody': 'הפרטים שהזנתם לא נשמרו. אם תצאו עכשיו, הם יאבדו.',
+  'new.leaveStay': 'להישאר',
+  'new.leaveDiscard': 'יציאה',
   'common.demo': 'הדגמה',
   'cat.roadAndPotholes': 'כבישים ובורות',
   'cat.streetlights': 'תאורת רחוב',
