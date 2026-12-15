@@ -135,6 +135,7 @@ const Map<String, String> stringsEn = {
   'new.camera': 'Take a photo',
   'new.library': 'Choose from library',
   'new.photoFailed': 'This photo could not be added. Choose another photo.',
+  'new.photoPermission': 'Camera or photo access is turned off. To add a photo, allow access in your device settings and try again.',
   'new.orSample': 'Or use a sample photo:',
   'new.unclearPhoto': 'Unclear photo',
   'new.remove': 'Remove',

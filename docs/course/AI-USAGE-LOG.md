@@ -74,3 +74,8 @@ Claude (claude.ai, working with Fdl) wrote the leave warning for New Report (AC-
 ## 2026-12-14 No Accept on a separately shown AI suggestion (C-24, FR-26)
 
 Claude wrote this change and its tests (a new test file) for Fdl Abo Shaheen, who owns C-24: when the Resident has already chosen a category, the AI suggestion is only shown and no longer offers an Accept button that would replace the choice. Claude could not run Flutter, so Fdl runs `dart format`, `flutter analyze` and the tests on his computer before the pull request. Reviewed by Saeed in the pull request.
+
+## 2026-12-14 Message when camera or photo access is refused (C-04)
+
+Claude wrote this change and its tests (a new test file) for Fdl Abo Shaheen, who owns C-04: the app now tells the Resident when the device refused camera or photo library access and how to allow it, instead of the general "could not be added" message. The Arabic and Hebrew wording is a draft for Fdl to check. Claude could not run Flutter or a real device, so Fdl runs `dart format`, `flutter analyze` and the tests on his computer, and the message has not been tried on a real phone. Reviewed by Saeed in the pull request.
+

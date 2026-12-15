@@ -118,6 +118,7 @@ const Map<String, String> stringsAr = {
   'new.camera': 'التقاط صورة',
   'new.library': 'اختيار من المعرض',
   'new.photoFailed': 'تعذّرت إضافة هذه الصورة. اختر صورة أخرى.',
+  'new.photoPermission': 'الوصول إلى الكاميرا أو الصور متوقف. لإضافة صورة، اسمح بالوصول من إعدادات الجهاز ثم حاول مرة أخرى.',
   'new.orSample': 'أو استخدم صورة نموذجية:',
   'new.unclearPhoto': 'صورة غير واضحة',
   'new.remove': 'حذف',

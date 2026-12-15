@@ -179,14 +179,14 @@ Built in the FixMyCity Flutter app (`lib/`, pull request #38). The MVP uses synt
 | Requirement | Status | What the app does | Code | Tests |
 |---|---|---|---|---|
 | FR-10 | Done | Take a photo or choose one from the library (with the demo server), or use a sample photo; each photo shows as a thumbnail and can be replaced or removed; at most three | `lib/ui/screens/new_report_screen.dart (image_picker)` | `test/new_report_controller_test.dart` |
-| FR-11 | Partial | If a source fails, the message "The photo could not be added" is shown; the Resident opens the photo choice again to use the other source | `lib/ui/screens/new_report_screen.dart` | Try-it step |
+| FR-11 | Partial | If the device refuses camera or photo access, the message "Camera or photo access is turned off. To add a photo, allow access in your device settings and try again." is shown (in English, Arabic and Hebrew); any other failure shows "The photo could not be added". The Resident opens the photo choice again to use the other source | `lib/ui/screens/new_report_screen.dart (isPhotoPermissionDenied)` | `test/photo_permission_test.dart` (recognising a refused permission, message in three languages); Try-it step |
 | FR-12 | Partial | The camera and library ask for a reduced photo; an unreadable photo is reported and earlier photos stay; the demo server removes embedded metadata from JPEG photos when they are stored | `lib/ui/screens/new_report_screen.dart`, `lib/server/demo_server.dart (stripJpegMetadata)` | `test/demo_server_test.dart` (JPEG metadata) |
 
 **Try it:** With the demo server (`tool/demo.sh`): New report → Add photo → Take photo / Choose from library / sample photo; tap a thumbnail to replace or remove it; with three photos no fourth is offered.
 
 **Known gaps and deviations**
 
-- FR-11 and AC-08.1, AC-08.2: the app cannot tell a refused permission from any other failure, so there is no message explaining how to allow camera or library access, and the photo choice closes after a failure. Without the demo server only the sample photos are offered.
+- FR-11 and AC-08.2: the photo choice closes after a failure, so the Resident opens it again to use the other source. Without the demo server only the sample photos are offered. A refused camera or library permission now gets its own message (AC-08.1); recognising it is covered by unit tests, but it has not been tried on a real device (OQ-23).
 - FR-12 and NFR-P7: the size limits are requested from the device picker only. The demo server accepts photos of up to 8 MB, does not check the 1,600-pixel limit, and stores PNG and WebP photos as received, so their metadata is kept and their readability is not checked (AC-05.6 for an oversized photo is not met).
 - NFR-S5: a stored photo is fetched by its random address without checking who asks (see C-29).
 - NFR-R4: a photo upload stops after 10 seconds; the 30-second and 120-second upload limits are not built.

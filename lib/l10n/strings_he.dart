@@ -117,6 +117,7 @@ const Map<String, String> stringsHe = {
   'new.camera': 'צילום תמונה',
   'new.library': 'בחירה מהגלריה',
   'new.photoFailed': 'לא ניתן להוסיף את התמונה. בחרו תמונה אחרת.',
+  'new.photoPermission': 'הגישה למצלמה או לתמונות כבויה. כדי להוסיף תמונה, אפשרו גישה בהגדרות המכשיר ונסו שוב.',
   'new.orSample': 'או השתמשו בתמונה לדוגמה:',
   'new.unclearPhoto': 'תמונה לא ברורה',
   'new.remove': 'הסרה',

@@ -6,6 +6,7 @@ library;
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
 
 import '../../data/report_gateway.dart';
@@ -448,6 +449,20 @@ class _NewReportScreenState extends State<NewReportScreen> {
   }
 }
 
+/// The error codes `image_picker` reports when the device refused camera or
+/// photo library access.
+const Set<String> _permissionErrorCodes = {
+  'camera_access_denied',
+  'camera_access_restricted',
+  'photo_access_denied',
+  'photo_access_restricted',
+};
+
+/// FR-11, AC-08.1: true when [error] means access was refused, as opposed to
+/// a photo that could not be read or sent.
+bool isPhotoPermissionDenied(Object error) =>
+    error is PlatformException && _permissionErrorCodes.contains(error.code);
+
 const double _maxPhotoSide = 1600; // keeps uploads small (NFR-P7)
 const int _photoQuality = 80;
 
@@ -483,7 +498,12 @@ Future<ReportPhoto?> _pickAndUpload(
     if (context.mounted) showMessage(context, s.t('common.offline'));
   } on Exception catch (e) {
     debugPrint('Photo not added: $e');
-    if (context.mounted) showMessage(context, s.t('new.photoFailed'));
+    if (context.mounted) {
+      final key = isPhotoPermissionDenied(e)
+          ? 'new.photoPermission'
+          : 'new.photoFailed';
+      showMessage(context, s.t(key));
+    }
   }
   return null;
 }
