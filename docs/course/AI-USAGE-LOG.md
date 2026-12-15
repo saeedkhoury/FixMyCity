@@ -79,3 +79,7 @@ Claude wrote this change and its tests (a new test file) for Fdl Abo Shaheen, wh
 
 Claude wrote this change and its tests (a new test file) for Fdl Abo Shaheen, who owns C-04: the app now tells the Resident when the device refused camera or photo library access and how to allow it, instead of the general "could not be added" message. The Arabic and Hebrew wording is a draft for Fdl to check. Claude could not run Flutter or a real device, so Fdl runs `dart format`, `flutter analyze` and the tests on his computer, and the message has not been tried on a real phone. Reviewed by Saeed in the pull request.
 
+## 2026-12-14 Screen-reader label and icon for the Updated marker (C-10)
+
+Claude wrote this change and its tests (a new test file, written before the fix) for Fdl Abo Shaheen, who owns C-10: the My Reports tab is read as "My Reports, 2 updated" instead of "My Reports, 2", and the "Updated" marker gets a bell icon. Claude could not run Flutter, so the tests, `dart format` and `flutter analyze` are run by Fdl on his computer before the pull request. The Arabic and Hebrew wording of the new label is a draft and needs a native check by Fdl. Reviewed by Saeed in the pull request.
+
