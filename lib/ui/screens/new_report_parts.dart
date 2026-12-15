@@ -37,28 +37,36 @@ class AddPhotoSlot extends StatelessWidget {
         child: CustomPaint(
           painter: _DashedBorder(),
           child: Center(
+            // The tile is a fixed square: with large text the content scales
+            // down to fit instead of overflowing.
             child: ExcludeSemantics(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Icon(
-                    showLabel ? Icons.photo_camera_outlined : Icons.add,
-                    color: Palette.blue,
-                  ),
-                  if (showLabel)
-                    Padding(
-                      padding: const EdgeInsetsDirectional.only(top: 4),
-                      child: Text(
-                        '+ $label',
-                        textAlign: TextAlign.center,
-                        style: const TextStyle(
-                          color: Palette.blue,
-                          fontWeight: FontWeight.w600,
-                          fontSize: 12.5,
-                        ),
+              child: Padding(
+                padding: const EdgeInsetsDirectional.all(4),
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(
+                        showLabel ? Icons.photo_camera_outlined : Icons.add,
+                        color: Palette.blue,
                       ),
-                    ),
-                ],
+                      if (showLabel)
+                        Padding(
+                          padding: const EdgeInsetsDirectional.only(top: 4),
+                          child: Text(
+                            '+ $label',
+                            textAlign: TextAlign.center,
+                            style: const TextStyle(
+                              color: Palette.blue,
+                              fontWeight: FontWeight.w600,
+                              fontSize: 12.5,
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
               ),
             ),
           ),
@@ -201,12 +209,14 @@ class _SuggestionCard extends StatelessWidget {
               children: [
                 const Icon(Icons.auto_awesome, size: 16, color: Palette.blue),
                 const SizedBox(width: 6),
-                Text(
-                  s.t('new.aiSuggestion'),
-                  style: const TextStyle(
-                    color: Palette.blue,
-                    fontWeight: FontWeight.w700,
-                    fontSize: 12.5,
+                Flexible(
+                  child: Text(
+                    s.t('new.aiSuggestion'),
+                    style: const TextStyle(
+                      color: Palette.blue,
+                      fontWeight: FontWeight.w700,
+                      fontSize: 12.5,
+                    ),
                   ),
                 ),
               ],
@@ -234,25 +244,45 @@ class _SuggestionCard extends StatelessWidget {
             ),
           if (!accepted) ...[
             const SizedBox(height: 10),
-            Row(
-              children: [
-                Expanded(
-                  child: PrimaryButton(
+            // Side by side normally; stacked when large text would squeeze
+            // the labels.
+            if (MediaQuery.textScalerOf(context).scale(1) > 1.25)
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  PrimaryButton(
                     label: s.t('new.accept'),
                     onPressed: form.acceptSuggestion,
                   ),
-                ),
-                if (!manualChoice) ...[
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: SecondaryButton(
+                  if (!manualChoice) ...[
+                    const SizedBox(height: 10),
+                    SecondaryButton(
                       label: s.t('new.chooseAnother'),
                       onPressed: () => _chooseAnother(context),
                     ),
-                  ),
+                  ],
                 ],
-              ],
-            ),
+              )
+            else
+              Row(
+                children: [
+                  Expanded(
+                    child: PrimaryButton(
+                      label: s.t('new.accept'),
+                      onPressed: form.acceptSuggestion,
+                    ),
+                  ),
+                  if (!manualChoice) ...[
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: SecondaryButton(
+                        label: s.t('new.chooseAnother'),
+                        onPressed: () => _chooseAnother(context),
+                      ),
+                    ),
+                  ],
+                ],
+              ),
           ],
           const SizedBox(height: 8),
           Text(
