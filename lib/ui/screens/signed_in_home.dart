@@ -438,66 +438,74 @@ class _RecentRow extends StatelessWidget {
           builder: (_) => ReportDetailScreen(reportId: report.id),
         ),
       ),
-      child: Row(
-        children: [
-          PhotoTile(photo: report.photos.first, size: 64),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  s.category(report.category),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: Theme.of(context).textTheme.titleMedium,
-                ),
-                Row(
-                  children: [
-                    const Icon(
-                      Icons.location_on_outlined,
-                      size: 15,
-                      color: Palette.textSecondary,
-                    ),
-                    const SizedBox(width: 3),
-                    Expanded(
-                      child: Text(
-                        userText(report.streetOrArea),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: Theme.of(context).textTheme.bodySmall,
+      child: LayoutBuilder(
+        builder: (context, box) => Row(
+          children: [
+            PhotoTile(photo: report.photos.first, size: 64),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    s.category(report.category),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
+                  Row(
+                    children: [
+                      const Icon(
+                        Icons.location_on_outlined,
+                        size: 15,
+                        color: Palette.textSecondary,
+                      ),
+                      const SizedBox(width: 3),
+                      Expanded(
+                        child: Text(
+                          userText(report.streetOrArea),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: Theme.of(context).textTheme.bodySmall,
+                        ),
+                      ),
+                    ],
+                  ),
+                  Text(
+                    '${reportLabel(report.id)} · ${s.date(report.submittedAt)}',
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(width: 8),
+            // The status column may take at most 40% of the row, so the text
+            // beside it always keeps room on a narrow phone.
+            ConstrainedBox(
+              constraints: BoxConstraints(maxWidth: box.maxWidth * 0.4),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  StatusChip(report.status),
+                  if (report.duplicateCount > 0) ...[
+                    const SizedBox(height: 6),
+                    Text(
+                      report.duplicateCount == 1
+                          ? s.t('dup.one')
+                          : s.t('dup.many', {'n': report.duplicateCount}),
+                      textAlign: TextAlign.end,
+                      style: const TextStyle(
+                        color: Palette.blue,
+                        fontWeight: FontWeight.w700,
+                        fontSize: 12.5,
                       ),
                     ),
                   ],
-                ),
-                Text(
-                  '${reportLabel(report.id)} · ${s.date(report.submittedAt)}',
-                  style: Theme.of(context).textTheme.bodySmall,
-                ),
-              ],
+                ],
+              ),
             ),
-          ),
-          const SizedBox(width: 8),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.end,
-            children: [
-              StatusChip(report.status),
-              if (report.duplicateCount > 0) ...[
-                const SizedBox(height: 6),
-                Text(
-                  report.duplicateCount == 1
-                      ? s.t('dup.one')
-                      : s.t('dup.many', {'n': report.duplicateCount}),
-                  style: const TextStyle(
-                    color: Palette.blue,
-                    fontWeight: FontWeight.w700,
-                    fontSize: 12.5,
-                  ),
-                ),
-              ],
-            ],
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
