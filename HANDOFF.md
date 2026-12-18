@@ -57,7 +57,7 @@ were merged earlier (PRs #3 to #37). Backend decided: Firebase (ADR-0001). Pro-b
    accepts reports only inside Tiberias (`lib/domain/service_area.dart`, areas defined in code only), so C-33 to C-35
    extend that. PRD v1.2 is not edited; record deviations as decisions.
 2. Demo scripts: `docs/process/DEMO-SCRIPT.md` (updated for the OpenStreetMap map) and the new
-   `docs/process/DEMO-SCRIPT-6MIN.md` are committed. The 6-minute script names "Saeed and Ghazal"; confirm the presenters' names.
+   `docs/process/DEMO-SCRIPT-6MIN.md` are committed. The 6-minute script is for Saeed and Fdl.
 3. Present the MVP in the course (run-sheet `docs/process/DEMO-SCRIPT.md`). Update the run-sheet first: the app
    changed after #39 to #43 (leave warning, permission message, Updated bell icon).
 3. Team decisions raised in the feature PRDs: the MVP duplicate flow versus FR-22 and FR-55 (C-12, C-22), the MVP
