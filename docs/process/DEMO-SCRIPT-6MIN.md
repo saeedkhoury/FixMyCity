@@ -1,10 +1,10 @@
-# FixMyCity — 6-minute presentation script (Saeed and Ghazal)
+# FixMyCity — 6-minute presentation script (Saeed and Fdl)
 
 Written for: the two team members presenting the MVP to Dr. Agbaria and the class.
 Everything runs on one laptop. The longer run-sheet with setup details and a
 troubleshooting table is [DEMO-SCRIPT.md](DEMO-SCRIPT.md).
 
-**Roles.** Ghazal drives the resident app (phone or left window). Saeed drives
+**Roles.** Fdl drives the resident app (phone or left window). Saeed drives
 the CRM (right window). Whoever is not clicking is talking.
 
 ## Before you go on (2 minutes)
@@ -29,7 +29,7 @@ the CRM (right window). Whoever is not clicking is talking.
 > a live console that ranks problems. The city is simulated for the course, so
 > nothing goes to a real authority. For the MVP we scoped it to Tiberias."
 
-### 0:40–2:10 · Ghazal — a resident reports
+### 0:40–2:10 · Fdl — a resident reports
 **Do:** sign in as Dana → **New** → pick a sample photo → accept the AI
 explanation → the AI suggests a category → add the location → **Submit**.
 
@@ -38,7 +38,7 @@ explanation → the AI suggests a category → add the location → **Submit**.
 > down there is a manual fallback. I add the location and submit. Three taps, and
 > the app works in Hebrew, Arabic and English, including right-to-left."
 
-### 2:10–3:00 · Ghazal — duplicates
+### 2:10–3:00 · Fdl — duplicates
 **Do:** submit a second report of the same problem (same category, same street)
 → the "Possible duplicate reports" screen → **Yes, it's the same issue**.
 
@@ -57,12 +57,12 @@ status to **In Review** with a note.
 > I see the photo, the history and the position on an OpenStreetMap map limited
 > to this operator's settlement. Now I move it to In Review with a note."
 
-**Ghazal, on the app:** show the status and note arriving.
+**Fdl, on the app:** show the status and note arriving.
 
 > "On the resident's side it shows up within seconds with an Updated badge. Same
 > data, two apps, live sync."
 
-### 4:30–5:20 · Ghazal — the polish
+### 4:30–5:20 · Fdl — the polish
 **Do:** open Settings. Drag the language lens from English to Hebrew (the layout
 flips). Drag the bottom-bar lens to another tab.
 
