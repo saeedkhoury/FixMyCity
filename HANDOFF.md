@@ -1,10 +1,11 @@
 # HANDOFF — FixMyCity
 
-Last updated: 2026-12-13 · Sprint 01 (deadline 15 December 2026, 23:59): 15 implemented features with one responsible student each, documented in their feature PRDs and in `docs/course/SPRINT-01-SUBMISSION.md`; the repository must be made public and Fdl needs his own code commits before submitting. · Feature PRDs for C-01 to C-32 and X-01 approved by Fdl and merged into `main`
-(PRs #3 to #36; reviewed by Codex and Claude to 100/100); one PDF per feature PRD in
-[PR #37](https://github.com/saeedkhoury/FixMyCity/pull/37) (awaiting Fdl). The MVP demo for the course presentation
-(resident app + municipal CRM; run-sheet `docs/process/DEMO-SCRIPT.md`) is committed on `feat/mvp-demo` and
-opened as a pull request for Fdl's review. Backend decided: Firebase (ADR-0001). Pro-build state:
+Last updated: 2026-12-16 · **Sprint 01 submitted on Moodle on 15 December 2026** as `FixMyCity-Sprint01-Moodle.zip`:
+15 feature PRD PDFs, numbered 01 to 08 for Fdl and 09 to 15 for Saeed, plus a text file with the project name, the team,
+the public repository link, run instructions and the responsibility table. The zip is kept outside the repository, on
+Saeed's Desktop. Everything is merged into `main`: the MVP (PR #38), Fdl's four gap fixes (#39, #41, #42, #43), the
+layout sweep (#40) and the rebuilt PDFs (#44). The repository is **public**. Feature PRDs for C-01 to C-32 and X-01
+were merged earlier (PRs #3 to #37). Backend decided: Firebase (ADR-0001). Pro-build state:
 [`BUILD-STATE.md`](BUILD-STATE.md).
 
 ## Project status (exact)
@@ -21,11 +22,12 @@ opened as a pull request for Fdl's review. Backend decided: Firebase (ADR-0001).
 | Decision register | Up to D-143 (2026-12-07): Firebase (D-135), feature PRDs (D-136), AC ownership (D-137), FR-07 owner (D-138), X-01 (D-139), Operator display name (D-140), language switch on Sign In and Settings (D-141), no marker for a Resident's own Withdraw (D-142), C-13 leads (D-143) |
 | Backend | **Firebase** — Authentication, Firestore, Storage, Cloud Functions (ADR-0001, D-135). Blaze plan needed; the team creates the project and billing. Nothing created or configured |
 | AI provider / libraries | **Undecided** for the product (PRD OQ-05 to OQ-07, OQ-16; address lookup EXT-10). The MVP demo uses a simulated AI and OpenStreetMap tiles in the CRM |
-| Application code (MVP demo) | Committed on `feat/mvp-demo` (2026-12-10), pull request open for Fdl's review: resident app and municipal CRM synced through a local demo server; 159 tests, `flutter analyze` clean; see `docs/mvp/MVP-DEMO.md` and `docs/mvp/TECHNICAL-HANDOFF.md`. Demo only: in-memory data, simulated sign-in and AI, the demo server trusts the caller's role, Android allows cleartext HTTP for the local server |
+| Sprint 01 (Khalid Zoabi) | **Submitted 2026-12-15** before 23:59, as a zip containing the 15 PDFs and the text sheet. Saeed should check that Moodle shows "Submitted for grading", not "Draft". Content is the same as `docs/course/SPRINT-01-SUBMISSION.md`. Grade: not yet received |
+| Application code (MVP demo) | Merged into `main` (PR #38, 2026-12-13), followed by #39 to #43 (2026-12-15). 218 tests, `flutter analyze` and `dart format` clean, CI green. Resident app and municipal CRM synced through a local demo server; see `docs/mvp/MVP-DEMO.md` and `docs/mvp/TECHNICAL-HANDOFF.md`. Demo only: in-memory data, simulated sign-in and AI, the demo server trusts the caller's role, Android allows cleartext HTTP for the local server |
 | MVP demo scope (2026-12-07) | Resident app + municipal CRM (8 pages) synced through `tool/demo_server.dart`; duplicate detection and link/unlink; resident can withdraw a Submitted report (FR-40); amber banner when the app is not connected to the server; 127 tests, analyze clean. **Not built (Should/Could):** FR-21 map pin, FR-53 category correction, FR-75 self account deletion, FR-76 residents' city map, FR-33/FR-73 AI description/priority; CRM map is schematic (no tiles); similarity % is a heuristic; dismissal of a duplicate suggestion is not persisted. Run: `dart run tool/demo_server.dart --port 8091`, open `/app/` and `/crm/` from that address |
 | Independent review (Codex, 2026-12-07) | Two fresh inspections of the final diff. Round 1 (8 findings) all fixed except the Sign-In language chip (rejected: language is Settings-only by decision). Round 2 (7 findings): fixed account mix-up during duplicate lookup, new-report tracking after a demo reset, button contrast (4.8:1), run-sheet wording. **Open, not fixed:** (a) PNG/WebP uploads keep EXIF (JPEG is stripped) — NFR-V1 gap; (b) a resident who joined another's report gets no "Updated" badge for the original's progress; (c) a display-name change is not retried if the server is unreachable; (d) several resident screens are not pixel-identical to the reference pictures. 129 tests |
 | Dependencies (MVP branch) | `flutter_localizations` (SDK), `cupertino_icons`, `http`, `image_picker`, `flutter_map`, `latlong2` |
-| Git / GitHub | Private repository `saeedkhoury/FixMyCity`; collaborators `saeedkhoury` (admin) and `Fdlaboshaheen` (write). No branch protection |
+| Git / GitHub | **Public** repository `saeedkhoury/FixMyCity` (since 2026-12-15, for Sprint 01); collaborators `saeedkhoury` (admin) and `Fdlaboshaheen` (write). No branch protection |
 | CI | `.github/workflows/flutter-ci.yml` runs on push and PR to `main`; coverage gate present but disabled |
 | ECC | `.claude/` and `.agents/` are local installs, git-ignored |
 
@@ -43,10 +45,21 @@ opened as a pull request for Fdl's review. Backend decided: Firebase (ADR-0001).
 
 ## Next steps
 
-0. Sprint 01 (by 15 December 2026, 23:59): the 15 feature PRDs, their PDFs, the README and the submission sheet were reviewed by Codex and Claude (100/100 each, 2026-12-13); each feature's stated gaps are optional code work for its responsible student. Make the repository public (Saeed, GitHub settings); Fdl commits code for his features; merge PR #38; submit on Moodle using `docs/course/SPRINT-01-SUBMISSION.md`. Team decision still open on C-12, C-21 and C-22 (not part of this submission).
-1. Fdl reviews the MVP pull request (`feat/mvp-demo`, [PR #38](https://github.com/saeedkhoury/FixMyCity/pull/38));
-   merge only after Fdl approves and Saeed agrees.
-2. Present the MVP in the course (run-sheet `docs/process/DEMO-SCRIPT.md`).
+0. Sprint 01 is **done** (submitted 2026-12-15). Confirm that Moodle shows "Submitted for grading", then wait for the grade and feedback.
+   The features' remaining stated gaps, listed in each Implementation section, are optional work for later sprints.
+1. **Fdl, start here (2026-12-16): operator admin, area scoping, partner areas.** Five documentation-only tasks are open
+   as GitHub issues [#45](https://github.com/saeedkhoury/FixMyCity/issues/45) (decisions D-144 onward and ADR-0002, do
+   first), [#46](https://github.com/saeedkhoury/FixMyCity/issues/46) (C-33 partner areas and coverage check),
+   [#47](https://github.com/saeedkhoury/FixMyCity/issues/47) (C-34 operator area scoping),
+   [#48](https://github.com/saeedkhoury/FixMyCity/issues/48) (C-35 admin web app) and
+   [#49](https://github.com/saeedkhoury/FixMyCity/issues/49) (cross-cutting docs). Pick the ones you want and assign
+   yourself. Saeed reviews Fdl's PRs for these. Note what already exists: the MVP gives each Operator one `areaId` and
+   accepts reports only inside Tiberias (`lib/domain/service_area.dart`, areas defined in code only), so C-33 to C-35
+   extend that. PRD v1.2 is not edited; record deviations as decisions.
+2. Demo scripts: `docs/process/DEMO-SCRIPT.md` (updated for the OpenStreetMap map) and the new
+   `docs/process/DEMO-SCRIPT-6MIN.md` are committed. The 6-minute script names "Saeed and Ghazal"; confirm the presenters' names.
+3. Present the MVP in the course (run-sheet `docs/process/DEMO-SCRIPT.md`). Update the run-sheet first: the app
+   changed after #39 to #43 (leave warning, permission message, Updated bell icon).
 3. Team decisions raised in the feature PRDs: the MVP duplicate flow versus FR-22 and FR-55 (C-12, C-22), the MVP
    automatic priority versus FR-54 (C-21), and the smaller open questions listed in each feature PRD.
 4. Write acceptance criteria for C-07, C-11, C-23, C-26, C-30, C-31 and C-32 when each is scheduled.

@@ -2,6 +2,7 @@
 
 Written for: the two team members presenting the MVP to the class and Dr. Agbaria.
 Target length 8–10 minutes. Everything runs on one laptop.
+For a 6-minute slot with two presenters use [DEMO-SCRIPT-6MIN.md](DEMO-SCRIPT-6MIN.md).
 
 ## Before you go on (5 minutes)
 
@@ -51,7 +52,7 @@ Open two browser windows side by side (or one on the projector, one on a phone):
    refresh. Try Reject without a reason: it is refused (FR-48).
 7. **Duplicate management (1 min).** CRM, Duplicate Reports: link and unlink a
    report; counts and priority change in the CRM and in the resident's app.
-8. **Other CRM pages (1 min).** Dashboard, City Map (self-drawn; it plots the coordinates the reports carry; "Use current location" in this demo writes fixed demo coordinates, not a real GPS reading),
+8. **Other CRM pages (1 min).** Dashboard, City Map (OpenStreetMap; it plots the coordinates the reports carry; "Use current location" in this demo writes fixed demo coordinates, not a real GPS reading),
    Analytics, Categories, Users & Operators, Settings.
 9. **Withdraw (30 s).** In the app open a report that is still Submitted, then
    Withdraw report and confirm. It stays in My Reports as Withdrawn and the CRM
@@ -62,7 +63,7 @@ Open two browser windows side by side (or one on the projector, one on a phone):
 
 - Backend is a demo server with in-memory data; Firebase and Supabase are undecided.
 - The AI is simulated (deterministic). Real AI keys must never ship inside the app.
-- The CRM map is drawn in the app (no map tiles). The similarity % is a documented heuristic.
+- The CRM map uses OpenStreetMap tiles (internet needed; public tile servers are for demo use only) and is limited to the operator's settlement (Tiberias for the MVP). The similarity % is a documented heuristic.
 - Not built (Should/Could in the PRD): pin-drag location (FR-21), operator category
   correction (FR-53), self-service account deletion (FR-75), residents' City Reports
   map (FR-76), AI description and priority (FR-33, FR-73).
