@@ -60,7 +60,7 @@ scripts**. We'll know we're right when **a new Operator can be added, given an a
 | C35-R8 | The area list shows each area's name, whether it is open or closed, and how many active Operators it has. An open area without an active Operator shows a warning. The same warning is shown before an action that would leave an open area without one. | Admin |
 | C35-R9 | A Platform Admin adds an area with a name in English, Arabic and Hebrew and a border file. The border is shown on a map before saving. A file is refused, with the reason, when it is not a readable border, holds more than one shape, has fewer than three points, crosses itself, or overlaps or touches the border of another area. A new area is closed until it is opened. | Admin |
 | C35-R10 | A Platform Admin can change an area's names and replace its border under the same checks. Existing reports keep their area. | Admin |
-| C35-R11 | An area can be opened only when at least one active Operator is assigned to it. A Platform Admin can close an area after confirming; it then accepts no new reports, and its Operators finish the existing ones. An area is never deleted. | Admin |
+| C35-R11 | An area can be opened only when at least one active Operator is assigned to it. A Platform Admin can close an area after confirming. The confirmation says how many unfinished reports will be rejected and that this cannot be undone. The area then accepts no new reports, and the service rejects its unfinished reports (C34-R11). An area is never deleted. | Admin |
 | C35-R12 | Every admin change is recorded with who made it, what changed, the previous and new values, and the date and time. The change and its record are saved together or not at all. Records cannot be changed or deleted by any user. They are deleted with the other demonstration data at the end of the course (DP-12). | Admin |
 | C35-R13 | If an Operator or an area has changed since it was opened, the save is refused and the current values are shown. | Admin |
 | C35-R14 | A Platform Admin can open a read-only list of the reports of every area, filter it by area, and open a report (C-34). No action that changes a report is offered. | Admin |
@@ -93,7 +93,7 @@ Type: H = happy path, E = error, X = edge case.
 | C35-AC10 | E | C35-R9 | a file that is not a border, or whose border crosses itself or overlaps another area | a Platform Admin uploads it | it is refused, the reason is named, and nothing is saved |
 | C35-AC11 | E | C35-R11 | an area has no active Operator | a Platform Admin opens it | it stays closed and a message says to assign an Operator first |
 | C35-AC12 | H | C35-R11 | a closed area has an active Operator | a Platform Admin opens it | Residents can submit reports there |
-| C35-AC13 | H | C35-R11 | an open area has unfinished reports | a Platform Admin closes it and confirms | new reports there are refused and its Operators can still finish the existing ones |
+| C35-AC13 | H | C35-R11 | an open area has 3 unfinished reports | a Platform Admin starts to close it and confirms | the confirmation says that 3 reports will be rejected; afterwards new reports there are refused and the 3 reports are Rejected (C34-AC17) |
 | C35-AC14 | H | C35-R10 | an area has reports | a Platform Admin replaces its border | existing reports keep their area and new reports use the new border |
 
 **Keep the admin app safe**
@@ -137,7 +137,7 @@ Type: H = happy path, E = error, X = edge case.
 | Create a report | No (asked to sign in) | Yes | No | No |
 | Add, change, turn off or on an Operator | No | No | No | Yes |
 | Assign areas to an Operator | No | No | No | Yes |
-| Add, change, open or close an area | No | No | No | Yes |
+| Add, change, open or close an area | No | No | No | Yes; closing rejects its unfinished reports |
 | Grant the Platform Admin role | No | No | No | No (by hand, outside every app) |
 | See a Resident's email address | No | Own | No | No |
 | Delete a report or a history entry | No | No | No | No |
@@ -169,6 +169,8 @@ Type: H = happy path, E = error, X = edge case.
 - The invitation email does not arrive: it can be sent again (C35-R5).
 - An Operator is added before their area is open: they see no reports yet, and the area can now be opened.
 - The new border no longer contains some existing reports: they keep their area.
+- Closing an area is interrupted: the area already counts as closed, and the service continues until no unfinished report is left.
+- More reports arrive between the confirmation and the closing: they are rejected too.
 - An administrator loses access to their account: the other one, or the script, restores it.
 - The email address belongs to a Resident: it is refused; the Operator uses another address.
 
@@ -177,7 +179,7 @@ Type: H = happy path, E = error, X = edge case.
 **In scope:** sign-in for the two administrators, managing Operators and areas, reading reports, and the record of changes.
 
 **Out of scope**
-- Changing reports in any way (D-147).
+- Changing reports in any way (D-147), except that closing an area rejects its unfinished reports (D-161).
 - Managing Residents or their accounts.
 - Drawing a border by hand (D-159).
 - A screen for the record of changes; it is inspected in the database.
@@ -211,6 +213,7 @@ These are not changed yet. They are updated once the decisions are approved. PRD
 | It takes too much time | High | Medium | Built after the Must features; the order above; the script as fallback |
 | An administrator account is stolen | Low | High | Two accounts, strong passwords, no change rights on reports, every admin change recorded |
 | A wrong border is uploaded | Medium | Medium | Checks and a map view before saving; the area starts closed |
+| An area is closed by mistake | Low | High | The confirmation names the number of reports and says that it cannot be undone; the closing is recorded |
 
 ## Demonstration notes
 
