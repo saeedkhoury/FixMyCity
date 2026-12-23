@@ -52,7 +52,7 @@ in the tests is refused and reveals nothing**.
 | ID | Requirement | Users |
 |---|---|---|
 | C34-R1 | Every stored report has exactly one area. It is set where the data is held, at submission, from the coverage check (C-33). An area sent by the application is never trusted. The report also records whether the area came from the position or from the Resident's choice. | Resident |
-| C34-R2 | A report keeps its area for its whole life. An edit of a Submitted report (FR-39) whose new location is in another area, or outside every open area, is refused with a message that says to withdraw the report and send a new one; the report keeps its previous values. An edit inside the same area works as FR-39 describes, also when the area has closed. | Resident |
+| C34-R2 | A report keeps its area for its whole life. An edit of a Submitted report (FR-39) whose new location is in another area, or outside every open area, is refused with a message that says to withdraw the report and send a new one; the report keeps its previous values. An edit inside the same area works as FR-39 describes. | Resident |
 | C34-R3 | An Operator can have one or several areas. An Operator can read and change a report only when its area is one of theirs. This applies to every item of the table "What the rule covers", and to any later feature that shows reports to Operators. | Operator |
 | C34-R4 | The rule is checked where the data is held on every request (FR-60). A refused request for another area's report gives the same answer as a request for a report that does not exist. | Operator |
 | C34-R5 | Duplicate links (FR-55), duplicate suggestions to Residents (FR-22) and AI duplicate proposals to Operators (FR-57) use only reports of the same area. | Both |
@@ -61,8 +61,8 @@ in the tests is refused and reveals nothing**.
 | C34-R8 | An Operator without areas can sign in and sees no reports, only a message that no area is assigned and to contact the team. No default area is used. | Operator |
 | C34-R9 | When an area is removed from an Operator, or their account is turned off, the change applies to their next request, also when they are signed in. An open report of that area closes with a message, and a change that was not saved is refused. | Operator |
 | C34-R10 | A report in the wrong area is rejected by its Operator with a reason (FR-48). It is not moved. The rejection screen offers the prepared reason "This place is in another municipality. Please send a new report and choose the correct municipality.", which the Operator can edit. | Operator |
-| C34-R11 | The Operators of a closed area keep their access and can finish its reports. A report whose area has no Operator stays Submitted until one is assigned. | Operator |
-| C34-R12 | A Platform Admin can read the reports of every area with the fields of FR-44, their photos and history. Every request by a Platform Admin to change a report is refused. | Admin |
+| C34-R11 | When an area is closed (C-35), each of its reports that is Submitted, In Review or In Progress becomes Rejected with the fixed reason "FixMyCity no longer serves this area, so this report was closed." The service makes the change: the history entry names FixMyCity, not a person, and the owner gets the "Updated" marker (FR-36). Finished reports do not change. The area's Operators can still read its reports. A report whose area is open but has no Operator stays Submitted until one is assigned. | Operator |
+| C34-R12 | A Platform Admin can read the reports of every area with the fields of FR-44, their photos and history. Every request by a Platform Admin to change a report is refused. Closing an area is not such a request: the service rejects the reports (C34-R11). | Admin |
 | C34-R13 | City Reports, as a list and as a map, stays the same for everyone: all areas, with the fields of FR-67 only. An Operator can hide or show (FR-70) only reports of their own areas. | All |
 
 ## User stories and acceptance criteria
@@ -102,7 +102,7 @@ Type: H = happy path, E = error, X = edge case.
 | C34-AC14 | X | C34-R8 | an Operator has no area | they sign in | the message that no area is assigned is shown, with no reports and no counts |
 | C34-AC15 | X | C34-R9 | an Operator has a Nazareth report open | Nazareth is removed from them and they save a status change | the change is refused, the report closes with a message, and the report is unchanged |
 | C34-AC16 | X | C34-R9 | an Operator is signed in | their account is turned off and they refresh the list | no report is returned |
-| C34-AC17 | X | C34-R11 | an area is closed and has a report In Progress | its Operator resolves the report | the change is saved |
+| C34-AC17 | X | C34-R11 | an area has one report in each of Submitted, In Review, In Progress and Resolved | the area is closed | the first three are Rejected with the fixed reason and a history entry that names FixMyCity; the Resolved report is unchanged; its Operator can still open all four |
 | C34-AC18 | X | C34-R11 | the only Operator of an area is turned off | a Resident submits a report there | it is stored as Submitted and is visible to an Operator as soon as one is assigned |
 
 **Keep one area for each report**
@@ -149,9 +149,11 @@ The Arabic and Hebrew texts are drafts; a native speaker must check them.
 | Report no longer available | You can no longer open this report. | لم يعد بإمكانك فتح هذا البلاغ. | אין לך עוד גישה לדיווח הזה. |
 | Edit into another area | This place is in another area. Withdraw this report and send a new one. | هذا المكان يقع في منطقة أخرى. اسحب هذا البلاغ وأرسل بلاغًا جديدًا. | המקום הזה נמצא באזור אחר. יש לבטל את הדיווח ולשלוח דיווח חדש. |
 | Prepared rejection reason | This place is in another municipality. Please send a new report and choose the correct municipality. | هذا المكان يتبع بلدية أخرى. يرجى إرسال بلاغ جديد واختيار البلدية الصحيحة. | המקום הזה שייך לרשות מקומית אחרת. יש לשלוח דיווח חדש ולבחור את הרשות הנכונה. |
+| Reason when an area closes | FixMyCity no longer serves this area, so this report was closed. | لم يعد FixMyCity يخدم هذه المنطقة، لذلك أُغلق هذا البلاغ. | FixMyCity כבר לא פעיל באזור הזה, ולכן הדיווח נסגר. |
 
 The prepared reason is stored as the Operator saves it, in the Operator's language, and is not
-translated afterwards (FR-63). Messages are announced by a screen reader and meet a contrast of 4.5:1.
+translated afterwards (FR-63). The reason when an area closes is a fixed text of the application, so it is
+shown in the reader's language. Messages are announced by a screen reader and meet a contrast of 4.5:1.
 
 ## Data touched
 
@@ -170,6 +172,8 @@ translated afterwards (FR-63). Messages are announced by a screen reader and mee
 
 - The Operator has several areas and one is removed: the others keep working.
 - A border is replaced later: existing reports keep their area; only new reports use the new border.
+- An Operator saves a status change while the area closes: the change that arrives second is refused (FR-50). No unfinished report is left in a closed area.
+- A closed area is opened again: its rejected reports stay Rejected (FR-49), and their owners can send new reports.
 - A report without an area cannot be created. Demonstration data is given an area when it is loaded.
 - C-09 (withdraw) is a Should feature. Until it is built, the message for an edit into another area cannot appear, because editing is part of the same feature.
 - A Resident's status notifications (C-11, Could) concern their own reports only and are not affected.
@@ -195,11 +199,13 @@ These are not changed yet. They are updated once the decisions are approved. PRD
 | C-12, C-22, C-26 Duplicates | Only within one area |
 | C-13 City Reports | Hide and show only in the Operator's areas |
 | C-19 Rejection | The prepared reason for a wrong area |
+| C-18 Status updates | Closing an area moves unfinished reports to Rejected, also from Submitted |
+| C-08 My Reports | The "Updated" marker and the fixed reason when an area closes |
 | C-27 AI priority | Visible to the area's Operators |
-| C-29 History and authorisation | The area check and its tests |
+| C-29 History and authorisation | The area check and its tests; history entries made by the service |
 | C-01 Accounts (FR-71) | The notice names administrators |
 
-**Deviations from PRD v1.2:** Section 4 (Operator row and permission matrix), FR-43, FR-44, FR-52, FR-55, FR-56 and AC-15.1 ("all reports"); FR-39 (no edit into another area); FR-22 (same area only); FR-71 and NFR-S5 (administrators can read). The register lists them under D-144 to D-161.
+**Deviations from PRD v1.2:** Section 4 (Operator row and permission matrix), FR-43, FR-44, FR-52, FR-55, FR-56 and AC-15.1 ("all reports"); FR-39 (no edit into another area); FR-46 and FR-58 (closing an area rejects unfinished reports, and the history names the service); FR-22 (same area only); FR-71 and NFR-S5 (administrators can read). The register lists them under D-144 to D-161.
 
 ## Dependencies
 
