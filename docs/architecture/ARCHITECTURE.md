@@ -77,7 +77,7 @@ built. It becomes a decision when both team members agree.
 | Guest | City Reports fields only | No | No |
 | Resident | Own reports; City Reports fields of others | Own, as FR-39 and FR-40 allow | No |
 | Operator | Reports of the assigned areas | Reports of the assigned areas, as FR-46 to FR-55 allow | No |
-| Platform Admin | All reports | No | Yes |
+| Platform Admin | All reports | No (closing an area makes the service reject its unfinished reports, D-161) | Yes |
 
 **How the rule is enforced**
 

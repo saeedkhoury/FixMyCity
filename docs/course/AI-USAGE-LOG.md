@@ -96,3 +96,7 @@ Claude Code explained issues #45 to #49 to Fdl Abo Shaheen and asked the three o
 ## 2026-12-23 Feature documents C-33 to C-35 and shared documents (issues #46 to #49)
 
 Claude Code wrote the feature PRDs and specifications C-33, C-34 and C-35 from the decisions Fdl made (D-144 to D-161), and updated the architecture, design, X-01, demo-script, index and status documents. The PRD and specification of each feature were generated from one source, so their requirements and criteria are identical. The Arabic and Hebrew interface texts are drafts by Claude and need a native check. No Codex review was done, no application code changed, and nothing was tested in an app.
+
+## 2026-12-23 D-161 changed: closing an area rejects its unfinished reports
+
+Fdl Abo Shaheen changed D-161, which Claude Code had drafted without discussion. Claude offered four options, and Fdl chose that closing an area rejects its unfinished reports. Claude then updated the register, ADR-0002, C-34, C-35 and the architecture document. It added details that Fdl did not choose one by one: the service is named in the history, the fixed reason text (Arabic and Hebrew drafts need a native check), the number shown before confirming, and that the reports stay Rejected if the area opens again. D-161 stays PROPOSED until Saeed agrees. No application code changed.
