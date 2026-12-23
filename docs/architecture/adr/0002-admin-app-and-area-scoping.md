@@ -2,7 +2,7 @@
 
 - **Status:** Proposed (drafted 2026-12-23; becomes Accepted when both team members agree)
 - **Decided by:** Fdl Abo Shaheen answered the open questions on 2026-12-23; Saeed Khoury's agreement
-  is pending. D-161 has not been discussed yet.
+  is pending.
 - **Register entries:** D-144 to D-161 in `docs/product/DECISION-REGISTER.md`
 - **Builds on:** [ADR-0001](0001-backend-firebase.md) (Firebase)
 - **Features:** C-33 (served areas and coverage check), C-34 (Operator area scoping), C-35 (admin
@@ -41,6 +41,10 @@ What the MVP demo does today:
 - An area is closed, not deleted, so its existing reports keep a valid `areaId` (D-161). It can be
   opened only while an active Operator is assigned to it (D-154).
 - A report keeps its `areaId` for its whole life: an edit into another area is refused (D-157).
+- Closing an area rejects its unfinished reports (D-161). A Cloud Function first marks the area as
+  closed, so no new report can enter, and then rejects each unfinished report together with its
+  history entry. If it is interrupted, it runs again until no unfinished report is left. The history
+  names the service as the actor.
 
 ### Roles
 
@@ -76,7 +80,7 @@ The report identifier still comes from the client, so a retry does not create a 
 - Duplicate links and Operator duplicate suggestions stay inside one area. Counts use only
   permitted reports. Notifications to Operators, if ever built, follow the same rule.
 - A Platform Admin may read reports, history and photos of every area, and may write none of them
-  (D-147).
+  (D-147). Closing an area changes reports only through the Cloud Function above.
 - The check on `areaIds` in a query across several areas must be proven to work with the rules, or the
   app sends one query for each area.
 - These rules are proven with Firebase Local Emulator Suite tests in which Operator A tries to read,
@@ -97,7 +101,7 @@ and the web app is left out of the demonstration.
   release; the admin app reuses existing code.
 - **Negative:** three features of extra work, on top of Must features not yet built on Firebase;
   one extra document read when rules check an Operator; someone must draw the borders; an area
-  chosen by hand can be wrong.
+  chosen by hand can be wrong; closing an area by mistake rejects reports that cannot be reopened.
 - **To change when built:** the fallback to Tiberias must go (D-151), the box becomes a border, and
   one `areaId` per Operator becomes a list.
 - **Not changed:** PRD v1.2; the register lists the deviations. No package, Firebase project or
@@ -123,6 +127,8 @@ and the web app is left out of the demonstration.
 - **A margin around each border:** kinder to a wrong position, but two neighbours could claim one place.
 - **Moving a report to another area:** kinder to the Resident, but a new feature; the Operator rejects
   it with a reason instead (D-156).
+- **Operators finish the reports of a closed area:** kinder to Residents, but the area is not really
+  closed until the last report is finished (D-161).
 - **Drawing borders in the admin app:** easier for the administrator, more to build than a file upload.
 - **Accept reports outside every area:** rejected; nobody would handle them.
 - **No admin app, only scripts:** the least work; kept as the fallback for the demonstration.

@@ -57,7 +57,7 @@ were merged earlier (PRs #3 to #37). Backend decided: Firebase (ADR-0001). Pro-b
    accepts reports only inside Tiberias (`lib/domain/service_area.dart`, areas defined in code only), so C-33 to C-35
    extend that. PRD v1.2 is not edited; record deviations as decisions.
    **2026-12-23:** issue #45 is drafted: D-144 to D-161 (all PROPOSED) and ADR-0002 (Proposed). Fdl answered every open
-   question; Saeed has to agree before anything becomes VERIFIED. D-161 (closing an area) has not been discussed yet. PRD
+   question; Saeed has to agree before anything becomes VERIFIED. D-161: closing an area rejects its unfinished reports. PRD
    7.5 lists an Administrator role and a separate web dashboard as "Won't"; the register records this deviation.
 2. Demo scripts: `docs/process/DEMO-SCRIPT.md` (updated for the OpenStreetMap map) and the new
    `docs/process/DEMO-SCRIPT-6MIN.md` are committed. The 6-minute script is for Saeed and Fdl.
