@@ -28,6 +28,29 @@ Glass app bar, glass bottom navigation, glass sheet/modal, glass card, primary/s
 buttons, status chip, AI-suggestion banner ("AI Suggestion" label, no confidence value — PRD FR-25), photo capture tile,
 location picker, empty/error/loading states, timeline.
 
+### Location check states (C-33, proposed)
+
+Shown on New Report next to the location, and on Set Location. The texts are in
+[C-33](../../specs/C-33-partner-areas-coverage/spec.md).
+
+| State | Look | Also |
+|---|---|---|
+| Checking | Small progress indicator and text | Other fields stay usable |
+| Served | Check icon and the area's name | — |
+| Not available | Warning icon, message and the action "See available places" | Opaque surface, not glass, because it is text the user must read |
+| Municipality missing | Error icon and message under the field | Same look as other missing fields |
+| Not checked | Connection icon, message and Retry | Not styled as a refusal: the place may be served |
+
+- **Submit** stays enabled. Pressing it moves to the location and names the problem, as for any other
+  missing field.
+- **Motion:** the message fades in and the content below moves once, at most 250 ms. No shaking. With
+  Reduce Motion it appears at once.
+- **Reduce Transparency:** no change, because the surface is already opaque.
+- **Colour:** text at least 4.5:1, icon at least 3:1. The icon and the text carry the meaning.
+- **Screen reader:** the message is announced when it appears; the focus does not move until Submit
+  is pressed.
+- **RTL:** icon at the start edge and text aligned to the start. Maps and borders are not mirrored.
+
 ## 4. Motion
 - Meaningful, short, spring-based; shared-element transitions for photo → detail.
 - Interruptible (gestures can cancel mid-animation).

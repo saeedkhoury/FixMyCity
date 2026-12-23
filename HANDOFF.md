@@ -59,6 +59,10 @@ were merged earlier (PRs #3 to #37). Backend decided: Firebase (ADR-0001). Pro-b
    **2026-12-23:** issue #45 is drafted: D-144 to D-161 (all PROPOSED) and ADR-0002 (Proposed). Fdl answered every open
    question; Saeed has to agree before anything becomes VERIFIED. D-161: closing an area rejects its unfinished reports. PRD
    7.5 lists an Administrator role and a separate web dashboard as "Won't"; the register records this deviation.
+   Issues #46 to #49 are written too, each on its own branch: C-33 (`docs/feature-C-33-partner-areas-coverage`), C-34
+   (`docs/feature-C-34-operator-area-scoping`), C-35 (`docs/feature-C-35-admin-web-app`) and the shared documents
+   (`docs/areas-cross-cutting`). Merge #45 first and #49 last. After approval: update the older documents that C-33 to
+   C-35 list, rebuild the X-01 PDF, make PDFs for C-33 to C-35, and have a native speaker check the Arabic and Hebrew.
 2. Demo scripts: `docs/process/DEMO-SCRIPT.md` (updated for the OpenStreetMap map) and the new
    `docs/process/DEMO-SCRIPT-6MIN.md` are committed. The 6-minute script is for Saeed and Fdl.
 3. Present the MVP in the course (run-sheet `docs/process/DEMO-SCRIPT.md`). Update the run-sheet first: the app

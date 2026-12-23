@@ -15,7 +15,7 @@ import sys
 from pathlib import Path
 
 from owners import (
-    AC_OVERRIDE, CROSS_CUTTING, CROSS_CUTTING_NAME, FR_OWNER_OVERRIDE, SLUG, STORY_OWNER,
+    AC_OVERRIDE, ADDED_FEATURES, CROSS_CUTTING, CROSS_CUTTING_NAME, FR_OWNER_OVERRIDE, SLUG, STORY_OWNER,
 )
 from prd_parse import Prd, parse_prd
 
@@ -207,6 +207,13 @@ def render_index(prd: Prd) -> str:
                      f"| `{c}-{SLUG[c]}` |")
     lines += ["", f"Totals: {len(owners)} functional requirements and {len(ac_owner)} acceptance "
               "criteria, each owned once.", "",
+              "## Features added after PRD v1.2", "",
+              "New scope from D-144 to D-161, which stay PROPOSED until both team members agree. These",
+              "features own no requirement of PRD v1.2; their documents have their own numbering.", "",
+              "| ID | Feature | Priority | Folder |", "|---|---|---|---|"]
+    lines += [f"| {c} | {name} | {priority} | `{c}-{slug}` |"
+              for c, (name, priority, slug) in ADDED_FEATURES.items()]
+    lines += ["",
               "## Acceptance-criterion ownership by user story", "",
               "| Story | Priority | Criteria and owner |", "|---|---|---|"]
     for story in prd.stories.values():

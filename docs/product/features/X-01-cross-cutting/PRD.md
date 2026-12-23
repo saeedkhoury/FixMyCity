@@ -234,6 +234,16 @@ PRD Section 13): NFR-R2: AC-16.5 (C-29); NFR-R3: AC-13.2, AC-13.3 (C-03); NFR-C1
   NFR-C1 and NFR-C2 still hold (NFR-C3).
 - A check that needs a physical device that is not available is listed as not verified (OQ-23).
 
+## Additions after PRD v1.2 (proposed)
+
+This requirement comes from D-147 and D-148, not from PRD v1.2, so it has its own number. It applies
+once C-34 is built and both team members have approved the decisions. It extends NFR-S1. NFR-S5 then
+reads: a photo is served only to its owner, the Operators of its area and Platform Admins.
+
+| ID | Requirement | How it is verified | Status |
+|---|---|---|---|
+| X01-N1 | Area isolation: 100% of requests by an Operator to read, count, link or change a report outside their areas, and of requests by a Platform Admin to change any report, are refused where the data is held. A refusal does not reveal that the report exists | Automated authorisation tests with two Operators of different areas and one Platform Admin, which send the requests directly (C-34) | Proposed |
+
 ## Scope
 
 **In scope:** all 59 non-functional requirements of PRD Section 13 and US-24.

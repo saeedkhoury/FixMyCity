@@ -87,6 +87,8 @@ quick. If you run long, cut the 4:30 polish section first.
   the user confirms, with a manual fallback.
 - **"Why only Tiberias?"** MVP scope. The area is set by the developer per
   operator account; government staff cannot edit it.
+- **"Can you add another city?"** Not yet. Areas with their own Operators and an admin web app are
+  planned for after the main app (C-33 to C-35).
 - **"What is not built?"** Pin-drag location, operator category correction,
   account self-deletion, a resident-facing map (see DEMO-SCRIPT.md for the full
   list).

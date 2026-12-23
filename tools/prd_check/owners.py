@@ -45,3 +45,11 @@ SLUG: dict[str, str] = {
     "C-29": "history-authorisation", "C-30": "offline-drafts", "C-31": "city-reports-map",
     "C-32": "liquid-glass", "X-01": "cross-cutting",
 }
+
+# Features added after PRD v1.2 (D-144 to D-161): name, priority, folder slug. PRD v1.2 does not know
+# them, so they own no FR and no AC of the PRD; their own numbering is in their documents.
+ADDED_FEATURES: dict[str, tuple[str, str, str]] = {
+    "C-33": ("Served areas and coverage check", "Should", "partner-areas-coverage"),
+    "C-34": ("Operator area scoping", "Should", "operator-area-scoping"),
+    "C-35": ("Admin web app", "Should", "admin-web-app"),
+}

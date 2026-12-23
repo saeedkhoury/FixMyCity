@@ -60,6 +60,39 @@ Keep `ReportRepository`, `ImageStorage`, and `AuthService` interfaces with in-me
 and domain tests run without Firebase; Firebase adapters are tested against the Firebase Local
 Emulator Suite.
 
+### Areas and roles — *Proposed (2026-12-23)*
+
+Recorded in [ADR-0002](adr/0002-admin-app-and-area-scoping.md) and D-144 to D-161. Nothing here is
+built. It becomes a decision when both team members agree.
+
+| Data | New fields | Written by |
+|---|---|---|
+| Area | names in three languages, border, open or closed | Cloud Function, for a Platform Admin |
+| Operator account | assigned areas, on or off | Cloud Function, for a Platform Admin |
+| Report | its area (never changes), and whether it came from the position or the Resident's choice | Cloud Function, at submission |
+| Admin record | who, what, previous and new values, when | Cloud Function, together with the change |
+
+| Role | Reports: read | Reports: change | Operators and areas |
+|---|---|---|---|
+| Guest | City Reports fields only | No | No |
+| Resident | Own reports; City Reports fields of others | Own, as FR-39 and FR-40 allow | No |
+| Operator | Reports of the assigned areas | Reports of the assigned areas, as FR-46 to FR-55 allow | No |
+| Platform Admin | All reports | No | Yes |
+
+**How the rule is enforced**
+
+- Security rules read the Operator's own account on each request, so removing an area or turning the
+  account off applies at once.
+- Rules refuse a query that could return a report of another area. Each query asks for the assigned
+  areas itself.
+- Clients cannot create reports directly: a Cloud Function checks the place and sets the area.
+- History and photos follow the rule of their report.
+- Emulator tests with two Operators of different areas prove that lists, counts, photos, links and
+  updates do not cross areas ([C-34](../../specs/C-34-operator-area-scoping/spec.md)).
+
+The admin web app is a third entry point in this repository and is built separately from the
+resident app and the Operator console ([C-35](../../specs/C-35-admin-web-app/spec.md)).
+
 ## 5. AI boundary
 
 ```
@@ -109,3 +142,4 @@ geolocator/permission handling, `mocktail`, `integration_test`. Add one at a tim
 | — | State management | Open |
 | — | AI provider/model | Open |
 | 2026-12-07 | CRM map: `flutter_map` + `latlong2` with OpenStreetMap tiles (free, no key or billing). Operator areas are defined in code only (`service_area.dart`). MVP serves Tiberias only. Public OSM tile servers are for demo/small use; a roll-out needs a paid or self-hosted tile source (`MAP_TILES` define). Google Maps not used (needs billing and a key). | Decided (Saeed) |
+| 2026-12-23 | Areas with borders, Operators limited to their areas, Platform Admin role, admin web app in this repository ([ADR-0002](adr/0002-admin-app-and-area-scoping.md)). It would replace the code-only areas of 2026-12-07 when built | Proposed |

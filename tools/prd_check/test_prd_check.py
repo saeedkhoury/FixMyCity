@@ -132,6 +132,12 @@ class IndexTest(unittest.TestCase):
         actual = (ROOT / prd_check.INDEX_PATH).read_text(encoding="utf-8")
         self.assertEqual(actual, expected)
 
+    def test_features_added_after_the_prd_are_listed_without_changing_the_totals(self):
+        index = prd_check.render_index(parse_prd(PRD))
+        for feature in ("C-33", "C-34", "C-35"):
+            self.assertIn(f"| {feature} |", index)
+        self.assertIn("76 functional requirements and 168 acceptance criteria", index)
+
 
 if __name__ == "__main__":
     unittest.main()

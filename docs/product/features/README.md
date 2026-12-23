@@ -69,6 +69,17 @@ python3 -m unittest discover -s tools/prd_check
 
 Totals: 76 functional requirements and 168 acceptance criteria, each owned once.
 
+## Features added after PRD v1.2
+
+New scope from D-144 to D-161, which stay PROPOSED until both team members agree. These
+features own no requirement of PRD v1.2; their documents have their own numbering.
+
+| ID | Feature | Priority | Folder |
+|---|---|---|---|
+| C-33 | Served areas and coverage check | Should | `C-33-partner-areas-coverage` |
+| C-34 | Operator area scoping | Should | `C-34-operator-area-scoping` |
+| C-35 | Admin web app | Should | `C-35-admin-web-app` |
+
 ## Acceptance-criterion ownership by user story
 
 | Story | Priority | Criteria and owner |

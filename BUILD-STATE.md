@@ -2,9 +2,9 @@
 
 - Project type(s): App (Flutter, iOS and Android) + System (Firebase backend)
 - Track: Existing project (joined at stage 1)
-- Stage: 1 Product: feature PRDs and spec-kit specifications
-- Next step: Fdl reviews PR #3 (groundwork), then the feature PRs #4 to #36; the team answers the open decisions below; then the combined PDF
-- Last updated: 2026-12-09
+- Stage: 1 Product, with an MVP demo already built and submitted for Sprint 01 (2026-12-15)
+- Next step: Saeed reviews the proposals for areas and operator admin (D-144 to D-161, ADR-0002, C-33 to C-35); then stage 2 (AI provider, libraries, technical plans)
+- Last updated: 2026-12-23
 - Brief: [docs/company/00-brief.md](docs/company/00-brief.md)
 - Model policy: auto routing (haiku / sonnet / opus) · Fable: off
 - Main-session model: sonnet recommended for drafting
@@ -21,7 +21,7 @@
 | 2 | Engineering Leadership | pending (waits for AI provider and libraries) | | docs/architecture/ARCHITECTURE.md, docs/architecture/adr/ |
 | 3 | Design | partly done (wireframes WF-01 to WF-17, mockups MK-01 to MK-17) | | docs/product/wireframes/, docs/design/mockups/ |
 | 4 | Platform / DevOps | partly done (GitHub CI) | | .github/workflows/flutter-ci.yml |
-| 5 | Engineering | not started | | |
+| 5 | Engineering | MVP demo built (demo server, simulated AI); the Firebase product is not started | 2026-12-13 | lib/, docs/mvp/ |
 | 6 | QA & Security | not started | | |
 | 7 | Release | not started | | |
 | 8 | Go-to-Market | skipped (course project) | | |
@@ -32,18 +32,24 @@
 - 2026-12-03: Operators may change their own display name (D-140).
 - 2026-12-03: Backend is Firebase (Authentication, Cloud Firestore, Cloud Storage, Cloud Functions); Blaze plan required, set up later by the team (ADR-0001, D-135).
 - 2026-12-07: Language switch on Sign In and Settings only, not Home (D-141); a Resident's own Withdraw adds no "Updated" marker (D-142); C-13 leads Saeed FR-65/67/70, Fdl FR-66/68/69 (D-143). D-141 and D-142 are built in the MVP demo (feat/mvp-demo, not committed).
+- 2026-12-23: PROPOSED, awaiting Saeed: served areas with borders, Operators limited to their areas, a Platform Admin role that reads but does not change reports, and an admin web app (D-144 to D-161, ADR-0002).
 
 ## Backlog
 ### Now
-- [ ] Fdl reviews and approves PR #3 and feature PRs #4 to #36; Saeed approves each merge
+- [ ] Saeed reviews D-144 to D-161, ADR-0002 and C-33 to C-35 (issues #45 to #49); then set the statuses to VERIFIED and Accepted
+- [ ] After approval: update the existing documents listed in C-33, C-34 and C-35 under "Existing documents that must change"
+- [ ] A native speaker checks the Arabic and Hebrew texts of C-33 and C-34
 - [ ] Team decisions raised by the PRs: MVP duplicate flow vs FR-22/FR-55 (C-12 #24, C-22 #29); MVP automatic priority vs FR-54 (C-21 #28); combined filters (C-16 #26); priority history entry (C-21); description-suggestion details (C-25 #30); NFR-U4 verification (C-32 #32)
 - [ ] Blocking team decisions: privacy rules for AI comparison of reports (OQ-18) before C-26; revising NFR-C4, NFR-V6, FR-72/DP-07, DP-06 and the Section 12 local-storage row before C-30
 - [ ] Acceptance criteria to write when scheduled: C-07, C-31, C-32 (Should); C-11, C-23, C-26 (needs OQ-18), C-30 (needs the no-drafts rules revised, see the blocking decision above)
 ### Next
 - [ ] Combined PDF of all feature PRDs
 ### Later
+- C-33 to C-35: built after the Must features work on Firebase (D-160)
 - Stage 2: AI provider, libraries, technical plans (`/speckit-plan`), tasks
 ### Done
+- [x] MVP demo merged (PR #38) and Sprint 01 submitted on Moodle (2026-12-15)
+- [x] Feature PRDs C-01 to C-32 and X-01 approved by Fdl and merged (PRs #3 to #36)
 - [x] Codex and Claude review of every feature document and the groundwork, repeated until both gave every item 100/100 (claudex-loop, 2026-12-09; summary in each pull request)
 - [x] PRD v1.2 submitted on Moodle (PR #1 merged 2026-11-27)
 - [x] Feature PRDs and specs for all 32 features and X-01, one PR each (#4 to #36), quotes checked against PRD v1.2 with tools/prd_check (2026-12-07)
@@ -51,7 +57,7 @@
 ## Services
 | Service | Status | Environments |
 |---|---|---|
-| GitHub repo (private) | active | main + feature branches |
+| GitHub repo (public since 2026-12-15) | active | main + feature branches |
 | Firebase (Auth, Firestore, Storage, Functions) | chosen, not created (team creates it with Blaze and a budget alert) | none yet |
 | AI provider | not chosen (OQ-05, OQ-06) | |
 | Maps / address lookup | not chosen (EXT-10 part of OQ-04, OQ-16) | |
