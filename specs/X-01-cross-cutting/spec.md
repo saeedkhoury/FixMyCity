@@ -10,7 +10,7 @@
 
 **Sources**: [PRD v1.2](../../docs/product/PRD.md) (authoritative) · [Feature PRD](../../docs/product/features/X-01-cross-cutting/PRD.md) (readable companion, kept aligned with this spec; it quotes all 59 NFRs) · [Constitution](../../.specify/memory/constitution.md)
 
-**Identifiers**: requirement and acceptance-criterion IDs are those of PRD v1.2 (no renumbering). The wording of PRD v1.2 is authoritative; this spec does not add requirements.
+**Identifiers**: requirement and acceptance-criterion IDs are those of PRD v1.2 (no renumbering). The wording of PRD v1.2 is authoritative; this spec does not add requirements, except X01-N1 (proposed), which is marked as an addition.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -171,6 +171,16 @@ Section 13, quoted verbatim below:
 | NFR-L1 | 100% of interface texts on Must-have screens exist in English, Arabic and Hebrew (G-4) | Check of the translation files; screen review by both team members | Approved |
 | NFR-Q1 | Automated tests cover at least 80% of the testable business-logic code; the tool and the calculation are fixed at implementation planning | Coverage report | Provisional |
 | NFR-Q2 | Tests exist at five levels: logic, screens (three languages, both directions, 200% text), end-to-end on both platforms, authorisation, and privacy | Test report | Approved |
+
+### Additions after PRD v1.2 (proposed)
+
+This requirement comes from D-147 and D-148, not from PRD v1.2, so it has its own number. It applies
+once C-34 is built and both team members have approved the decisions. It extends NFR-S1. NFR-S5 then
+reads: a photo is served only to its owner, the Operators of its area and Platform Admins.
+
+| ID | Requirement | How it is verified | Status |
+|---|---|---|---|
+| X01-N1 | Area isolation: 100% of requests by an Operator to read, count, link or change a report outside their areas, and of requests by a Platform Admin to change any report, are refused where the data is held. A refusal does not reveal that the report exists | Automated authorisation tests with two Operators of different areas and one Platform Admin, which send the requests directly (C-34) | Proposed |
 
 ### Key Entities
 

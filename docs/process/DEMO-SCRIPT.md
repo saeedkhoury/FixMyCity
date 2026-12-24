@@ -61,7 +61,7 @@ Open two browser windows side by side (or one on the projector, one on a phone):
 
 ## What to say about limits (honesty earns trust)
 
-- Backend is a demo server with in-memory data; Firebase and Supabase are undecided.
+- Backend is a demo server with in-memory data. Firebase is chosen (D-135) but not set up.
 - The AI is simulated (deterministic). Real AI keys must never ship inside the app.
 - The CRM map uses OpenStreetMap tiles (internet needed; public tile servers are for demo use only) and is limited to the operator's settlement (Tiberias for the MVP). The similarity % is a documented heuristic.
 - Not built (Should/Could in the PRD): pin-drag location (FR-21), operator category
@@ -71,6 +71,18 @@ Open two browser windows side by side (or one on the projector, one on a phone):
 - A resident who joined someone else's report is not notified of the original's later progress (the Duplicates tab shows it).
 - A display-name change is sent to the server once; if the server is unreachable at that moment the CRM keeps the old name.
 - Arabic and Hebrew strings still need a native-speaker check.
+
+- One area only (Tiberias), set in code. More areas, Operators limited to their area, and an admin
+  web app are planned (C-33 to C-35), not built. Do not present them as working.
+
+## Setting up areas and Operators
+
+**Today:** nothing to set up. The area is in `lib/domain/service_area.dart` and the demo Operator in
+`lib/data/seed_data.dart`.
+
+**Once C-33 to C-35 are built:** follow the demonstration notes in
+`docs/product/features/C-35-admin-web-app/PRD.md` (add an area, add an Operator, open the area). The
+fallback is the script that loads the four areas and one Operator for each.
 
 ## If something goes wrong
 
