@@ -1,6 +1,6 @@
 # HANDOFF — FixMyCity
 
-Last updated: 2026-12-16 · **Sprint 01 submitted on Moodle on 15 December 2026** as `FixMyCity-Sprint01-Moodle.zip`:
+Last updated: 2026-12-23 · **Sprint 01 submitted on Moodle on 15 December 2026** as `FixMyCity-Sprint01-Moodle.zip`:
 15 feature PRD PDFs, numbered 01 to 08 for Fdl and 09 to 15 for Saeed, plus a text file with the project name, the team,
 the public repository link, run instructions and the responsibility table. The zip is kept outside the repository, on
 Saeed's Desktop. Everything is merged into `main`: the MVP (PR #38), Fdl's four gap fixes (#39, #41, #42, #43), the
@@ -56,6 +56,9 @@ were merged earlier (PRs #3 to #37). Backend decided: Firebase (ADR-0001). Pro-b
    yourself. Saeed reviews Fdl's PRs for these. Note what already exists: the MVP gives each Operator one `areaId` and
    accepts reports only inside Tiberias (`lib/domain/service_area.dart`, areas defined in code only), so C-33 to C-35
    extend that. PRD v1.2 is not edited; record deviations as decisions.
+   **2026-12-23:** issue #45 is drafted: D-144 to D-161 (all PROPOSED) and ADR-0002 (Proposed). Fdl answered every open
+   question; Saeed has to agree before anything becomes VERIFIED. D-161: closing an area rejects its unfinished reports. PRD
+   7.5 lists an Administrator role and a separate web dashboard as "Won't"; the register records this deviation.
 2. Demo scripts: `docs/process/DEMO-SCRIPT.md` (updated for the OpenStreetMap map) and the new
    `docs/process/DEMO-SCRIPT-6MIN.md` are committed. The 6-minute script is for Saeed and Fdl.
 3. Present the MVP in the course (run-sheet `docs/process/DEMO-SCRIPT.md`). Update the run-sheet first: the app
