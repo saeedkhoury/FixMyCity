@@ -192,10 +192,10 @@ class _NewReportScreenState extends State<NewReportScreen> {
   Future<void> _submit() async {
     if (_submitting) return; // FR-19: a second press does nothing
     if (!_form.validate()) return;
-    setState(() => _submitting = true);
     final state = AppScope.read(context);
     final user = state.user;
     if (user == null) return;
+    setState(() => _submitting = true);
     try {
       if (!await _askAboutDuplicates(state, user)) return;
       if (!mounted || state.user?.id != user.id) return;

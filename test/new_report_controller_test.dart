@@ -186,6 +186,32 @@ void main() {
       expect(form.toDraft().duplicateOf, isNull);
     });
 
+    test('a new AI category drops the link of the old category', () async {
+      form.addPhoto(_pothole);
+      ai.answer(0, ReportCategory.roadAndPotholes);
+      await Future<void>.delayed(Duration.zero);
+      form.acceptSuggestion();
+      form.setDuplicateOf('R-4');
+      form.replacePhoto(0, _light);
+      form.retryAi();
+      ai.answer(1, ReportCategory.streetlights);
+      await Future<void>.delayed(Duration.zero);
+      form.acceptSuggestion();
+      expect(form.category, ReportCategory.streetlights);
+      expect(form.duplicateOf, isNull);
+      expect(form.toDraft().duplicateOf, isNull);
+    });
+
+    test('returning to the same category and street keeps the answer', () {
+      form.selectCategory(ReportCategory.sidewalks);
+      form.setStreetOrArea('Herzl');
+      form.setDuplicateOf('R-4');
+      form.setStreetOrArea('Herzl 5');
+      expect(form.duplicateOf, isNull);
+      form.setStreetOrArea('Herzl');
+      expect(form.duplicateOf, 'R-4');
+    });
+
     test('changing the category or street drops a stale link', () {
       form.setDuplicateOf('R-4');
       form.selectCategory(ReportCategory.sidewalks);

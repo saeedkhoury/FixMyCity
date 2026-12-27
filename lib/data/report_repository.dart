@@ -114,7 +114,7 @@ class ReportRepository {
     if (validateDraft(draft).isNotEmpty) {
       throw const RepoException(RepoError.invalidDraft);
     }
-    final rootId = _rootOf(draft.duplicateOf);
+    final rootId = _joinTarget(draft);
     final now = _clock();
     final report = Report(
       id: 'R-${_nextId++}',
@@ -209,12 +209,41 @@ class ReportRepository {
       from: report.status,
       to: ReportStatus.withdrawn,
     );
-    return _replace(
+    final withdrawn = _replace(
       report.copyWith(
         status: ReportStatus.withdrawn,
         history: [...report.history, entry],
       ),
     );
+    _handOverProblem(report.id);
+    return withdrawn;
+  }
+
+  /// The first reporter withdrew [originalId], but the problem is still there
+  /// for the residents who joined it: the oldest report that is still open
+  /// takes its place and the others join that one.
+  void _handOverProblem(String originalId) {
+    final open =
+        _reports
+            .where((r) => r.duplicateOf == originalId && !isFinal(r.status))
+            .toList()
+          ..sort((a, b) => a.submittedAt.compareTo(b.submittedAt));
+    if (open.isEmpty) return;
+    final lead = open.first;
+    for (final r
+        in _reports.where((r) => r.duplicateOf == originalId).toList()) {
+      final isLead = r.id == lead.id;
+      _replace(
+        r.withDuplicateOf(
+          isLead ? null : lead.id,
+          _linkEntry(
+            isLead ? HistoryKind.unlinked : HistoryKind.linked,
+            isLead ? originalId : lead.id,
+            actor: HistoryActor.service,
+          ),
+        ),
+      );
+    }
   }
 
   /// FR-70: hide from or show in City Reports, with a reason when hiding.
@@ -253,6 +282,9 @@ class ReportRepository {
     if (rootId == report.id) {
       throw const RepoException(RepoError.invalidDraft);
     }
+    if (_find(rootId).status == ReportStatus.withdrawn) {
+      throw const RepoException(RepoError.finalStatus);
+    }
     for (var i = 0; i < _reports.length; i++) {
       if (_reports[i].duplicateOf == report.id) {
         _reports[i] = _reports[i].withDuplicateOf(
@@ -277,12 +309,11 @@ class ReportRepository {
     );
   }
 
-  HistoryEntry _linkEntry(HistoryKind kind, String originalId) => HistoryEntry(
-    kind: kind,
-    actor: HistoryActor.operator,
-    at: _clock(),
-    note: originalId,
-  );
+  HistoryEntry _linkEntry(
+    HistoryKind kind,
+    String originalId, {
+    HistoryActor actor = HistoryActor.operator,
+  }) => HistoryEntry(kind: kind, actor: actor, at: _clock(), note: originalId);
 
   /// FR-06: keeps the reporter name shown to Operators in step with Settings.
   void renameOwner(AppUser user) {
@@ -365,8 +396,6 @@ class ReportRepository {
     required String streetOrArea,
   }) {
     _require(user.role == UserRole.resident);
-    final street = _normalise(streetOrArea);
-    if (street.isEmpty) return const [];
     return _reports
         .where(
           (r) =>
@@ -375,7 +404,7 @@ class ReportRepository {
               r.category == category &&
               !r.hidden &&
               !isFinal(r.status) &&
-              _sameStreet(_normalise(r.streetOrArea), street),
+              isSameStreet(r.streetOrArea, streetOrArea),
         )
         .map(
           (r) => DuplicateCandidate(
@@ -393,7 +422,7 @@ class ReportRepository {
 
   /// Operator priority: one group per problem, the one reported by the most
   /// residents first; equal counts: the older problem first. Finished
-  /// problems (resolved, rejected, withdrawn) go after the open ones.
+  /// problems ([isProblemFinished]) go after the open ones.
   List<IssueGroup> issuesByPriority(AppUser user) {
     _require(user.role == UserRole.operator);
     final groups = _reports
@@ -407,7 +436,7 @@ class ReportRepository {
           ),
         )
         .toList();
-    int open(IssueGroup g) => isFinal(g.original.status) ? 1 : 0;
+    int open(IssueGroup g) => isProblemFinished(g) ? 1 : 0;
     groups.sort((a, b) {
       final byOpen = open(a).compareTo(open(b));
       if (byOpen != 0) return byOpen;
@@ -418,6 +447,18 @@ class ReportRepository {
     return List.unmodifiable(groups);
   }
 
+  /// The problem a new report joins. When it ended after the Resident chose
+  /// it, or belongs to another category, the report is kept as a problem of
+  /// its own instead of being refused.
+  String? _joinTarget(ReportDraft draft) {
+    final rootId = _rootOf(draft.duplicateOf);
+    if (rootId == null) return null;
+    final root = _find(rootId);
+    return isFinal(root.status) || root.category != draft.category
+        ? null
+        : rootId;
+  }
+
   /// The original report a new duplicate joins; a duplicate of a duplicate
   /// joins the original. Throws when the target does not exist.
   String? _rootOf(String? id) {
@@ -425,12 +466,6 @@ class ReportRepository {
     final target = _find(id);
     return target.duplicateOf ?? target.id;
   }
-
-  String _normalise(String value) =>
-      value.trim().toLowerCase().replaceAll(RegExp(r'\s+'), ' ');
-
-  bool _sameStreet(String a, String b) =>
-      a.isNotEmpty && b.isNotEmpty && (a.contains(b) || b.contains(a));
 
   Report _find(String id) => _reports.firstWhere(
     (r) => r.id == id,

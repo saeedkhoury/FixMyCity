@@ -482,9 +482,11 @@ class _HistoryEntryTile extends StatelessWidget {
         'id': reportLabel(entry.note ?? ''),
       }),
     };
-    final actor = entry.actor == HistoryActor.operator
-        ? s.t('detail.byOperator')
-        : s.t('detail.byResident');
+    final actor = switch (entry.actor) {
+      HistoryActor.operator => s.t('detail.byOperator'),
+      HistoryActor.resident => s.t('detail.byResident'),
+      HistoryActor.service => s.t('detail.byService'),
+    };
     return IntrinsicHeight(
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.stretch,
