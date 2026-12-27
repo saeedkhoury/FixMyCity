@@ -31,7 +31,7 @@ class AppState extends ChangeNotifier {
   /// The synchronous read model the screens use.
   ReportRepository get repository => gateway.cache;
   final AuthService auth;
-  final SimulatedAiService ai;
+  final AiGuard ai; // every provider fails the same way (FR-29)
 
   late AppLanguage _language;
   AppUser? _user;

@@ -25,7 +25,7 @@ AppState createDemoState({DateTime? now, AppLanguage? language}) {
   return AppState(
     gateway: LocalGateway(ReportRepository(seed: seedReports(clockNow))),
     auth: AuthService(seedAccounts()),
-    ai: SimulatedAiService(),
+    ai: AiGuard(SimulatedAiService()),
     language: language ?? AppLanguage.en,
     seenStatusCounts: const {'R-1': 2, 'R-2': 1, 'R-3': 3},
   );
@@ -37,7 +37,7 @@ AppState createRemoteState(Uri server, {AppLanguage? language}) {
   return AppState(
     gateway: gateway,
     auth: AuthService(seedAccounts()),
-    ai: SimulatedAiService(),
+    ai: AiGuard(SimulatedAiService()),
     language: language ?? AppLanguage.en,
     seenStatusCounts: const {'R-1': 2, 'R-2': 1, 'R-3': 3},
   );
