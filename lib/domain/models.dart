@@ -171,6 +171,16 @@ class Report {
 
   bool get isDuplicate => duplicateOf != null;
 
+  /// The original this report was joined to, as its owner may see it (FR-55:
+  /// status and category only); null for a report of its own.
+  LinkedReport? get original {
+    if (!isDuplicate) return null;
+    for (final l in linked) {
+      if (l.isOriginal) return l;
+    }
+    return null;
+  }
+
   /// How many reports were joined to this one as the same problem. Counted
   /// by whoever can see them all (the server) and carried with the report,
   /// because a Resident's own list never holds other residents' reports.

@@ -11,6 +11,7 @@ import '../data/auth_service.dart';
 import '../data/report_gateway.dart';
 import '../data/report_repository.dart';
 import '../domain/models.dart';
+import '../domain/rules.dart';
 import '../l10n/strings.dart';
 
 class AppState extends ChangeNotifier {
@@ -40,6 +41,10 @@ class AppState extends ChangeNotifier {
 
   /// Report id to the number of status entries the owner has seen (FR-36).
   final Map<String, int> _seen;
+
+  /// Report id to the status its owner last saw of the problem it was joined
+  /// to.
+  final Map<String, ReportStatus> _seenOriginal = {};
 
   AppLanguage get language => _language;
   Strings get strings => Strings(_language);
@@ -135,7 +140,22 @@ class AppState extends ChangeNotifier {
       )
       .length;
 
-  bool isUpdated(Report r) => (_seen[r.id] ?? 0) < statusCount(r);
+  bool isUpdated(Report r) =>
+      (_seen[r.id] ?? 0) < statusCount(r) || _originalMoved(r);
+
+  /// The problem this report was joined to has another status than its owner
+  /// last saw. Joined by an Operator and never seen: news only when it differs
+  /// from the report's own status.
+  bool _originalMoved(Report r) {
+    final status = followedStatus(r);
+    return status != null && status != (_seenOriginal[r.id] ?? r.status);
+  }
+
+  void _remember(Report r) {
+    _seen[r.id] = statusCount(r);
+    final status = followedStatus(r);
+    if (status != null) _seenOriginal[r.id] = status;
+  }
 
   int get updatedCount {
     final current = _user;
@@ -145,7 +165,7 @@ class AppState extends ChangeNotifier {
 
   /// A Resident's own new report starts as seen.
   void markCreated(Report r) {
-    _seen[r.id] = statusCount(r);
+    _remember(r);
     notifyListeners();
   }
 
@@ -159,7 +179,7 @@ class AppState extends ChangeNotifier {
   void markSeen(Report r) {
     if (!isResident || r.ownerId != _user?.id) return;
     if (!isUpdated(r)) return;
-    _seen[r.id] = statusCount(r);
+    _remember(r);
     notifyListeners();
   }
 }

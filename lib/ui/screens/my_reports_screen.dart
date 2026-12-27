@@ -182,6 +182,22 @@ class _ReportRow extends StatelessWidget {
                     if (updated) const _UpdatedMarker(),
                   ],
                 ),
+                if (followedStatus(report) case final status?)
+                  Padding(
+                    padding: const EdgeInsetsDirectional.only(top: 6),
+                    child: Wrap(
+                      spacing: 8,
+                      runSpacing: 4,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      children: [
+                        Text(
+                          s.t('detail.originalReport'),
+                          style: Theme.of(context).textTheme.bodySmall,
+                        ),
+                        StatusChip(status),
+                      ],
+                    ),
+                  ),
               ],
             ),
           ),
