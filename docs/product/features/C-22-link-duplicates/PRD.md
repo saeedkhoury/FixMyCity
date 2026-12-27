@@ -133,13 +133,16 @@ Owned by the cross-cutting document X-01 (D-139); listed here by reference.
 ## Open questions
 
 - [ ] OQ-17 — Which reports may be selected, and whether chains are allowed.
-- [ ] **The MVP demonstration differs — team decision needed.** On branch `feat/mvp-demo` (not
-  committed), duplicates were moved into the MVP: a Resident can join an existing report while
+- [ ] **The MVP demonstration differs — team decision needed.** In the MVP (merged with pull
+  request #38), duplicates were moved into the MVP: a Resident can join an existing report while
   creating one (the joined report points to the original, chains collapse to the root), Operators
   link and unlink reports in the CRM, and an Operator can also reject a report as "Duplicate of …".
   PRD v1.2 makes linking an Operator action from In Review to the Duplicate status (FR-55). This is
-  open item 0 in the MVP branch's `HANDOFF.md`; until it is decided, this PRD and the spec follow
+  open item 0 in `HANDOFF.md`; until it is decided, this PRD and the spec follow
   FR-55.
+
+- Fixed on 2026-12-27: withdrawing an original, joining a finished problem and matching street names
+  (D-162 to D-166). The question above stays open.
 
 ## Risks
 

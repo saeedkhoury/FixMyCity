@@ -3,8 +3,8 @@
 - Project type(s): App (Flutter, iOS and Android) + System (Firebase backend)
 - Track: Existing project (joined at stage 1)
 - Stage: 1 Product, with an MVP demo already built and submitted for Sprint 01 (2026-12-15)
-- Next step: Saeed reviews the proposals for areas and operator admin (D-144 to D-161, ADR-0002, C-33 to C-35); then stage 2 (AI provider, libraries, technical plans)
-- Last updated: 2026-12-23
+- Next step: Saeed reviews the pull requests of 2026-12-27 (D-162 to D-170, ADR-0003) and confirms D-147 and D-161; then the AI test and stage 2 (technical plans)
+- Last updated: 2026-12-27
 - Brief: [docs/company/00-brief.md](docs/company/00-brief.md)
 - Model policy: auto routing (haiku / sonnet / opus) · Fable: off
 - Main-session model: sonnet recommended for drafting
@@ -36,7 +36,8 @@
 
 ## Backlog
 ### Now
-- [ ] Saeed reviews D-144 to D-161, ADR-0002 and C-33 to C-35 (issues #45 to #49); then set the statuses to VERIFIED and Accepted
+- [ ] D-144 to D-161 and ADR-0002 were merged on 2026-12-24 as proposals; Saeed asked for an explicit yes on D-147 and D-161. Then set the statuses to VERIFIED and Accepted
+- [ ] Saeed reviews the pull requests of 2026-12-27 (D-162 to D-170, ADR-0003)
 - [ ] After approval: update the existing documents listed in C-33, C-34 and C-35 under "Existing documents that must change"
 - [ ] A native speaker checks the Arabic and Hebrew texts of C-33 and C-34
 - [ ] Team decisions raised by the PRs: MVP duplicate flow vs FR-22/FR-55 (C-12 #24, C-22 #29); MVP automatic priority vs FR-54 (C-21 #28); combined filters (C-16 #26); priority history entry (C-21); description-suggestion details (C-25 #30); NFR-U4 verification (C-32 #32)
@@ -59,7 +60,7 @@
 |---|---|---|
 | GitHub repo (public since 2026-12-15) | active | main + feature branches |
 | Firebase (Auth, Firestore, Storage, Functions) | chosen, not created (team creates it with Blaze and a budget alert) | none yet |
-| AI provider | not chosen (OQ-05, OQ-06) | |
+| AI provider | not chosen (OQ-05, OQ-06); comparison in ADR-0003, no account or key exists | |
 | Maps / address lookup | not chosen (EXT-10 part of OQ-04, OQ-16) | |
 | Payments | N/A (Won't, PRD 7.5) | |
 

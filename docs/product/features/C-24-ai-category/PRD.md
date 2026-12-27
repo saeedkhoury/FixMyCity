@@ -246,6 +246,12 @@ Built in the FixMyCity Flutter app (`lib/`, pull request #38). The MVP uses synt
 - FR-23: the explanation has no version number, the acceptance is kept for the signed-in session only (it is asked again after the next sign-in), and AC-09.7 (acceptance that cannot be saved) does not arise because nothing is saved to a server.
 - FR-32: the time of the Resident's decision is not stored, and "changed" is recorded only as "not the accepted suggestion".
 
+**Changes after Sprint 01 (2026-12-27)**
+
+- FR-28, FR-29, AC-11.5: an error, no connection or no answer within 10 seconds now always ends in "No AI suggestion is available", for any provider. Code: `lib/data/ai_service.dart (AiGuard)`; tests: `test/ai_guard_test.dart`.
+- NFR-S4: only the exact name of one of the six categories is accepted as an answer.
+- The AI is still simulated. How a provider is chosen: [ADR-0003](../../../architecture/adr/0003-ai-provider.md).
+
 ## Open questions
 
 - [ ] OQ-05 — Which AI service and model, and do its published terms satisfy NFR-V5 for the tier

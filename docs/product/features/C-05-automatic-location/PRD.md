@@ -11,7 +11,7 @@
 | Lead | Fdl Abo Shaheen (Resident side: creating a report, location) — PRD Section 1 |
 | Specification | [`specs/C-05-automatic-location/spec.md`](../../../../specs/C-05-automatic-location/spec.md) — governs implementation |
 | Source of truth | [PRD v1.2](../../PRD.md) and the [decision register](../../DECISION-REGISTER.md); this document restates them for one feature and adds nothing new |
-| Status | DRAFT — requirements only; technical plan pending |
+| Status | Built in the MVP (2026-12-27), waiting for a test on real phones |
 
 ## Problem
 
@@ -146,6 +146,20 @@ refusal (FR-14).
 |---|---|---|---|---|
 | 1 | Position attached | With location allowed, New Report shows that a position was obtained and the report carries it | pending | — |
 | 2 | Time limit and fallback | After 10 seconds without a position, or on refusal, manual entry is offered without changing the rest of the form | pending | — |
+
+## Implementation (2026-12-27)
+
+| Requirement | Status | What the app does | Code | Tests |
+|---|---|---|---|---|
+| FR-14 | Done in code, **not tried on a phone yet** | "Use current location" asks for permission and for the position only when it is pressed, waits at most 10 seconds and attaches the position to the report | `lib/data/location_service.dart`, `lib/ui/screens/new_report_screen.dart` | `test/location_test.dart` (a simulated phone) |
+
+- A refusal, no position and a position outside the served area each have their own message in three
+  languages, and typing the location always stays possible (AC-07.1, AC-07.2).
+- AC-07.5 is not met yet: no address lookup is chosen (OQ-04), so the Resident types the street.
+- The 10 seconds start after the permission question is answered.
+- Settings → Demo controls → "Use a demo position in Tiberias" answers with a fixed place. Switch it on
+  before a demonstration held outside Tiberias, because reports are accepted only there.
+- In a browser the position works only on `localhost` or a secure (https) address.
 
 ## Open questions
 

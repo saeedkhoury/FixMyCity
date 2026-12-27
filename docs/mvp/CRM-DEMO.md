@@ -1,6 +1,6 @@
 # Municipal CRM and live demo (resident app ⇄ municipality / 106)
 
-Branch `feat/mvp-demo` · 3 December 2026 · synthetic data only · not committed yet
+Merged into `main` (pull request #38) · updated 27 December 2026 · synthetic data only
 
 ## What happens after a resident sends a report
 
@@ -63,7 +63,8 @@ Resident `dana@example.com` / `resident123`, Operator `operator@example.com` / `
    "Live · synced".
 2. **Phone (or narrow window): the resident reports.** + New → Sign in (Fill in) → Take a photo
    or choose one (a real photo works) → AI suggestion, Accept, or choose the category → Use
-   current location → Submit.
+   current location → Submit. Outside Tiberias, first switch on Settings → Demo controls → "Use a demo
+   position in Tiberias".
 3. **Back to the CRM.** The notification "New report R-100 from Dana Levi…" and the NEW row
    appear by themselves. Open it: photo, reporter, location, description.
 4. **Update the status.** In Review, note "A team is checking it" → Save. Then In Progress.
@@ -79,7 +80,8 @@ Resident `dana@example.com` / `resident123`, Operator `operator@example.com` / `
   Never run the server on a public network.
 - **AI is simulated.** Sample photos get a fixed suggestion; a real photo gets "No suggestion"
   and the resident picks the category.
-- **Location is simulated** (a fixed position on HaGalil Street) unless typed by hand.
+- **Location is real** on a phone; reports are accepted only inside Tiberias. A demo control in Settings
+  uses a fixed position on HaGalil Street instead. The street of a real position is typed by hand.
 - **No real 106 integration.** The CRM plays the 106 / municipality role (FR-71: simulated
   municipality); a real partnership is a later step.
 

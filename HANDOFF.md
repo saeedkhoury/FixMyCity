@@ -1,6 +1,11 @@
 # HANDOFF — FixMyCity
 
-Last updated: 2026-12-23 · **Sprint 01 submitted on Moodle on 15 December 2026** as `FixMyCity-Sprint01-Moodle.zip`:
+Last updated: 2026-12-27 · **Fixes and preparation after Sprint 01:** seven pull requests, each from `main`: duplicate
+bugs, hidden photo data, progress of joined reports, real device position, protection around the AI, the AI provider
+comparison (ADR-0003, no provider chosen) and this document. They merge in any order, this one last. 284 tests pass with
+all of them together, 84.7% line coverage. **Not done:** GPS on a real phone, real AI, Firebase.
+
+Earlier: **Sprint 01 submitted on Moodle on 15 December 2026** as `FixMyCity-Sprint01-Moodle.zip`:
 15 feature PRD PDFs, numbered 01 to 08 for Fdl and 09 to 15 for Saeed, plus a text file with the project name, the team,
 the public repository link, run instructions and the responsibility table. The zip is kept outside the repository, on
 Saeed's Desktop. Everything is merged into `main`: the MVP (PR #38), Fdl's four gap fixes (#39, #41, #42, #43), the
@@ -19,9 +24,9 @@ were merged earlier (PRs #3 to #37). Backend decided: Firebase (ADR-0001). Pro-b
 | Feature PRDs | All 33 documents (C-01 to C-32, X-01) with spec-kit specs and checklists, reviewed by Codex and Claude to 100/100, approved by Fdl and merged into `main` (PRs #3 to #36). Index: `docs/product/features/README.md`. Seven features still need acceptance criteria written by the team when scheduled (C-07, C-11, C-23, C-26, C-30, C-31, C-32) |
 | Feature PRD PDFs | One `PRD.pdf` next to each `PRD.md` (33 files); [PR #37](https://github.com/saeedkhoury/FixMyCity/pull/37) approved by Fdl and merged 2026-12-12 |
 | Mockups | MK-01 to MK-17 in `docs/design/mockups/` ([PR #2](https://github.com/saeedkhoury/FixMyCity/pull/2), approved by Fdl, merged 2026-12-13); illustrative only, not part of the PRD — the wireframes stay the requirement |
-| Decision register | Up to D-143 (2026-12-07): Firebase (D-135), feature PRDs (D-136), AC ownership (D-137), FR-07 owner (D-138), X-01 (D-139), Operator display name (D-140), language switch on Sign In and Settings (D-141), no marker for a Resident's own Withdraw (D-142), C-13 leads (D-143) |
+| Decision register | Up to D-170. VERIFIED up to D-143. PROPOSED: D-144 to D-161 (areas and operator admin; Saeed asked for an explicit yes on D-147 and D-161) and D-162 to D-170 (2026-12-27, confirmed by approving the pull requests) |
 | Backend | **Firebase** — Authentication, Firestore, Storage, Cloud Functions (ADR-0001, D-135). Blaze plan needed; the team creates the project and billing. Nothing created or configured |
-| AI provider / libraries | **Undecided** for the product (PRD OQ-05 to OQ-07, OQ-16; address lookup EXT-10). The MVP demo uses a simulated AI and OpenStreetMap tiles in the CRM |
+| AI provider / libraries | **Undecided** for the product (PRD OQ-05 to OQ-07, OQ-16; address lookup EXT-10). Comparison and test plan: `docs/architecture/adr/0003-ai-provider.md`, `docs/process/AI-EVALUATION-PLAN.md`. The MVP demo uses a simulated AI and OpenStreetMap tiles in the CRM |
 | Sprint 01 (Khalid Zoabi) | **Submitted 2026-12-15** before 23:59, as a zip containing the 15 PDFs and the text sheet. Saeed should check that Moodle shows "Submitted for grading", not "Draft". Content is the same as `docs/course/SPRINT-01-SUBMISSION.md`. Grade: not yet received |
 | Application code (MVP demo) | Merged into `main` (PR #38, 2026-12-13), followed by #39 to #43 (2026-12-15). 218 tests, `flutter analyze` and `dart format` clean, CI green. Resident app and municipal CRM synced through a local demo server; see `docs/mvp/MVP-DEMO.md` and `docs/mvp/TECHNICAL-HANDOFF.md`. Demo only: in-memory data, simulated sign-in and AI, the demo server trusts the caller's role, Android allows cleartext HTTP for the local server |
 | MVP demo scope (2026-12-07) | Resident app + municipal CRM (8 pages) synced through `tool/demo_server.dart`; duplicate detection and link/unlink; resident can withdraw a Submitted report (FR-40); amber banner when the app is not connected to the server; 127 tests, analyze clean. **Not built (Should/Could):** FR-21 map pin, FR-53 category correction, FR-75 self account deletion, FR-76 residents' city map, FR-33/FR-73 AI description/priority; CRM map is schematic (no tiles); similarity % is a heuristic; dismissal of a duplicate suggestion is not persisted. Run: `dart run tool/demo_server.dart --port 8091`, open `/app/` and `/crm/` from that address |
@@ -47,22 +52,22 @@ were merged earlier (PRs #3 to #37). Backend decided: Firebase (ADR-0001). Pro-b
 
 0. Sprint 01 is **done** (submitted 2026-12-15). Confirm that Moodle shows "Submitted for grading", then wait for the grade and feedback.
    The features' remaining stated gaps, listed in each Implementation section, are optional work for later sprints.
-1. **Fdl, start here (2026-12-16): operator admin, area scoping, partner areas.** Five documentation-only tasks are open
-   as GitHub issues [#45](https://github.com/saeedkhoury/FixMyCity/issues/45) (decisions D-144 onward and ADR-0002, do
-   first), [#46](https://github.com/saeedkhoury/FixMyCity/issues/46) (C-33 partner areas and coverage check),
-   [#47](https://github.com/saeedkhoury/FixMyCity/issues/47) (C-34 operator area scoping),
-   [#48](https://github.com/saeedkhoury/FixMyCity/issues/48) (C-35 admin web app) and
-   [#49](https://github.com/saeedkhoury/FixMyCity/issues/49) (cross-cutting docs). Pick the ones you want and assign
-   yourself. Saeed reviews Fdl's PRs for these. Note what already exists: the MVP gives each Operator one `areaId` and
-   accepts reports only inside Tiberias (`lib/domain/service_area.dart`, areas defined in code only), so C-33 to C-35
-   extend that. PRD v1.2 is not edited; record deviations as decisions.
-   **2026-12-23:** issue #45 is drafted: D-144 to D-161 (all PROPOSED) and ADR-0002 (Proposed). Fdl answered every open
-   question; Saeed has to agree before anything becomes VERIFIED. D-161: closing an area rejects its unfinished reports. PRD
-   7.5 lists an Administrator role and a separate web dashboard as "Won't"; the register records this deviation.
-   Issues #46 to #49 are written too, each on its own branch: C-33 (`docs/feature-C-33-partner-areas-coverage`), C-34
-   (`docs/feature-C-34-operator-area-scoping`), C-35 (`docs/feature-C-35-admin-web-app`) and the shared documents
-   (`docs/areas-cross-cutting`). Merge #45 first and #49 last. After approval: update the older documents that C-33 to
-   C-35 list, rebuild the X-01 PDF, make PDFs for C-33 to C-35, and have a native speaker check the Arabic and Hebrew.
+1. **Saeed:** review the pull requests of 2026-12-27; approving one also confirms its decisions. Say yes or no to D-147
+   (administrators may read every report) and D-161 (closing an area rejects its unfinished reports).
+   Issues #45 to #49 are closed: C-33 to C-35 and ADR-0002 were merged on 2026-12-24.
+2. **Try the app on a real phone:** position allowed, refused, location switched off, and outside Tiberias; a photo taken
+   upright is not turned.
+3. **Ask the lecturer** (TODO/Unconfirmed): is the proposal approved, what is the final date, is real AI required and is a
+   paid service allowed, and how much AI help is allowed?
+4. **AI:** answer the age question in ADR-0003, open an account with a spending limit, collect and label the 120 photos
+   (`docs/process/AI-EVALUATION-PLAN.md`), then test and choose.
+5. **Firebase:** the team creates the project, with a budget alert (ADR-0001). First change the app identifier.
+6. Have a native speaker check the new Arabic and Hebrew texts (position messages, "Automatic", C-33 to C-35).
+7. Use Flutter **3.47.9**, also in VS Code. A newer version changes `pubspec.lock` by itself, and CI refuses it.
+8. Rebuild the PDFs of C-03 to C-06, C-10, C-12, C-21, C-22, C-24 and X-01, and make PDFs for C-33 to C-35.
+
+Older points:
+
 2. Demo scripts: `docs/process/DEMO-SCRIPT.md` (updated for the OpenStreetMap map) and the new
    `docs/process/DEMO-SCRIPT-6MIN.md` are committed. The 6-minute script is for Saeed and Fdl.
 3. Present the MVP in the course (run-sheet `docs/process/DEMO-SCRIPT.md`). Update the run-sheet first: the app

@@ -7,10 +7,17 @@ Versioning will follow [Semantic Versioning](https://semver.org/) once releases 
 ## [Unreleased]
 
 ### Fixed
+- Duplicate reports (2026-12-27, D-162 to D-166): withdrawing a report that others joined no longer hides their problem; a report is no longer joined to a finished problem or one of another category; "Herzl" no longer matches "Herzliya", and road words are ignored in three languages; an old "same problem" answer is dropped when the category or street changes; Submit no longer stays blocked after signing out.
+- Demo server (2026-12-27): a request that is too large gets its refusal instead of a broken connection on Windows.
+- Photos (2026-12-27, NFR-V1, D-168): PNG and WebP photos lose their hidden data (position, phone model) too, unreadable ones are refused, JPEG photos keep their rotation, and a PNG chosen on a phone is no longer refused.
+- AI suggestion (2026-12-27, FR-28, FR-29): the form no longer waits forever when the AI service fails; every failure ends in "no suggestion".
 - Layout bug sweep (2026-12-14): new `test/layout_sweep_test.dart` opens every resident, operator and CRM screen at small phones, large text (up to 1.6x), English, Hebrew and Arabic, and CRM windows from 820 to 1440 px, and fails on any overflow. It found and fixed: CRM sidebar overflow on short windows (now scrolls); CRM top bar overflow at about 1100 px (search field now shrinks); CRM dashboard overflow in Arabic and Duplicates page overflow; operator report card (priority badge) overflow on small phones; New Report add-photo tile and AI-suggestion card overflow with large text (tile content scales, buttons stack); Create Account data-notice title overflow; Home recent-report rows squeezed by the status column; primary buttons had no side padding so long Hebrew/Arabic labels touched the rounded ends. 206 tests pass, analyze and format clean.
 - Photo chooser (2026-12-07): the sample photos no longer overflow on iPhones (yellow-black "bottom overflowed" stripes); the sheet fits any screen and scrolls on short ones. The glass sheen no longer draws a box around the label of Material buttons (Save, Cancel).
 
 ### Added
+- Real device position (2026-12-27, C-05, FR-14, D-169): "Use current location" asks the phone, with the new package `geolocator` 14.2.0 and location permission on Android and iPhone. New demo control in Settings for a place in Tiberias. Not tried on a real phone yet.
+- Progress of a joined report (2026-12-27, FR-55, D-167): My Reports and Report Details show the status of the original, and the "Updated" marker appears when it changes.
+- AI provider comparison (2026-12-27, D-170): `docs/architecture/adr/0003-ai-provider.md` and `docs/process/AI-EVALUATION-PLAN.md`. No provider is chosen, and the AI is still simulated.
 - Areas and operator admin, documents only (2026-12-23, issues #46 to #49): feature PRDs and specifications C-33 (served areas and coverage check), C-34 (Operator area scoping) and C-35 (admin web app); sections in `ARCHITECTURE.md` and `DESIGN-SYSTEM.md`; the proposed requirement X01-N1 (area isolation) in X-01; demo-script notes; C-33 to C-35 in the features index (`tools/prd_check` lists features added after PRD v1.2). `BUILD-STATE.md` brought up to date. The X-01 PDF is not rebuilt yet.
 - Draft decisions (2026-12-23, issue #45): D-144 to D-161 in the decision register and `docs/architecture/adr/0002-admin-app-and-area-scoping.md` (admin web app, Operators limited to their areas, served-area check). All are PROPOSED until both team members agree. The list of deviations from PRD v1.2 is in the register; the PRD is unchanged. Documentation only.
 - Demo scripts (2026-12-16): new `docs/process/DEMO-SCRIPT-6MIN.md` for a 6-minute slot with two presenters; `DEMO-SCRIPT.md` now describes the OpenStreetMap map and links to it. Documentation only.
@@ -56,6 +63,7 @@ Versioning will follow [Semantic Versioning](https://semver.org/) once releases 
 - ECC (Everything Claude Code) project install under `.claude/` (git-ignored, not versioned).
 
 ### Changed
+- Documents brought up to date with the merged MVP (2026-12-27): `CLAUDE.md`, `HANDOFF.md`, `BUILD-STATE.md`, `ARCHITECTURE.md`, `docs/mvp/`, the demo scripts and the affected feature PRDs. The feature PDFs are not rebuilt yet.
 - Stale wording corrected to PRD v1.2 (2026-12-03): no confidence value is shown (FR-25) in `CLAUDE.md`, `ARCHITECTURE.md` and `DESIGN-SYSTEM.md`; English, Arabic and Hebrew are a Must (C-28) in `CLAUDE.md`; the PRD assignment by Khalid Zoabi recorded in `CLAUDE.md` and `COURSE-REQUIREMENTS.md`; `CLAUDE.md` now records the Firebase decision and the feature-PRD workflow; `HANDOFF.md` updated after submission.
 - `README.md` replaced the default Flutter boilerplate with a project README.
 - `.gitignore` extended: ECC-managed `.claude/`, secrets and signing material, local Flutter

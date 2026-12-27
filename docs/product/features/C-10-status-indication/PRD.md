@@ -151,6 +151,10 @@ Built in the FixMyCity Flutter app (`lib/`, pull request #38). The MVP uses synt
 - FR-36: the time a report was last opened is held in the running app only, not stored with the report, so it is lost when the app restarts and is not shared between devices. After a restart, reports outside the demo's starting data (including newly submitted ones) show "Updated" again.
 - When the server cannot be reached, the markers are worked out from the last data received (see C-08).
 
+**Changes after Sprint 01 (2026-12-27)**
+
+- A report that was joined to another also gets the marker when the status of the original changes (D-167). Tests: `test/joined_report_status_test.dart`.
+
 ## Open questions
 
 - [x] **Does a status change made by the Resident themself create a marker?** No — decided by the

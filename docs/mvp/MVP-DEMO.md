@@ -1,10 +1,11 @@
 # FixMyCity MVP demo (workshop "From Product Documentation to MVP")
 
-Branch `feat/mvp-demo` · built 3 December 2026 · Flutter (iOS, Android, web) · not committed yet
+Branch `main` · built 3 December 2026 · Flutter (iOS, Android, web) · merged into `main` (pull request #38)
 
 This is the first runnable version of FixMyCity. It follows the core user journey of PRD v1.2
 (section 7.2) and the look of mockups MK-01 to MK-17 (branch `docs/mockups`). It uses
-**synthetic data only**, as the workshop asks: no backend, no real AI service, no camera or GPS.
+**synthetic data only**, as the workshop asks: no backend and no real AI service. Camera and GPS work
+on a phone connected to the demo server; alone, the app uses sample photos and a demo position.
 
 Technical details for developers: [`TECHNICAL-HANDOFF.md`](TECHNICAL-HANDOFF.md).
 
@@ -17,7 +18,7 @@ through a local demo server. Without the server (below) the app runs alone, in m
 ```bash
 flutter pub get
 flutter run -d chrome          # or an iOS/Android simulator
-flutter test                   # 66 tests
+flutter test                   # 284 tests (27 December 2026)
 ```
 
 Demo accounts (synthetic, shown on the Sign In screen with a "Fill in" button):

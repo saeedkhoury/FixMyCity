@@ -100,3 +100,9 @@ Claude Code wrote the feature PRDs and specifications C-33, C-34 and C-35 from t
 ## 2026-12-23 D-161 changed: closing an area rejects its unfinished reports
 
 Fdl Abo Shaheen changed D-161, which Claude Code had drafted without discussion. Claude offered four options, and Fdl chose that closing an area rejects its unfinished reports. Claude then updated the register, ADR-0002, C-34, C-35 and the architecture document. It added details that Fdl did not choose one by one: the service is named in the history, the fixed reason text (Arabic and Hebrew drafts need a native check), the number shown before confirming, and that the reports stay Rejected if the area opens again. D-161 stays PROPOSED until Saeed agrees. No application code changed.
+
+## 2026-12-27 Fixes and preparation after Sprint 01
+
+Fdl Abo Shaheen agreed on the plan, approved the package `geolocator` and the permission texts, and asked Claude Code (Opus 5.6) to do the work alone while away. Claude wrote the code, tests and documents of seven pull requests: duplicate reports, hidden photo data, progress of joined reports, device position, protection around the AI service, the AI provider comparison (ADR-0003) with a test plan, and the document update. Claude also made the small choices D-162 to D-170; they are PROPOSED.
+
+Checked by Claude: format, analyzer and all 284 tests with everything merged together, and a debug build for Android and the web of the device-position branch. Provider facts were read on the providers' own pages. Claude is made by one of the compared providers, which ADR-0003 states. **Not checked by a person yet:** the code, the Arabic and Hebrew texts, and the app on a real phone. No Codex review was done.

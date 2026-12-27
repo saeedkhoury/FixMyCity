@@ -127,8 +127,8 @@ Owned by the cross-cutting document X-01 (D-139); listed here by reference.
 
 ## Open questions
 
-- [ ] **The MVP demonstration differs from FR-54 — team decision needed.** On branch `feat/mvp-demo`
-  (not committed), the CRM and the mobile Operator list show a priority computed automatically from
+- [ ] **The MVP demonstration differs from FR-54 — team decision needed.** In the MVP (merged with
+  pull request #38), the CRM and the mobile Operator list show a priority computed automatically from
   the number of duplicate reports (Elevated from one duplicate, High from three) and rank problems by
   it. FR-54 defines a priority **set by an Operator** (Low, Medium or High, unset by default). Until
   the team records a decision, this PRD and the spec follow FR-54.

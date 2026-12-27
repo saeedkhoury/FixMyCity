@@ -86,7 +86,7 @@ code is, which tests cover it, and the known gaps.
 | C-28 | English, Arabic, Hebrew and right-to-left | Saeed Khoury | Implemented with stated gaps | [PRD](docs/product/features/C-28-languages-rtl/PRD.md) · [PDF](docs/product/features/C-28-languages-rtl/PRD.pdf) |
 | C-29 | History and authorisation | Saeed Khoury | Implemented with stated gaps | [PRD](docs/product/features/C-29-history-authorisation/PRD.md) · [PDF](docs/product/features/C-29-history-authorisation/PRD.pdf) |
 
-Demo-only parts: sign-in, the device position, the AI and the address lookup are simulated;
+Demo-only parts: sign-in, the AI and the address lookup are simulated (the device position is real);
 data is synthetic and kept in memory or by the local demo server, which accepts the account and
 role that the app sends without checking them (see C-29). The other features in
 [the feature index](docs/product/features/README.md) are not part of this submission; some of
