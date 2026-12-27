@@ -81,7 +81,7 @@ void main() {
       final state = AppState(
         gateway: base.gateway,
         auth: base.auth,
-        ai: provider,
+        ai: AiGuard(provider),
       );
       state.setAiServiceAvailable(false);
       expect((await state.ai.suggestCategory(_photo)).hasSuggestion, isFalse);
