@@ -43,6 +43,10 @@ const ServiceArea tiberiasArea = ServiceArea(
 /// add its border here and set `areaId` on that Operator's account.
 const List<ServiceArea> serviceAreas = [tiberiasArea];
 
+/// True when a position lies in a settlement the system serves.
+bool isServedPosition(double lat, double lng) =>
+    serviceAreas.any((a) => a.contains(lat, lng));
+
 /// The area of [user]; an account with no (or an unknown) area gets the
 /// demo area, so the map is never empty by accident.
 ServiceArea areaOf(AppUser? user) {

@@ -12,8 +12,10 @@ import 'package:image_picker/image_picker.dart';
 import '../../data/report_gateway.dart';
 import '../../data/report_repository.dart';
 import '../../data/seed_data.dart';
+import '../../data/location_service.dart';
 import '../../domain/models.dart';
 import '../../domain/rules.dart';
+import '../../domain/service_area.dart';
 import '../../l10n/strings.dart';
 import '../../state/app_state.dart';
 import '../../state/new_report_controller.dart';
@@ -21,10 +23,6 @@ import '../theme.dart';
 import '../widgets.dart';
 import 'duplicate_review_screen.dart';
 import 'new_report_parts.dart';
-
-const Duration _locateDelay = Duration(milliseconds: 900);
-const String _demoCoordinates = '32.7959, 35.5300';
-const String _demoStreet = 'HaGalil Street';
 
 class NewReportScreen extends StatefulWidget {
   const NewReportScreen({super.key});
@@ -38,6 +36,9 @@ class _NewReportScreenState extends State<NewReportScreen> {
   final _street = TextEditingController();
   final _description = TextEditingController();
   bool _locating = false;
+
+  /// Text key of the reason why the last position could not be used.
+  String? _locationProblem;
   bool _submitting = false;
 
   /// The Resident confirmed leaving with unsent content (AC-13.5).
@@ -114,12 +115,28 @@ class _NewReportScreenState extends State<NewReportScreen> {
     if (action == 'replace') await _addPhoto(replaceIndex: index);
   }
 
+  /// FR-14: asks for the position only now, on the Resident's request. Every
+  /// failure says why and leaves the rest of the form as it was.
   Future<void> _useCurrentLocation() async {
-    setState(() => _locating = true);
-    await Future<void>.delayed(_locateDelay);
+    setState(() {
+      _locating = true;
+      _locationProblem = null;
+    });
+    final found = await AppScope.read(context).location.current();
     if (!mounted) return;
-    setState(() => _locating = false);
-    _form.useDetectedPosition(_demoCoordinates, _demoStreet);
+    final coordinates = found.coordinates;
+    final served =
+        coordinates != null &&
+        isServedPosition(found.latitude!, found.longitude!);
+    setState(() {
+      _locating = false;
+      _locationProblem = switch (found.problem) {
+        LocationProblem.denied => 'new.locationDenied',
+        LocationProblem.unavailable => 'new.locationUnavailable',
+        null => served ? null : 'new.locationOutside',
+      };
+    });
+    if (served) _form.useDetectedPosition(coordinates, found.street);
   }
 
   Future<void> _enterLocation() async {
@@ -128,7 +145,9 @@ class _NewReportScreenState extends State<NewReportScreen> {
         builder: (_) => SetLocationScreen(initial: _form.typedLocation),
       ),
     );
-    if (text != null) _form.setTypedLocation(text);
+    if (text == null || !mounted) return;
+    setState(() => _locationProblem = null);
+    _form.setTypedLocation(text);
   }
 
   /// Shows possible duplicates once per form. False means the Resident
@@ -367,6 +386,7 @@ class _NewReportScreenState extends State<NewReportScreen> {
                   padding: const EdgeInsetsDirectional.only(top: 6),
                   child: Text(s.t('new.typed', {'text': userText(typed)})),
                 ),
+              if (_locationProblem case final key?) FieldError(s.t(key)),
               const SizedBox(height: 10),
               Wrap(
                 spacing: 8,

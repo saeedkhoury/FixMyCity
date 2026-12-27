@@ -40,6 +40,7 @@ AppState createRemoteState(Uri server, {AppLanguage? language}) {
     ai: SimulatedAiService(),
     language: language ?? AppLanguage.en,
     seenStatusCounts: const {'R-1': 2, 'R-2': 1, 'R-3': 3},
+    useDemoPosition: false,
   );
 }
 

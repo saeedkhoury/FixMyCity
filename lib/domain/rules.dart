@@ -75,7 +75,7 @@ bool _outsideServiceArea(String coordinates) {
   final lat = double.tryParse(parts[0].trim());
   final lng = double.tryParse(parts[1].trim());
   if (lat == null || lng == null) return false;
-  return !serviceAreas.any((a) => a.contains(lat, lng));
+  return !isServedPosition(lat, lng);
 }
 
 /// Errors for the account forms (FR-01, FR-02, FR-06).

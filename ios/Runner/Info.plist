@@ -75,6 +75,8 @@
 	<string>FixMyCity connects to the demo server on your local network so the app and the municipal console stay in sync.</string>
 	<key>NSCameraUsageDescription</key>
 	<string>FixMyCity uses the camera to take a photo of the problem you report.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>FixMyCity uses your position to add the place of the problem you report. You can type the place instead.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>FixMyCity lets you choose a photo of the problem you report.</string>
 </dict>

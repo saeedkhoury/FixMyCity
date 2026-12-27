@@ -109,6 +109,9 @@ const Map<String, String> stringsHe = {
   'settings.demoTitle': 'פקדי הדגמה',
   'settings.demoAi': 'שירות הבינה המלאכותית המדומה זמין',
   'settings.demoAiHint': 'כבו כדי להראות מה קורה כשהבינה המלאכותית לא זמינה.',
+  'settings.demoPosition': 'שימוש במיקום הדגמה בטבריה',
+  'settings.demoPositionHint':
+      'ההדגמה מקבלת דיווחים רק משם. כבו כדי להשתמש במיקום האמיתי של המכשיר.',
   'new.title': 'דיווח חדש',
   'new.photos': 'תמונות ({n} מתוך 3, לפחות אחת חובה)',
   'new.addPhoto': 'הוספת תמונה',
@@ -137,6 +140,11 @@ const Map<String, String> stringsHe = {
   'new.useCurrent': 'שימוש במיקום הנוכחי',
   'new.locating': 'מאתר את המיקום שלך…',
   'new.detected': 'המיקום הנוכחי אותר',
+  'new.locationDenied': 'הגישה למיקום כבויה עבור FixMyCity. הקלידו את המיקום, או אפשרו גישה בהגדרות המכשיר.',
+  'new.locationUnavailable':
+      'לא הצלחנו לאתר את המיקום שלך. הקלידו את המיקום במקום זאת.',
+  'new.locationOutside':
+      'אתם מחוץ לאזור שההדגמה משרתת (טבריה). הקלידו את מיקום הבעיה במקום זאת.',
   'new.enterManually': 'הזנה ידנית',
   'new.typed': 'מיקום שהוקלד: {text}',
   'new.street': 'רחוב או אזור ציבורי',
