@@ -2,12 +2,16 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:fixmycity/data/photo_metadata.dart';
 import 'package:fixmycity/data/report_gateway.dart';
 import 'package:fixmycity/data/report_repository.dart';
 import 'package:fixmycity/data/seed_data.dart';
 import 'package:fixmycity/domain/models.dart';
 import 'package:fixmycity/server/demo_server.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+
+import 'photo_samples.dart';
 
 ReportDraft _draft(String id, List<ReportPhoto> photos) => ReportDraft(
   submissionId: id,
@@ -381,11 +385,20 @@ void main() {
     });
 
     test('photo ids cannot be guessed', () async {
-      final photo = await app.uploadPhoto(
-        Uint8List.fromList([0x89, 0x50, 0x4E, 0x47]),
-        'image/png',
-      );
+      final photo = await app.uploadPhoto(pngPhoto(), 'image/png');
       expect(photo.id, matches(RegExp(r'^[0-9a-f]{32}$')));
+    });
+
+    test('a stored PNG and WebP hold no metadata (NFR-V1)', () async {
+      for (final (bytes, type) in [
+        (pngPhoto(extra: [pngChunk('eXIf', secret)]), 'image/png'),
+        (webpPhoto(extra: [webpChunk('EXIF', secret)]), 'image/webp'),
+      ]) {
+        final photo = await app.uploadPhoto(bytes, type);
+        final served = await http.get(Uri.parse(app.photoUrl(photo.url!)));
+        expect(served.statusCode, 200);
+        expect(latin1.decode(served.bodyBytes), isNot(contains(secretText)));
+      }
     });
 
     test('a JPEG that cannot be parsed is refused, not stored', () {
