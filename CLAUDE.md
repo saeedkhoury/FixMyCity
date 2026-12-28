@@ -12,9 +12,10 @@ description, see possible duplicate reports, and track report status. A **simula
 municipal operator interface lets reports be reviewed and updated.
 
 - Course proposal approval: **NOT YET CONFIRMED** (see `docs/course/COURSE-REQUIREMENTS.md`).
-- PRD v1.2 submitted on Moodle. Current phase: **feature PRDs and specifications —
-  documentation only.** No application code, no new dependencies, no backend set up. See
-  `HANDOFF.md` and `BUILD-STATE.md` for exact status and next steps.
+- PRD v1.2 and Sprint 01 are submitted on Moodle. The MVP (resident app, municipal CRM and a local
+  demo server) is in `main`: in-memory data, simulated sign-in and simulated AI. Firebase is chosen
+  but not set up; the AI provider is not chosen. See `HANDOFF.md` and `BUILD-STATE.md` for exact
+  status and next steps.
 
 ## Document map
 
@@ -27,7 +28,7 @@ municipal operator interface lets reports be reviewed and updated.
 | `BUILD-STATE.md` | pro-build stage, gates, decisions, backlog, services. |
 | `docs/product/PRD.md` | PRD v1.2 (submitted): the source of truth for requirements. |
 | `docs/product/DECISION-REGISTER.md` | Every product and architecture decision (D-, DP-). |
-| `docs/product/features/` | One feature PRD per feature (C-01 to C-32, X-01) and the ownership index. |
+| `docs/product/features/` | One feature PRD per feature (C-01 to C-35, X-01) and the ownership index. |
 | `specs/` | One spec-kit specification per feature; governs implementation. |
 | `.specify/memory/constitution.md` | spec-kit constitution (principles every spec, plan and task must follow). |
 | `docs/architecture/ARCHITECTURE.md` | Layering, state, AI boundary, backend (Firebase, ADR-0001). |
@@ -40,6 +41,7 @@ municipal operator interface lets reports be reviewed and updated.
 ## Commands
 
 ```bash
+flutter --version               # must be 3.47.9, as in CI
 flutter pub get                 # install dependencies
 flutter run                     # run on a connected device/emulator
 dart format .                   # format

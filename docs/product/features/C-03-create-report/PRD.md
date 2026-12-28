@@ -237,6 +237,11 @@ Built in the FixMyCity Flutter app (`lib/`, pull request #38). The MVP uses synt
 - FR-20 and AC-13.1: every failure to reach the server shows the same "could not confirm" message; there is no separate "not submitted" message and no Retry button (Submit is pressed again). The wait is 10 seconds, not the 15 seconds of NFR-R4, and the upload limits of NFR-R4 (30 and 120 seconds) are not built. Without the demo server the in-memory store cannot fail, so this path is shown only with the server.
 - AC-05.6: a refusal by the service shows the general message "You are not allowed to do this." instead of naming the problem.
 
+**Changes after Sprint 01 (2026-12-27)**
+
+- "Use current location" now asks the device for its real position (D-169, C-05). The first gap above is closed; the demo place is a switch in Settings.
+- A report whose chosen duplicate has just ended is kept as a problem of its own (D-164).
+
 ## Open questions
 
 - [ ] OQ-11 — Which photo formats are accepted, and are the NFR-P7 limits confirmed by tests with

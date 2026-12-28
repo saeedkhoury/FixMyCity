@@ -172,6 +172,10 @@ Built in the FixMyCity Flutter app (`lib/`, pull request #38). The MVP uses synt
 - The device position is simulated (FR-14, C-05), so a refusal of location access (AC-07.1) cannot happen in the MVP; typing the location is always offered next to "Use current location".
 - The public street or area is entered separately (FR-68, C-13).
 
+**Changes after Sprint 01 (2026-12-27)**
+
+- The device position is real (D-169, C-05), so AC-07.1 can happen: a refusal is explained and typing the location stays possible. Tests: `test/location_test.dart`.
+
 ## Open questions
 
 - None specific to C-06. OQ-10 (demonstration city) affects test data only.

@@ -133,13 +133,16 @@ Owned by the cross-cutting document X-01 (D-139); listed here by reference.
   PRD v1.2.)
 - [ ] OQ-17 — Distance, statuses considered and number shown (values proposed: 100 m; Submitted, In
   Review, In Progress; three).
-- [ ] **The MVP demonstration deviates from FR-22 — team decision needed.** On branch
-  `feat/mvp-demo` (not committed), duplicates were moved into the MVP and work differently: matching
+- [ ] **The MVP demonstration deviates from FR-22 — team decision needed.** In the MVP
+  (merged with pull request #38), duplicates were moved into the MVP and work differently: matching
   by the same category on the same street text instead of 100 metres from coordinates; other
   residents' descriptions shown (FR-22 excludes the description); and the Resident can add their
   report to the existing one (PRD Section 7.5 excludes "me too", and FR-55 makes linking an Operator
-  action). This is open item 0 in the MVP branch's `HANDOFF.md`. Until the team records a decision,
+  action). This is open item 0 in `HANDOFF.md`. Until the team records a decision,
   this PRD and the spec follow FR-22 as written.
+
+- Fixed on 2026-12-27: withdrawing an original, joining a finished problem and matching street names
+  (D-162 to D-166). The question above stays open.
 
 ## Risks
 

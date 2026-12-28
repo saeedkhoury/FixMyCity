@@ -192,6 +192,12 @@ Built in the FixMyCity Flutter app (`lib/`, pull request #38). The MVP uses synt
 - NFR-R4: a photo upload stops after 10 seconds; the 30-second and 120-second upload limits are not built.
 - Photos are chosen one at a time, so AC-08.5 (several selected at once) does not arise. Real-device camera tests are pending (OQ-23).
 
+**Changes after Sprint 01 (2026-12-27)**
+
+- PNG and WebP photos lose their hidden data too, and one that cannot be read is refused (NFR-V1). JPEG photos keep only their rotation (D-168). Code: `lib/data/photo_metadata.dart`; tests: `test/photo_metadata_test.dart`, `test/demo_server_test.dart`.
+- The type is read from the photo itself, so a PNG chosen on a phone is no longer refused.
+- Still open: the server does not check the 1,600-pixel and 2 MB limits (NFR-P7).
+
 ## Open questions
 
 - [ ] OQ-11 — Which photo formats are accepted, and are the NFR-P7 limits confirmed by tests with

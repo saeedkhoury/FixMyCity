@@ -546,3 +546,19 @@ Issue [#45](https://github.com/saeedkhoury/FixMyCity/issues/45). Fdl Abo Shaheen
 - FR-22, FR-52, FR-55 and FR-56: duplicate suggestions, filters, duplicate links and counts cover one area or the Operator's areas (D-148).
 
 Unchanged: no real municipal system is connected, Operators cannot be created from the resident app (FR-05, NFR-S2), and history is never deleted (FR-59).
+
+## Fixes and preparation after Sprint 01 (drafted 2026-12-27)
+
+Choices made while fixing the MVP. PRD v1.2 is not edited.
+
+| ID | Topic | Decision | Status |
+|---|---|---|---|
+| D-162 | Withdrawing a report that others joined | The oldest open report that joined it becomes the original, and the others move to it, so nobody's problem disappears because one person withdrew | PROPOSED (drafted with Claude Code, 2026-12-27; approving the pull request confirms it) |
+| D-163 | Changes made by the service | A history entry made by the service itself, such as D-162, names "Automatic" instead of a person | PROPOSED (drafted with Claude Code, 2026-12-27; approving the pull request confirms it) |
+| D-164 | Joining a problem that has just ended | If the chosen problem was finished or changed category in the meantime, the report is kept as a problem of its own. It is never lost and never joined to a finished problem | PROPOSED (drafted with Claude Code, 2026-12-27; approving the pull request confirms it) |
+| D-165 | A rejected original with open duplicates | The problem stays in the Operator's list while a joined report is still open | PROPOSED (drafted with Claude Code, 2026-12-27; approving the pull request confirms it) |
+| D-166 | Same street | Two street names match when their words match, ignoring words such as "street" in the three languages. House numbers must match when both have one. Names are not translated between languages | PROPOSED (drafted with Claude Code, 2026-12-27; approving the pull request confirms it) |
+| D-167 | Progress of a joined report | The owner of a joined report sees the status of the original next to their own, and gets the "Updated" marker when it changes. Their own report is not closed automatically (FR-55) | PROPOSED (drafted with Claude Code, 2026-12-27; approving the pull request confirms it) |
+| D-168 | Rotation of a photo | A stored JPEG keeps its rotation and no other hidden data, otherwise phone photos lie on their side. PNG and WebP keep only what is needed to draw them (NFR-V1) | PROPOSED (drafted with Claude Code, 2026-12-27; approving the pull request confirms it) |
+| D-169 | Device position | The package `geolocator` 14.2.0 (MIT licence) asks for the position, only when the Resident presses the button. A phone uses its real position; a demo control in Settings answers with a place in Tiberias instead. With a real position the Resident types the street until an address lookup is chosen (OQ-04) | PROPOSED (drafted with Claude Code, 2026-12-27; approving the pull request confirms it) |
+| D-170 | How the AI provider is chosen | ADR-0003: no free plan that trains on photos; Claude Haiku 5.5 and GPT-6 Luna are tested first; Gemini only after the team answers the question about users under 18; the best result on the team's own 120 photos wins. OpenAI is added to the D-068 shortlist, as in PRD Section 11.3 | PROPOSED (drafted with Claude Code, 2026-12-27; approving the pull request confirms it) |

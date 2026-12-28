@@ -15,6 +15,8 @@ the CRM (right window). Whoever is not clicking is talking.
 - CRM at `http://localhost:8091/crm/`, signed in as `operator@example.com` /
   `operator123`, on the Reports Queue.
 - Dana ready to sign in: `dana@example.com` / `resident123`.
+- In the app: Settings → Demo controls → **"Use a demo position in Tiberias" on**, otherwise the
+  classroom's real position is refused.
 - No amber "not connected to the CRM" banner in the app. If it shows, reload from
   `:8091/app/`.
 

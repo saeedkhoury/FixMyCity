@@ -1,7 +1,8 @@
 # Architecture — FixMyCity
 
-**Status: DRAFT (Phase 0).** Nothing here is implemented. Decisions marked *Open* must be
-recorded here (and in `CHANGELOG.md`) when made.
+**Status: DRAFT, partly built.** The MVP in `main` follows the principles below with a simpler layout
+(section 2). The Firebase part is decided but not built. Decisions marked *Open* must be recorded here
+(and in `CHANGELOG.md`) when made.
 
 ## 1. Principles
 - Keep it simple enough for two students in ~13 weeks (KISS, YAGNI).
@@ -9,7 +10,23 @@ recorded here (and in `CHANGELOG.md`) when made.
 - Immutable state, small files (<800 lines), feature-first organization.
 - AI is behind an interface; the app works without it.
 
-## 2. Proposed layout (feature-first)
+## 2. Layout
+
+**What exists today (MVP):**
+
+```
+lib/
+  main.dart, app.dart   # resident app
+  main_crm.dart, crm/   # municipal CRM
+  server/               # local demo server
+  domain/               # models and rules
+  data/                 # repository, gateways, AI, location, photo metadata
+  state/                # AppState and the New Report controller
+  l10n/                 # English, Arabic and Hebrew texts
+  ui/                   # theme, widgets, screens
+```
+
+**Proposed for the product (feature-first):**
 
 ```
 lib/
@@ -33,9 +50,10 @@ integration_test/       # end-to-end flows (planned)
 The exact folder names may change during Phase 1; the dependency rule should not:
 `presentation → domain ← data`. Domain depends on nothing Flutter-specific.
 
-## 3. State management — *Open*
-Candidates: Riverpod (testable, compile-safe), BLoC/Cubit, Provider. Decide in Phase 1 using
-`dart-flutter-patterns`; choose one and use it everywhere. Dependencies are **not** installed yet.
+## 3. State management — *Open for the product*
+The MVP uses Flutter's own `ChangeNotifier` with an inherited `AppScope`; no package is needed.
+Candidates if it no longer fits: Riverpod (testable, compile-safe), BLoC/Cubit, Provider. Choose one
+and use it everywhere.
 
 ## 4. Data and backend — *Decided: Firebase (2026-12-03)*
 
@@ -103,7 +121,10 @@ UI → AiAssistService (interface) → [provider adapter] → backend/proxy → 
 - Interface methods (draft): `classify(image) → Suggestion{category | noSuggestion}`, `describe(image, category) → Suggestion{text}`, `findDuplicates(report) → List<Candidate>`.
 - All results are *suggestions* without any confidence value shown (PRD FR-25); the UI requires user confirmation.
 - Timeouts, retries, and a manual fallback are mandatory. Failures never block report creation.
-- Model/service choice: *Open*. Record in `AI-USAGE-LOG.md` once chosen.
+- Model/service choice: *Open*. How it is chosen: [ADR-0003](adr/0003-ai-provider.md) and the
+  [evaluation plan](../process/AI-EVALUATION-PLAN.md).
+- In the MVP: `AiGuard` in `lib/data/ai_service.dart` stands in front of any provider. No connection, an
+  error or no answer within 10 seconds becomes "No Suggestion".
 - Duplicate detection start simple: same category + distance threshold + time window, optionally text/image similarity later.
 
 ## 6. Cross-cutting concerns
@@ -128,9 +149,10 @@ EXIF/GPS stripped from stored images unless consented; least-privilege backend r
 
 Coverage target: 80% for domain/data logic.
 
-## 7. Dependencies (planned, **not installed**)
-`flutter_localizations`, `intl`, a state-management package, `go_router` (maybe), image picker,
-geolocator/permission handling, `mocktail`, `integration_test`. Add one at a time with justification.
+## 7. Dependencies
+Installed: `flutter_localizations`, `cupertino_icons`, `http`, `image_picker`, `flutter_map`, `latlong2`,
+`geolocator` (D-169). Planned: Firebase packages, `integration_test`. Add one at a time with
+justification.
 
 ## 8. Decision log
 
@@ -139,7 +161,8 @@ geolocator/permission handling, `mocktail`, `integration_test`. Add one at a tim
 | 2026-11-01 | Backend undecided; Firebase and Supabase documented as options | Superseded |
 | 2026-12-03 | Backend: Firebase (Auth, Firestore, Storage, Cloud Functions), Blaze plan set up later by the team ([ADR-0001](adr/0001-backend-firebase.md)) | Accepted |
 | 2026-11-01 | Feature-first layout, repository interfaces | Proposed |
-| — | State management | Open |
-| — | AI provider/model | Open |
+| — | State management | Open (the MVP uses `ChangeNotifier`) |
+| 2026-12-27 | How the AI provider is chosen ([ADR-0003](adr/0003-ai-provider.md)); the provider itself is open | Proposed |
+| 2026-12-27 | Device position with `geolocator` 14.2.0 (D-169) | Proposed |
 | 2026-12-07 | CRM map: `flutter_map` + `latlong2` with OpenStreetMap tiles (free, no key or billing). Operator areas are defined in code only (`service_area.dart`). MVP serves Tiberias only. Public OSM tile servers are for demo/small use; a roll-out needs a paid or self-hosted tile source (`MAP_TILES` define). Google Maps not used (needs billing and a key). | Decided (Saeed) |
 | 2026-12-23 | Areas with borders, Operators limited to their areas, Platform Admin role, admin web app in this repository ([ADR-0002](adr/0002-admin-app-and-area-scoping.md)). It would replace the code-only areas of 2026-12-07 when built | Proposed |

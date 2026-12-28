@@ -27,6 +27,9 @@ Open two browser windows side by side (or one on the projector, one on a phone):
 - The server keeps data in memory. Restarting it resets the demo to the seed data.
   Do not restart it during the talk.
 
+- **Before you start: Settings → Demo controls → switch on "Use a demo position in Tiberias"** in the resident
+  app. Reports are accepted only inside Tiberias, so a real position in the classroom is refused.
+
 ## Story (follow in order)
 
 1. **Problem (30 s).** Citizens report city problems; the city must triage them.
@@ -52,7 +55,7 @@ Open two browser windows side by side (or one on the projector, one on a phone):
    refresh. Try Reject without a reason: it is refused (FR-48).
 7. **Duplicate management (1 min).** CRM, Duplicate Reports: link and unlink a
    report; counts and priority change in the CRM and in the resident's app.
-8. **Other CRM pages (1 min).** Dashboard, City Map (OpenStreetMap; it plots the coordinates the reports carry; "Use current location" in this demo writes fixed demo coordinates, not a real GPS reading),
+8. **Other CRM pages (1 min).** Dashboard, City Map (OpenStreetMap; it plots the coordinates the reports carry; "Use current location" is a real GPS reading unless the demo position is switched on),
    Analytics, Categories, Users & Operators, Settings.
 9. **Withdraw (30 s).** In the app open a report that is still Submitted, then
    Withdraw report and confirm. It stays in My Reports as Withdrawn and the CRM
@@ -67,7 +70,8 @@ Open two browser windows side by side (or one on the projector, one on a phone):
 - Not built (Should/Could in the PRD): pin-drag location (FR-21), operator category
   correction (FR-53), self-service account deletion (FR-75), residents' City Reports
   map (FR-76), AI description and priority (FR-33, FR-73).
-- Photos: the server strips EXIF from JPEGs; PNG/WebP are stored unchanged (known limit, NFR-V1).
+- Photos: the server removes hidden data, such as the place, from every photo (NFR-V1). It does not yet
+  check the photo's size in pixels (NFR-P7).
 - A resident who joined someone else's report is not notified of the original's later progress (the Duplicates tab shows it).
 - A display-name change is sent to the server once; if the server is unreachable at that moment the CRM keeps the old name.
 - Arabic and Hebrew strings still need a native-speaker check.

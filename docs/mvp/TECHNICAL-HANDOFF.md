@@ -1,6 +1,6 @@
 # FixMyCity — technical handoff: MVP app and municipal CRM
 
-Date: 3 December 2026 · Branch: `feat/mvp-demo` (local, **not committed**) · Flutter 3.47.9 / Dart 3.13
+Date: 3 December 2026, updated 27 December 2026 · merged into `main` · Flutter 3.47.9 / Dart 3.13
 
 This document is for whoever continues the code. It explains what was built, how the parts fit,
 where everything lives, how to run and test it, what is simulated, and what is still open.
@@ -30,7 +30,7 @@ Settings. Both sets of changes are in the working tree and pass the same test su
 ```bash
 cd ~/Developer/FixMyCity
 flutter pub get
-flutter test                 # 95 tests, about 80.5 % line coverage
+flutter test                 # 284 tests
 flutter analyze              # no issues
 tool/demo.sh                 # builds both web apps and starts the server on :8091
 ```
@@ -142,7 +142,7 @@ JSON dates are UTC ISO-8601 (`2026-12-03T10:05:00.000Z`); enums are sent by name
 | `POST /api/reports/<id>/status` | `{user, seenVersion, to, note, reason}` | Operator | `{report}`; refuses wrong transitions, final statuses, missing reason, stale `seenVersion` |
 | `POST /api/reports/<id>/hidden` | `{user, hidden, reason}` | Operator | `{report}` |
 | `POST /api/users/rename` | `{user}` | the user | renames the owner on their reports (2–40 chars) |
-| `POST /api/photos` | raw bytes, `image/jpeg│png│webp`, ≤ 8 MB | anyone | `{id, url}`; JPEG metadata removed |
+| `POST /api/photos` | raw bytes, `image/jpeg│png│webp`, ≤ 8 MB | anyone | `{id, url}`; hidden data removed (JPEG, PNG and WebP) |
 | `GET /api/photos/<id>` | — | anyone with the id | the image |
 | `POST /api/reset` | `{user}` | Operator | demo data back to the seed |
 
@@ -196,7 +196,6 @@ Fixed, each with a regression test in `test/demo_server_test.dart`:
   can act as an Operator. Use `--local` outside the classroom. Never expose it to the internet.
 - Accounts and passwords are in memory per client (`AuthService`), not on the server.
 - Data is lost when the server stops.
-- PNG/WebP metadata is not stripped; removing EXIF also drops the JPEG orientation tag.
 
 ## 9. Testing
 
@@ -209,9 +208,13 @@ Fixed, each with a regression test in `test/demo_server_test.dart`:
 | `demo_server_test.dart` | **Real server + `RemoteGateway`**: app → CRM, CRM → app, per-role visibility, retries, stale, uploads, reset, offline, and the security fixes |
 | `crm_test.dart` | CRM sign-in (operators only), status update, live NEW notification, JSON round trip |
 | `duplicates_test.dart`, `duplicates_ui_test.dart` | Duplicate suggestions, joining, priority order |
+| `photo_metadata_test.dart` | Hidden data removed from JPEG, PNG and WebP photos |
+| `location_test.dart` | Real position: refusal, time limit, outside the area, demo switch |
+| `joined_report_status_test.dart` | A joined report follows its original |
+| `ai_guard_test.dart` | Every AI failure ends in "no suggestion" |
 | `widget_test.dart` | App journeys: Guest, Resident submit with AI, missing fields, Operator update, RTL |
 
-Total **95 tests**, line coverage **≈ 80.5 %** (`flutter test --coverage`). CI
+Total **284 tests**, line coverage **≈ 84.7 %** on 27 December 2026 (`flutter test --coverage`). CI
 (`.github/workflows/flutter-ci.yml`) runs format check, analyze and tests; all pass locally.
 Widget tests use a 390 × 844 phone and a 1440 × 1000 desktop.
 
