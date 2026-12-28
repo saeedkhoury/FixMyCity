@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
 
+import '../../data/photo_metadata.dart';
 import '../../data/report_gateway.dart';
 import '../../data/report_repository.dart';
 import '../../data/seed_data.dart';
@@ -492,7 +493,7 @@ Future<ReportPhoto?> _pickAndUpload(
     );
     if (file == null) return null;
     final bytes = await file.readAsBytes();
-    final type = file.mimeType ?? 'image/jpeg';
+    final type = photoTypeOf(bytes) ?? file.mimeType ?? 'image/jpeg';
     return await state.gateway.uploadPhoto(bytes, type);
   } on GatewayOfflineException {
     if (context.mounted) showMessage(context, s.t('common.offline'));

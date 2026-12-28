@@ -13,6 +13,7 @@ import 'dart:io';
 import 'dart:math';
 import 'dart:typed_data';
 
+import '../data/photo_metadata.dart';
 import '../data/report_json.dart';
 import '../data/report_repository.dart';
 import '../data/seed_data.dart';
@@ -28,7 +29,6 @@ const int _maxJsonBytes = 64 * 1024;
 const int _maxDiscardedBytes = 4 * 1024 * 1024;
 const int _maxStoredPhotos = 60;
 const int _maxStoredPhotoBytes = 150 * 1024 * 1024;
-const Set<String> _photoTypes = {'image/jpeg', 'image/png', 'image/webp'};
 
 class _HttpError implements Exception {
   const _HttpError(this.status, this.code);
@@ -317,7 +317,7 @@ class DemoServer {
 
   Future<void> _upload(HttpRequest request) async {
     final type = request.headers.contentType?.mimeType ?? '';
-    if (!_photoTypes.contains(type)) {
+    if (!photoTypes.contains(type)) {
       throw const _HttpError(415, 'photoType');
     }
     final stored = _photos.values.fold<int>(0, (n, p) => n + p.bytes.length);
@@ -325,16 +325,10 @@ class DemoServer {
       throw const _HttpError(507, 'photoStorageFull');
     }
     final raw = await _readLimited(request, _maxPhotoBytes);
-    // Privacy: drop EXIF/IPTC (GPS, device data) from JPEGs; a JPEG that
-    // cannot be parsed is refused rather than stored with its metadata.
-    final Uint8List bytes;
-    if (type == 'image/jpeg') {
-      final clean = stripJpegMetadata(raw);
-      if (clean == null) throw const _HttpError(415, 'photoUnreadable');
-      bytes = clean;
-    } else {
-      bytes = raw;
-    }
+    // Privacy: drop hidden data (GPS, device) from every photo; one that
+    // cannot be read is refused rather than stored with its metadata.
+    final bytes = stripPhotoMetadata(raw, type);
+    if (bytes == null) throw const _HttpError(415, 'photoUnreadable');
     final id = _randomId();
     _photos[id] = _Photo(bytes, type);
     _json(request.response, {'id': id, 'url': '/api/photos/$id'});
@@ -494,39 +488,4 @@ margin:12px 0;text-decoration:none;font-weight:700}</style></head><body>
 <a href="/crm/">Municipal CRM (for the 106 service and the municipality)</a>
 </body></html>''');
   }
-}
-
-/// Removes metadata from a JPEG: APP1 (EXIF/XMP, can hold GPS), APP13
-/// (IPTC), comments, and anything after the end-of-image marker (phones may
-/// append a second image with its own EXIF there). Returns null when the
-/// data is not a JPEG this function can parse, so the caller can refuse it.
-Uint8List? stripJpegMetadata(Uint8List data) {
-  if (data.length < 4 || data[0] != 0xFF || data[1] != 0xD8) return null;
-  final out = BytesBuilder(copy: false)..add([0xFF, 0xD8]);
-  var i = 2;
-  while (i + 4 <= data.length) {
-    if (data[i] != 0xFF) return null;
-    final marker = data[i + 1];
-    if (marker == 0xDA) return _copyScan(data, i, out);
-    final length = (data[i + 2] << 8) | data[i + 3];
-    final end = i + 2 + length;
-    if (length < 2 || end > data.length) return null;
-    final isMetadata = marker == 0xE1 || marker == 0xED || marker == 0xFE;
-    if (!isMetadata) out.add(Uint8List.sublistView(data, i, end));
-    i = end;
-  }
-  return null;
-}
-
-/// Copies from the start of scan up to and including the first end-of-image
-/// marker. Inside scan data 0xFF is always followed by 0x00 or a restart
-/// marker, so the first FF D9 is the real end.
-Uint8List? _copyScan(Uint8List data, int start, BytesBuilder out) {
-  for (var j = start + 2; j + 1 < data.length; j++) {
-    if (data[j] == 0xFF && data[j + 1] == 0xD9) {
-      out.add(Uint8List.sublistView(data, start, j + 2));
-      return out.takeBytes();
-    }
-  }
-  return null;
 }
