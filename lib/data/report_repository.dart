@@ -110,7 +110,7 @@ class ReportRepository {
     _require(user.role == UserRole.resident);
     final key = '${user.id}|${draft.submissionId}';
     final existingId = _submissionToReport[key];
-    if (existingId != null) return _find(existingId);
+    if (existingId != null) return _decorate(_find(existingId));
     if (validateDraft(draft).isNotEmpty) {
       throw const RepoException(RepoError.invalidDraft);
     }
@@ -148,7 +148,7 @@ class ReportRepository {
     );
     _reports.add(report);
     _submissionToReport[key] = report.id;
-    return report;
+    return _decorate(report);
   }
 
   /// FR-46 to FR-50: an Operator status change, refused when the report

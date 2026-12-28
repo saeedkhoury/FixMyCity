@@ -7,6 +7,7 @@ import 'package:fixmycity/data/report_gateway.dart';
 import 'package:fixmycity/data/report_repository.dart';
 import 'package:fixmycity/data/seed_data.dart';
 import 'package:fixmycity/domain/models.dart';
+import 'package:fixmycity/domain/rules.dart';
 import 'package:fixmycity/server/demo_server.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
@@ -264,6 +265,35 @@ void main() {
         .firstWhere((l) => l.isOriginal);
     expect(original.status, ReportStatus.inProgress);
     expect(original.category, ReportCategory.roadAndPotholes);
+  });
+
+  test('a joined report carries the status of its original (FR-55)', () async {
+    final sent = await app.submit(
+      demoResident,
+      ReportDraft(
+        submissionId: 's-joined',
+        photos: [samplePhotos.first],
+        category: ReportCategory.sidewalks,
+        locationText: 'Near the school',
+        coordinates: null,
+        streetOrArea: 'Ha-Yarden Street',
+        description: '',
+        ai: const AiRecord(),
+        duplicateOf: 'R-4',
+      ),
+    );
+    expect(followedStatus(sent), ReportStatus.inReview);
+    final original = crm.cache.reportFor(demoOperator, 'R-4');
+    await crm.changeStatus(
+      demoOperator,
+      'R-4',
+      seenVersion: original.version,
+      to: ReportStatus.resolved,
+    );
+    await app.refresh();
+    final mine = app.cache.reportFor(demoResident, sent.id);
+    expect(followedStatus(mine), ReportStatus.resolved);
+    expect(mine.status, ReportStatus.submitted);
   });
 
   test('a resident cannot change a status on the server', () {

@@ -10,6 +10,7 @@ import 'package:flutter/material.dart';
 import '../../data/report_gateway.dart';
 import '../../data/report_repository.dart';
 import '../../domain/models.dart';
+import '../../domain/rules.dart';
 import '../../l10n/strings.dart';
 import '../../state/app_state.dart';
 import '../theme.dart';
@@ -163,6 +164,12 @@ class _DetailsTab extends StatelessWidget {
                 label: s.t('detail.status'),
                 child: StatusChip(report.status),
               ),
+              if (followedStatus(report) case final status?)
+                DetailRow(
+                  icon: Icons.link,
+                  label: s.t('detail.originalReport'),
+                  child: StatusChip(status),
+                ),
             ],
           ),
         ),

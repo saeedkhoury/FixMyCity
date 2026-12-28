@@ -43,6 +43,11 @@ bool isProblemFinished(IssueGroup group) =>
 bool canTransition(ReportStatus from, ReportStatus to) =>
     nextStatuses(from).contains(to);
 
+/// The status of the problem [report] was joined to, which its owner follows
+/// (FR-55). Null for a report of its own, and for one that is finished itself.
+ReportStatus? followedStatus(Report report) =>
+    isFinal(report.status) ? null : report.original?.status;
+
 /// True when the text has at least one character that is not a space.
 bool hasText(String? value) => value != null && value.trim().isNotEmpty;
 
