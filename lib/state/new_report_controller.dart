@@ -44,7 +44,10 @@ class NewReportController extends ChangeNotifier {
   bool _streetFromPosition = false;
   String _description = '';
   Set<DraftField> _errors = const {};
-  String? _duplicateOf;
+
+  /// The Resident's "same problem" answer, with the category and street it
+  /// was given for.
+  ({String? id, ReportCategory? category, String street})? _duplicateAnswer;
 
   List<ReportPhoto> get photos => List.unmodifiable(_photos);
   ReportCategory? get category => _category;
@@ -60,7 +63,18 @@ class NewReportController extends ChangeNotifier {
   Set<DraftField> get errors => _errors;
 
   /// The existing problem this report was joined to (null: a new problem).
-  String? get duplicateOf => _duplicateOf;
+  /// It counts only for the category and street it was found for, however
+  /// those changed since (typed, detected, or a new AI suggestion).
+  String? get duplicateOf {
+    final answer = _duplicateAnswer;
+    if (answer == null ||
+        answer.category != _category ||
+        answer.street != _streetOrArea.trim()) {
+      return null;
+    }
+    return answer.id;
+  }
+
   bool get canAddPhoto => _photos.length < maxPhotos;
 
   /// AC-13.5 (DP-06): true when the form holds entries that were not
@@ -153,12 +167,15 @@ class NewReportController extends ChangeNotifier {
   /// The Resident chose "same problem" (or "different problem" with null).
   /// A warning only: it never blocks a submission.
   void setDuplicateOf(String? id) {
-    _duplicateOf = id;
+    _duplicateAnswer = (
+      id: id,
+      category: _category,
+      street: _streetOrArea.trim(),
+    );
     notifyListeners();
   }
 
   void selectCategory(ReportCategory category) {
-    _duplicateOf = null; // the link was found for another category
     _category = category;
     _categoryFromAi = false; // a manual choice, recorded as such (FR-32)
     _clearError(DraftField.category);
@@ -197,7 +214,6 @@ class NewReportController extends ChangeNotifier {
   }
 
   void setStreetOrArea(String value) {
-    _duplicateOf = null; // the link was found for another street
     _streetOrArea = value;
     _streetFromPosition = false;
     if (hasText(value)) _clearError(DraftField.streetOrArea);
@@ -217,7 +233,7 @@ class NewReportController extends ChangeNotifier {
     coordinates: _coordinates,
     streetOrArea: _streetOrArea,
     description: _description,
-    duplicateOf: _duplicateOf,
+    duplicateOf: duplicateOf,
     ai: AiRecord(
       suggested: _suggestion,
       suggestedAt: _suggestedAt,

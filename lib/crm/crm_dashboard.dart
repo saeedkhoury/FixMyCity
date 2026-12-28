@@ -363,9 +363,11 @@ IconData _activityIcon(HistoryEntry e) => switch (e.kind) {
 /// "Report #FM-2 moved to In Progress, by Operator".
 String describeActivity(Strings s, ActivityEvent e) {
   final id = reportLabel(e.report.id);
-  final who = e.entry.actor == HistoryActor.operator
-      ? s.t('detail.byOperator')
-      : userText(e.report.ownerName);
+  final who = switch (e.entry.actor) {
+    HistoryActor.operator => s.t('detail.byOperator'),
+    HistoryActor.resident => userText(e.report.ownerName),
+    HistoryActor.service => s.t('detail.byService'),
+  };
   final what = switch (e.entry.kind) {
     HistoryKind.created => s.t('crm.act.created', {'id': id}),
     HistoryKind.statusChange => s.t('crm.act.status', {

@@ -26,7 +26,8 @@ enum ReportStatus {
 enum UserRole { resident, operator }
 
 /// Who made a history entry (FR-58).
-enum HistoryActor { resident, operator }
+/// [service]: the app itself, when no person made the change.
+enum HistoryActor { resident, operator, service }
 
 /// What a history entry records.
 enum HistoryKind { created, statusChange, hidden, shown, linked, unlinked }

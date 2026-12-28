@@ -77,6 +77,59 @@ void main() {
       expect(resolved, isEmpty);
     });
 
+    test('matches whole street words, not single letters', () {
+      List<String> ids(String street) => _repo()
+          .possibleDuplicates(
+            demoResident,
+            category: ReportCategory.sidewalks,
+            streetOrArea: street,
+          )
+          .map((c) => c.id)
+          .toList();
+      expect(ids('e'), isEmpty);
+      expect(ids('Street'), isEmpty);
+      expect(ids('Yard'), isEmpty);
+      expect(ids('Ha-Yarden St.'), contains('R-4'));
+      expect(ids('ha yarden 12'), contains('R-4'));
+    });
+
+    test('street words are recognised in Arabic and Hebrew too', () {
+      final repo = _repo();
+      final he = repo.submit(otherResident, _draft('he', street: 'רחוב הרצל'));
+      final ar = repo.submit(
+        otherResident,
+        _draft('ar', street: 'شارع الجليل'),
+      );
+      List<String> ids(String street) => repo
+          .possibleDuplicates(
+            demoResident,
+            category: ReportCategory.sidewalks,
+            streetOrArea: street,
+          )
+          .map((c) => c.id)
+          .toList();
+      expect(ids('הרצל 5'), [he.id]);
+      expect(ids("רח' הרצל"), [he.id]);
+      expect(ids('الجليل'), [ar.id]);
+      expect(ids('רחוב'), isEmpty);
+    });
+
+    test('different house numbers on one street are different places', () {
+      final repo = _repo();
+      final five = repo.submit(otherResident, _draft('n5', street: 'Herzl 5'));
+      List<String> ids(String street) => repo
+          .possibleDuplicates(
+            demoResident,
+            category: ReportCategory.sidewalks,
+            streetOrArea: street,
+          )
+          .map((c) => c.id)
+          .toList();
+      expect(ids('Herzl 50'), isEmpty);
+      expect(ids('5'), isEmpty);
+      expect(ids('Herzl'), [five.id]);
+    });
+
     test('a candidate carries the public fields and the report count', () {
       final c = _repo()
           .possibleDuplicates(
@@ -120,6 +173,30 @@ void main() {
         () => _repo().submit(demoResident, _draft('s-x', duplicateOf: 'R-999')),
         _refused(RepoError.notFound),
       );
+    });
+
+    test('joining a problem that ended meanwhile keeps the report alone', () {
+      final repo = _repo();
+      final original = repo.submit(otherResident, _draft('o'));
+      repo.withdraw(otherResident, original.id);
+      final report = repo.submit(
+        demoResident,
+        _draft('late', duplicateOf: original.id),
+      );
+      expect(report.status, ReportStatus.submitted);
+      expect(report.duplicateOf, isNull);
+    });
+
+    test('a report never joins a problem of another category', () {
+      final report = _repo().submit(
+        demoResident,
+        _draft(
+          'other-category',
+          category: ReportCategory.streetlights,
+          duplicateOf: 'R-4',
+        ),
+      );
+      expect(report.duplicateOf, isNull);
     });
 
     test('JSON keeps duplicateOf', () {
@@ -171,6 +248,120 @@ void main() {
       expect(
         () => _repo().issuesByPriority(demoResident),
         _refused(RepoError.notAllowed),
+      );
+    });
+  });
+
+  group('the first reporter leaves a problem others also reported', () {
+    /// `otherResident` reports, then three more reports join.
+    (ReportRepository, Report, List<Report>) group() {
+      var now = _now;
+      final repo = ReportRepository(clock: () => now);
+      final original = repo.submit(otherResident, _draft('o'));
+      final joined = [
+        for (var i = 0; i < 3; i++)
+          () {
+            now = now.add(const Duration(hours: 1));
+            return repo.submit(
+              demoResident,
+              _draft('j$i', duplicateOf: original.id),
+            );
+          }(),
+      ];
+      now = now.add(const Duration(hours: 1));
+      return (repo, original, joined);
+    }
+
+    test('withdrawing hands the problem to the oldest open report', () {
+      final (repo, original, joined) = group();
+      final withdrawn = repo.withdraw(otherResident, original.id);
+      expect(withdrawn.status, ReportStatus.withdrawn);
+      final lead = repo.reportFor(demoOperator, joined.first.id);
+      expect(lead.duplicateOf, isNull);
+      expect(lead.duplicateCount, 2);
+      expect(
+        lead.linked.map((l) => l.id),
+        unorderedEquals([joined[1].id, joined[2].id]),
+      );
+      expect(repo.reportFor(demoOperator, joined[1].id).duplicateOf, lead.id);
+      expect(repo.reportFor(demoOperator, original.id).linked, isEmpty);
+      expect(repo.reportFor(demoOperator, original.id).duplicateCount, 0);
+    });
+
+    test('the open reports stay above a problem reported once', () {
+      final (repo, original, joined) = group();
+      final single = repo.submit(
+        demoResident,
+        _draft('single', street: 'Elsewhere'),
+      );
+      repo.withdraw(otherResident, original.id);
+      expect(repo.issuesByPriority(demoOperator).map((g) => g.original.id), [
+        joined.first.id,
+        single.id,
+        original.id,
+      ]);
+    });
+
+    test('the move is recorded as automatic, not as a person', () {
+      final (repo, original, joined) = group();
+      repo.withdraw(otherResident, original.id);
+      final lead = repo.reportFor(demoOperator, joined.first.id).history.last;
+      expect(lead.kind, HistoryKind.unlinked);
+      expect(lead.note, original.id);
+      expect(lead.actor, HistoryActor.service);
+      final moved = repo.reportFor(demoOperator, joined.last.id).history.last;
+      expect(moved.kind, HistoryKind.linked);
+      expect(moved.note, joined.first.id);
+      expect(moved.actor, HistoryActor.service);
+    });
+
+    test('nothing moves when no joined report is still open', () {
+      final (repo, original, joined) = group();
+      for (final j in joined) {
+        repo.withdraw(demoResident, j.id);
+      }
+      repo.withdraw(otherResident, original.id);
+      expect(
+        repo.reportFor(demoOperator, joined.first.id).duplicateOf,
+        original.id,
+      );
+    });
+
+    test('a rejected first report does not bury the open ones', () {
+      final (repo, original, _) = group();
+      final single = repo.submit(
+        demoResident,
+        _draft('single', street: 'Elsewhere'),
+      );
+      final review = repo.changeStatus(
+        demoOperator,
+        original.id,
+        seenVersion: 1,
+        to: ReportStatus.inReview,
+      );
+      repo.changeStatus(
+        demoOperator,
+        original.id,
+        seenVersion: review.version,
+        to: ReportStatus.rejected,
+        reason: 'The photo is not clear.',
+      );
+      expect(repo.issuesByPriority(demoOperator).map((g) => g.original.id), [
+        original.id,
+        single.id,
+      ]);
+    });
+
+    test('an Operator cannot link a report to a withdrawn one', () {
+      final (repo, original, joined) = group();
+      repo.withdraw(otherResident, original.id);
+      expect(
+        () => repo.linkDuplicate(
+          demoOperator,
+          joined.first.id,
+          originalId: original.id,
+        ),
+        _refused(RepoError.finalStatus),
       );
     });
   });

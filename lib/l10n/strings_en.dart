@@ -221,6 +221,7 @@ const Map<String, String> stringsEn = {
   'detail.shown': 'Shown again in City Reports',
   'detail.byOperator': 'Operator',
   'detail.byResident': 'Resident',
+  'detail.byService': 'Automatic',
   // Operator (SCR-12 to SCR-14)
   'op.empty': 'There are no reports.',
   'op.typedLocation': 'Typed location',

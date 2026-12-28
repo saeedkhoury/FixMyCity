@@ -32,11 +32,53 @@ List<ReportStatus> nextStatuses(ReportStatus current) =>
 
 bool isFinal(ReportStatus status) => nextStatuses(status).isEmpty;
 
+/// True when nobody has to act on a problem any more. A Resolved original
+/// settles it for everyone who joined. A Rejected one says something about
+/// that report only, so joined reports that are still open keep it open.
+bool isProblemFinished(IssueGroup group) =>
+    isFinal(group.original.status) &&
+    (group.original.status == ReportStatus.resolved ||
+        group.duplicates.every((d) => isFinal(d.status)));
+
 bool canTransition(ReportStatus from, ReportStatus to) =>
     nextStatuses(from).contains(to);
 
 /// True when the text has at least one character that is not a space.
 bool hasText(String? value) => value != null && value.trim().isNotEmpty;
+
+/// Words that name the kind of road, not which road, in the app's languages.
+const Set<String> _roadWords = {
+  ...{'street', 'st', 'str', 'road', 'rd', 'avenue', 'ave'},
+  ...{'boulevard', 'blvd', 'lane', 'ln'},
+  ...{'רחוב', 'רח', 'דרך', 'שדרות', 'שד'},
+  ...{'شارع', 'طريق', 'جادة'},
+};
+
+final RegExp _wordBreak = RegExp(r'[^\p{L}\p{N}]+', unicode: true);
+final RegExp _hasLetter = RegExp(r'\p{L}', unicode: true);
+
+Set<String> _streetWords(String value) => value
+    .toLowerCase()
+    .split(_wordBreak)
+    .where((w) => w.isNotEmpty && !_roadWords.contains(w))
+    .toSet();
+
+/// True when two typed streets can be the same place: every word of one is a
+/// word of the other ("Herzl" and "Herzl St. 5", not "Herzl 5" and
+/// "Herzl 50"). Whole words only, and a number or a one or two letter word is
+/// not enough. It does not translate: "Herzl" and "הרצל" do not match.
+bool isSameStreet(String a, String b) {
+  final first = _streetWords(a);
+  final second = _streetWords(b);
+  final shared = first.intersection(second);
+  if (!shared.any(_hasLetter.hasMatch)) return false;
+  if (shared.length == first.length && shared.length == second.length) {
+    return true;
+  }
+  final contained =
+      shared.length == first.length || shared.length == second.length;
+  return contained && shared.any((w) => w.length > 2 && _hasLetter.hasMatch(w));
+}
 
 /// Fields of the New Report form that can be missing (FR-17).
 enum DraftField { photo, category, location, streetOrArea, description }

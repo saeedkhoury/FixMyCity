@@ -196,6 +196,7 @@ const Map<String, String> stringsAr = {
   'detail.shown': 'معروض مجددًا في بلاغات المدينة',
   'detail.byOperator': 'مشغّل',
   'detail.byResident': 'مقيم',
+  'detail.byService': 'تلقائي',
   'op.empty': 'لا توجد بلاغات.',
   'op.typedLocation': 'موقع مكتوب',
   'op.coordinatesOnly': 'إحداثيات',

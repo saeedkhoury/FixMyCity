@@ -194,6 +194,7 @@ const Map<String, String> stringsHe = {
   'detail.shown': 'הוצג שוב בדיווחי העיר',
   'detail.byOperator': 'מפעיל',
   'detail.byResident': 'תושב',
+  'detail.byService': 'אוטומטי',
   'op.empty': 'אין דיווחים.',
   'op.typedLocation': 'מיקום שהוקלד',
   'op.coordinatesOnly': 'קואורדינטות',

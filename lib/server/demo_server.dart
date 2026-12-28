@@ -21,6 +21,11 @@ import '../domain/rules.dart';
 
 const int _maxPhotoBytes = 8 * 1024 * 1024;
 const int _maxJsonBytes = 64 * 1024;
+
+/// How much of a body that is over its limit is still read and thrown away,
+/// so the sender gets the 413 answer. Closing early resets the connection and
+/// the sender sees only a lost connection (always so on Windows).
+const int _maxDiscardedBytes = 4 * 1024 * 1024;
 const int _maxStoredPhotos = 60;
 const int _maxStoredPhotoBytes = 150 * 1024 * 1024;
 const Set<String> _photoTypes = {'image/jpeg', 'image/png', 'image/webp'};
@@ -342,14 +347,20 @@ class DemoServer {
           .join();
 
   Future<Uint8List> _readLimited(HttpRequest request, int limit) async {
-    if (request.contentLength > limit) {
-      throw const _HttpError(413, 'tooLarge');
-    }
+    const tooLarge = _HttpError(413, 'tooLarge');
+    if (request.contentLength > limit + _maxDiscardedBytes) throw tooLarge;
     final builder = BytesBuilder(copy: false);
+    var received = 0;
     await for (final chunk in request) {
-      builder.add(chunk);
-      if (builder.length > limit) throw const _HttpError(413, 'tooLarge');
+      received += chunk.length;
+      if (received > limit + _maxDiscardedBytes) throw tooLarge;
+      if (received > limit) {
+        builder.clear(); // keep nothing of a body that will be refused
+      } else {
+        builder.add(chunk);
+      }
     }
+    if (received > limit) throw tooLarge;
     return builder.takeBytes();
   }
 
