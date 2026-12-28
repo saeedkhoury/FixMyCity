@@ -133,11 +133,21 @@ class _DemoControls extends StatelessWidget {
             horizontal: 8,
             vertical: 4,
           ),
-          child: GlassSwitchTile(
-            value: state.aiServiceAvailable,
-            onChanged: state.setAiServiceAvailable,
-            title: s.t('settings.demoAi'),
-            subtitle: s.t('settings.demoAiHint'),
+          child: Column(
+            children: [
+              GlassSwitchTile(
+                value: state.aiServiceAvailable,
+                onChanged: state.setAiServiceAvailable,
+                title: s.t('settings.demoAi'),
+                subtitle: s.t('settings.demoAiHint'),
+              ),
+              GlassSwitchTile(
+                value: state.useDemoPosition,
+                onChanged: state.setUseDemoPosition,
+                title: s.t('settings.demoPosition'),
+                subtitle: s.t('settings.demoPositionHint'),
+              ),
+            ],
           ),
         ),
       ],

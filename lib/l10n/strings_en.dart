@@ -124,6 +124,8 @@ const Map<String, String> stringsEn = {
   'settings.demoAi': 'Simulated AI service is available',
   'settings.demoAiHint':
       'Switch off to show what happens when AI is unavailable.',
+  'settings.demoPosition': 'Use a demo position in Tiberias',
+  'settings.demoPositionHint': 'The demo accepts reports only there. Switch off to use this device’s real position.',
   // New Report (SCR-06)
   'new.title': 'New Report',
   'new.photos': 'Photos ({n} of 3, at least one required)',
@@ -155,6 +157,10 @@ const Map<String, String> stringsEn = {
   'new.useCurrent': 'Use current location',
   'new.locating': 'Getting your position…',
   'new.detected': 'Current location detected',
+  'new.locationDenied': 'Location access is off for FixMyCity. Type the location, or allow access in the device settings.',
+  'new.locationUnavailable':
+      'Your position could not be found. Type the location instead.',
+  'new.locationOutside': 'You are outside the area this demo serves (Tiberias). Type the location of the problem instead.',
   'new.enterManually': 'Enter manually',
   'new.typed': 'Typed location: {text}',
   'new.street': 'Public street or area',

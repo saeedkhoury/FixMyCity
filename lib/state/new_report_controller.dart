@@ -182,15 +182,16 @@ class NewReportController extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// FR-14 with a simulated position; FR-68 fills the street from it.
-  void useDetectedPosition(String coordinates, String street) {
+  /// FR-14; FR-68 fills the street from the position when it is known,
+  /// otherwise the Resident types it.
+  void useDetectedPosition(String coordinates, String? street) {
     _coordinates = coordinates;
-    if (!hasText(_streetOrArea)) {
-      _streetOrArea = street;
+    if (hasText(street) && !hasText(_streetOrArea)) {
+      _streetOrArea = street!;
       _streetFromPosition = true;
+      _clearError(DraftField.streetOrArea);
     }
     _clearError(DraftField.location);
-    _clearError(DraftField.streetOrArea);
     notifyListeners();
   }
 

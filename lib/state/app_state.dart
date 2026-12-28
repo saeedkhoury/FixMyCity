@@ -8,6 +8,7 @@ import 'package:flutter/widgets.dart';
 
 import '../data/ai_service.dart';
 import '../data/auth_service.dart';
+import '../data/location_service.dart';
 import '../data/report_gateway.dart';
 import '../data/report_repository.dart';
 import '../domain/models.dart';
@@ -19,9 +20,12 @@ class AppState extends ChangeNotifier {
     required this.gateway,
     required this.auth,
     required this.ai,
+    LocationService? deviceLocation,
+    this._useDemoPosition = true,
     AppLanguage language = AppLanguage.en,
     Map<String, int> seenStatusCounts = const {},
-  }) : _seen = Map.of(seenStatusCounts) {
+  }) : _deviceLocation = deviceLocation ?? DeviceLocationService(),
+       _seen = Map.of(seenStatusCounts) {
     _language = language;
     gateway.addListener(notifyListeners);
   }
@@ -38,6 +42,8 @@ class AppState extends ChangeNotifier {
   AppUser? _user;
   bool _aiEnabled = true;
   bool _aiExplanationAccepted = false;
+  final LocationService _deviceLocation;
+  bool _useDemoPosition;
 
   /// Report id to the number of status entries the owner has seen (FR-36).
   final Map<String, int> _seen;
@@ -55,6 +61,12 @@ class AppState extends ChangeNotifier {
   bool get aiEnabled => _aiEnabled;
   bool get aiExplanationAccepted => _aiExplanationAccepted;
   bool get aiServiceAvailable => ai.available;
+
+  /// Demo control: a fixed place in Tiberias instead of the real position,
+  /// because reports are accepted only there.
+  bool get useDemoPosition => _useDemoPosition;
+  LocationService get location =>
+      _useDemoPosition ? const SimulatedLocationService() : _deviceLocation;
 
   /// FR-07: applies to every screen at once, without signing out.
   void setLanguage(AppLanguage language) {
@@ -119,6 +131,11 @@ class AppState extends ChangeNotifier {
 
   void setAiServiceAvailable(bool available) {
     ai.available = available;
+    notifyListeners();
+  }
+
+  void setUseDemoPosition(bool value) {
+    _useDemoPosition = value;
     notifyListeners();
   }
 
