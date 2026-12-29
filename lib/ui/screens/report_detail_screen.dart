@@ -437,7 +437,8 @@ class LocationRows extends StatelessWidget {
     final s = AppScope.of(context).strings;
     final lines = <String>[
       if (report.locationText != null) userText(report.locationText!),
-      if (report.locationText == null) s.t('detail.detected'),
+      if (report.locationText == null)
+        s.t(report.positionFromMap ? 'new.pinned' : 'detail.detected'),
       if (operator && report.coordinates != null)
         s.t('detail.coordinates', {'c': report.coordinates!}),
     ];

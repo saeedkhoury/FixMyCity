@@ -347,8 +347,7 @@ class _CrmReportPageState extends State<CrmReportPage> {
             userText(report.locationText ?? report.streetOrArea),
             style: const TextStyle(fontWeight: FontWeight.w700),
           ),
-          if (report.coordinates != null)
-            Text('${s.t('crm.detected')}: ${report.coordinates}'),
+          if (report.coordinates != null) Text(positionLine(s, report)),
           const SizedBox(height: 8),
           if (isOnMap(report, areaOf(AppScope.of(context).user)))
             CityMap(
@@ -800,7 +799,7 @@ class _CrmReportPageState extends State<CrmReportPage> {
           Text(userText(report.locationText ?? report.streetOrArea)),
           Text(
             report.coordinates != null
-                ? '${s.t('crm.detected')}: ${report.coordinates}'
+                ? positionLine(s, report)
                 : s.t('crm.noGps'),
           ),
         ],

@@ -172,6 +172,7 @@ class Report {
     required this.history,
     required this.ai,
     this.coordinates,
+    this.positionFromMap = false,
     this.hidden = false,
     this.version = 1,
     this.duplicateOf,
@@ -185,9 +186,13 @@ class Report {
   final List<ReportPhoto> photos;
   final ReportCategory category;
 
-  /// Typed location, or null when only the detected position was used.
+  /// Typed location, or null when only a position was used.
   final String? locationText;
   final String? coordinates;
+
+  /// The owner chose [coordinates] on the map (FR-21), instead of the device
+  /// finding them (FR-14).
+  final bool positionFromMap;
   final String streetOrArea;
   final String description;
   final ReportStatus status;
@@ -243,6 +248,7 @@ class Report {
     required ReportCategory category,
     required String? locationText,
     required String? coordinates,
+    required bool positionFromMap,
     required String streetOrArea,
     required String description,
     required HistoryEntry entry,
@@ -251,6 +257,7 @@ class Report {
     category: category,
     locationText: () => locationText,
     coordinates: () => coordinates,
+    positionFromMap: positionFromMap,
     streetOrArea: streetOrArea,
     description: description,
     history: [...history, entry],
@@ -281,6 +288,7 @@ class Report {
     ReportCategory? category,
     String? Function()? locationText,
     String? Function()? coordinates,
+    bool? positionFromMap,
     String? streetOrArea,
     String? description,
     ReportStatus? status,
@@ -298,6 +306,7 @@ class Report {
     category: category ?? this.category,
     locationText: locationText == null ? this.locationText : locationText(),
     coordinates: coordinates == null ? this.coordinates : coordinates(),
+    positionFromMap: positionFromMap ?? this.positionFromMap,
     streetOrArea: streetOrArea ?? this.streetOrArea,
     description: description ?? this.description,
     status: status ?? this.status,
@@ -418,6 +427,7 @@ class ReportDraft {
     required this.streetOrArea,
     required this.description,
     required this.ai,
+    this.positionFromMap = false,
     this.duplicateOf,
   });
 
@@ -430,6 +440,10 @@ class ReportDraft {
   final ReportCategory? category;
   final String? locationText;
   final String? coordinates;
+
+  /// The Resident chose [coordinates] on the map (FR-21), instead of the
+  /// device finding them (FR-14).
+  final bool positionFromMap;
   final String streetOrArea;
   final String description;
   final AiRecord ai;

@@ -16,6 +16,7 @@ import '../ui/priority_widgets.dart';
 import '../ui/screens/report_detail_screen.dart';
 import '../ui/widgets.dart';
 import '../ui/glass_button.dart';
+import 'crm_data.dart';
 
 const double _photoSize = 140;
 
@@ -380,8 +381,7 @@ class _LocationBlock extends StatelessWidget {
     final lines = <String>[
       if (report.locationText != null)
         '${s.t('crm.typed')}: ${userText(report.locationText!)}',
-      if (report.coordinates != null)
-        '${s.t('crm.detected')}: ${report.coordinates}',
+      if (report.coordinates != null) positionLine(s, report),
     ];
     return Column(
       children: [

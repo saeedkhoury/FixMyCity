@@ -24,6 +24,7 @@ import '../theme.dart';
 import '../widgets.dart';
 import 'duplicate_review_screen.dart';
 import 'new_report_parts.dart';
+import 'set_location_screen.dart';
 
 /// The New Report form. With [editing] it corrects that report instead of
 /// sending a new one (FR-39).
@@ -154,15 +155,20 @@ class _NewReportScreenState extends State<NewReportScreen> {
     if (served) _form.useDetectedPosition(coordinates, found.street);
   }
 
-  Future<void> _enterLocation() async {
-    final text = await Navigator.of(context).push<String>(
+  /// SCR-08: a pin on the map (FR-21), a typed location (FR-15) or both.
+  Future<void> _setLocation({required bool typeFirst}) async {
+    final choice = await Navigator.of(context).push<LocationChoice>(
       MaterialPageRoute(
-        builder: (_) => SetLocationScreen(initial: _form.typedLocation),
+        builder: (_) => SetLocationScreen(
+          text: _form.typedLocation,
+          coordinates: _form.coordinates,
+          typeFirst: typeFirst,
+        ),
       ),
     );
-    if (text == null || !mounted) return;
+    if (choice == null || !mounted) return;
     setState(() => _locationProblem = null);
-    _form.setTypedLocation(text);
+    _form.setLocation(text: choice.text, coordinates: choice.coordinates);
   }
 
   /// Shows possible duplicates once per form. False means the Resident
@@ -430,9 +436,20 @@ class _NewReportScreenState extends State<NewReportScreen> {
               else if (hasPosition)
                 Row(
                   children: [
-                    const Icon(Icons.my_location, color: Palette.blue),
+                    Icon(
+                      _form.positionFromMap
+                          ? Icons.location_on
+                          : Icons.my_location,
+                      color: Palette.blue,
+                    ),
                     const SizedBox(width: 8),
-                    Expanded(child: Text(s.t('new.detected'))),
+                    Expanded(
+                      child: Text(
+                        s.t(
+                          _form.positionFromMap ? 'new.pinned' : 'new.detected',
+                        ),
+                      ),
+                    ),
                   ],
                 ),
               if (typed != null && hasText(typed))
@@ -457,14 +474,24 @@ class _NewReportScreenState extends State<NewReportScreen> {
                     SecondaryButton(
                       compact: true,
                       icon: Icons.location_off_outlined,
-                      label: s.t('new.removePosition'),
+                      label: s.t(
+                        _form.positionFromMap
+                            ? 'pin.remove'
+                            : 'new.removePosition',
+                      ),
                       onPressed: _form.clearDetectedPosition,
                     ),
                   SecondaryButton(
                     compact: true,
+                    icon: Icons.map_outlined,
+                    label: s.t('new.onMap'),
+                    onPressed: () => _setLocation(typeFirst: false),
+                  ),
+                  SecondaryButton(
+                    compact: true,
                     icon: Icons.edit_location_alt_outlined,
                     label: s.t('new.enterManually'),
-                    onPressed: _enterLocation,
+                    onPressed: () => _setLocation(typeFirst: true),
                   ),
                 ],
               ),

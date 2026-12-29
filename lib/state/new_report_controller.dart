@@ -26,6 +26,7 @@ class NewReportController extends ChangeNotifier {
     _category = report.category;
     _typedLocation = report.locationText;
     _coordinates = report.coordinates;
+    _positionFromMap = report.positionFromMap;
     _streetOrArea = report.streetOrArea;
     _description = report.description;
   }
@@ -52,6 +53,7 @@ class NewReportController extends ChangeNotifier {
   bool _firstPhotoChangedSinceAnalysis = false;
   int _aiToken = 0;
   String? _coordinates;
+  bool _positionFromMap = false;
   String? _typedLocation;
   String _streetOrArea = '';
   bool _streetFromPosition = false;
@@ -69,6 +71,9 @@ class NewReportController extends ChangeNotifier {
   AiPhase get aiPhase => _aiPhase;
   int get analyses => _analyses;
   String? get coordinates => _coordinates;
+
+  /// The position was chosen on the map, not found by the device.
+  bool get positionFromMap => _positionFromMap;
   String? get typedLocation => _typedLocation;
   String get streetOrArea => _streetOrArea;
   bool get streetFromPosition => _streetFromPosition;
@@ -203,6 +208,7 @@ class NewReportController extends ChangeNotifier {
   /// otherwise the Resident types it.
   void useDetectedPosition(String coordinates, String? street) {
     _coordinates = coordinates;
+    _positionFromMap = false;
     if (hasText(street) && !hasText(_streetOrArea)) {
       _streetOrArea = street!;
       _streetFromPosition = true;
@@ -212,22 +218,31 @@ class NewReportController extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Removes the detected position (and the street it filled in), so the
+  /// What the Resident confirmed on Set Location: a typed text (FR-15), a pin
+  /// on the map (FR-21) or both. A street that the device's position filled
+  /// in stays when the pin moves; the Resident can correct it.
+  void setLocation({required String? text, required String? coordinates}) {
+    _typedLocation = cleanText(text);
+    if (coordinates == null) {
+      clearDetectedPosition();
+    } else if (coordinates != _coordinates) {
+      _coordinates = coordinates;
+      _positionFromMap = true;
+    }
+    _clearError(DraftField.location);
+    notifyListeners();
+  }
+
+  /// Removes the position (and the street it filled in), so the
   /// Resident can detect it again or rely on the typed location (FR-15).
   void clearDetectedPosition() {
     if (_coordinates == null) return;
     _coordinates = null;
+    _positionFromMap = false;
     if (_streetFromPosition) {
       _streetOrArea = '';
       _streetFromPosition = false;
     }
-    notifyListeners();
-  }
-
-  /// FR-15: typed location, stored as text.
-  void setTypedLocation(String text) {
-    _typedLocation = text.trim();
-    _clearError(DraftField.location);
     notifyListeners();
   }
 
@@ -249,6 +264,7 @@ class NewReportController extends ChangeNotifier {
     category: _category,
     locationText: _typedLocation,
     coordinates: _coordinates,
+    positionFromMap: _positionFromMap,
     streetOrArea: _streetOrArea,
     description: _description,
     duplicateOf: duplicateOf,

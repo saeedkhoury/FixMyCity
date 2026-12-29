@@ -126,6 +126,7 @@ class ReportRepository {
           ? draft.locationText!.trim()
           : null,
       coordinates: draft.coordinates,
+      positionFromMap: draft.coordinates != null && draft.positionFromMap,
       streetOrArea: draft.streetOrArea.trim(),
       description: draft.description.trim(),
       status: ReportStatus.submitted,
@@ -213,6 +214,7 @@ class ReportRepository {
       category: draft.category!,
       locationText: cleanText(draft.locationText),
       coordinates: draft.coordinates,
+      positionFromMap: draft.coordinates != null && draft.positionFromMap,
       streetOrArea: draft.streetOrArea.trim(),
       description: draft.description.trim(),
       entry: HistoryEntry(

@@ -121,7 +121,7 @@ void main() {
   });
 
   test('a detected position can be removed again (FR-14, FR-15)', () {
-    form.setTypedLocation('Behind the school');
+    form.setLocation(text: 'Behind the school', coordinates: form.coordinates);
     form.useDetectedPosition('32.1, 35.2', 'HaGalil Street');
     form.clearDetectedPosition();
     expect(form.coordinates, isNull);
@@ -154,7 +154,10 @@ void main() {
     expect(form.hasUnsentContent, isTrue);
 
     final other = NewReportController(ai: ai, aiAllowed: () => allowed);
-    other.setTypedLocation('Behind the school');
+    other.setLocation(
+      text: 'Behind the school',
+      coordinates: other.coordinates,
+    );
     expect(other.hasUnsentContent, isTrue);
   });
 
