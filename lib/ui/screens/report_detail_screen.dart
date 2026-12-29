@@ -13,9 +13,11 @@ import '../../domain/models.dart';
 import '../../domain/rules.dart';
 import '../../l10n/strings.dart';
 import '../../state/app_state.dart';
+import '../edit_history.dart';
 import '../theme.dart';
 import '../widgets.dart';
 import '../glass_button.dart';
+import 'new_report_screen.dart';
 
 class ReportDetailScreen extends StatefulWidget {
   const ReportDetailScreen({super.key, required this.reportId});
@@ -175,10 +177,25 @@ class _DetailsTab extends StatelessWidget {
         ),
         if (report.status == ReportStatus.submitted) ...[
           const SizedBox(height: 12),
-          SecondaryButton(
-            label: s.t('detail.withdraw'),
-            icon: Icons.undo,
-            onPressed: () => _withdraw(context, report),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              SecondaryButton(
+                label: s.t('edit.button'),
+                icon: Icons.edit_outlined,
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => NewReportScreen(editing: report),
+                  ),
+                ),
+              ),
+              SecondaryButton(
+                label: s.t('detail.withdraw'),
+                icon: Icons.undo,
+                onPressed: () => _withdraw(context, report),
+              ),
+            ],
           ),
         ],
       ],
@@ -213,8 +230,14 @@ Future<void> _withdraw(BuildContext context, Report report) async {
   try {
     await state.gateway.withdraw(user, report.id);
     if (context.mounted) showMessage(context, s.t('detail.withdrawn'));
-  } on RepoException {
-    if (context.mounted) showMessage(context, s.t('common.notAllowed'));
+  } on RepoException catch (e) {
+    unawaited(state.gateway.refresh());
+    if (!context.mounted) return;
+    final started = e.error == RepoError.invalidTransition;
+    showMessage(
+      context,
+      s.t(started ? 'detail.withdrawTooLate' : 'common.notAllowed'),
+    );
   } on GatewayOfflineException {
     // The server may have received it: show what it really holds.
     unawaited(state.gateway.refresh());
@@ -488,7 +511,9 @@ class _HistoryEntryTile extends StatelessWidget {
       HistoryKind.unlinked => s.t('detail.unlinkedEntry', {
         'id': reportLabel(entry.note ?? ''),
       }),
+      HistoryKind.edited => s.t('edit.entry'),
     };
+    final operator = AppScope.of(context).user?.role == UserRole.operator;
     final actor = switch (entry.actor) {
       HistoryActor.operator => s.t('detail.byOperator'),
       HistoryActor.resident => s.t('detail.byResident'),
@@ -533,6 +558,8 @@ class _HistoryEntryTile extends StatelessWidget {
                     '${s.dateTime(entry.at)} · $actor',
                     style: Theme.of(context).textTheme.bodySmall,
                   ),
+                  for (final change in entry.changes)
+                    Text(describeFieldChange(s, change, operator: operator)),
                   if (entry.note != null &&
                       entry.kind != HistoryKind.linked &&
                       entry.kind != HistoryKind.unlinked)

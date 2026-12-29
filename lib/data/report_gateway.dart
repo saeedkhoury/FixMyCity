@@ -57,6 +57,9 @@ abstract class ReportGateway extends ChangeNotifier {
     String? note,
     String? reason,
   });
+
+  /// FR-39: saves the owner's corrections to a Submitted report.
+  Future<Report> edit(AppUser user, String id, ReportDraft draft);
   Future<Report> withdraw(AppUser user, String id);
   Future<Report> setHidden(
     AppUser user,
@@ -134,6 +137,10 @@ class LocalGateway extends ReportGateway {
       reason: reason,
     ),
   );
+
+  @override
+  Future<Report> edit(AppUser user, String id, ReportDraft draft) async =>
+      _changed(cache.edit(user, id, draft));
 
   @override
   Future<Report> withdraw(AppUser user, String id) async =>
@@ -377,6 +384,13 @@ class RemoteGateway extends ReportGateway {
     'note': note,
     'reason': reason,
   });
+
+  @override
+  Future<Report> edit(AppUser user, String id, ReportDraft draft) =>
+      _postReport('/api/reports/$id/edit', {
+        'user': userToJson(user),
+        'draft': draftToJson(draft),
+      });
 
   @override
   Future<Report> withdraw(AppUser user, String id) =>

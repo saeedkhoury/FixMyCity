@@ -193,6 +193,66 @@ class ReportRepository {
     );
   }
 
+  /// FR-39: the owner corrects their own report while it is still Submitted.
+  /// The new content and its history entry are stored together; an edit that
+  /// changes nothing stores nothing, so sending it twice is harmless.
+  Report edit(AppUser user, String id, ReportDraft draft) {
+    _require(user.role == UserRole.resident);
+    final before = _find(id);
+    _require(before.ownerId == user.id);
+    if (before.status != ReportStatus.submitted) {
+      throw const RepoException(RepoError.invalidTransition);
+    }
+    if (validateDraft(draft).isNotEmpty) {
+      throw const RepoException(RepoError.invalidDraft);
+    }
+    final changes = editedFields(before, draft);
+    if (changes.isEmpty) return _decorate(before);
+    final after = before.withContent(
+      photos: draft.photos,
+      category: draft.category!,
+      locationText: cleanText(draft.locationText),
+      coordinates: draft.coordinates,
+      streetOrArea: draft.streetOrArea.trim(),
+      description: draft.description.trim(),
+      entry: HistoryEntry(
+        kind: HistoryKind.edited,
+        actor: HistoryActor.resident,
+        at: _clock(),
+        changes: List.unmodifiable(changes),
+      ),
+    );
+    _replace(after);
+    _separateProblems(before, after);
+    return _decorate(_find(id));
+  }
+
+  /// Reports are joined because they are about one problem. When an edit
+  /// turns [before] into a report about another problem, the joined reports
+  /// go on without it. A link that never matched was an Operator's own
+  /// decision and stays.
+  void _separateProblems(Report before, Report after) {
+    bool parted(Report other) =>
+        isSameProblem(before, other) && !isSameProblem(after, other);
+    final originalId = after.duplicateOf;
+    if (originalId == null) {
+      final joined = _reports.where((r) => r.duplicateOf == after.id);
+      if (joined.any(parted)) _handOverProblem(after.id);
+      return;
+    }
+    if (!_reports.where((r) => r.id == originalId).any(parted)) return;
+    _replace(
+      after.withDuplicateOf(
+        null,
+        _linkEntry(
+          HistoryKind.unlinked,
+          originalId,
+          actor: HistoryActor.service,
+        ),
+      ),
+    );
+  }
+
   /// FR-40: a Resident withdraws their own report while it is still
   /// Submitted. It stays in their list and leaves City Reports.
   Report withdraw(AppUser user, String id) {
@@ -219,9 +279,9 @@ class ReportRepository {
     return withdrawn;
   }
 
-  /// The first reporter withdrew [originalId], but the problem is still there
-  /// for the residents who joined it: the oldest report that is still open
-  /// takes its place and the others join that one.
+  /// The first reporter withdrew [originalId] or made it another problem, but
+  /// the problem is still there for the residents who joined it: the oldest
+  /// report that is still open takes its place and the others join that one.
   void _handOverProblem(String originalId) {
     final open =
         _reports
@@ -320,26 +380,7 @@ class ReportRepository {
     for (var i = 0; i < _reports.length; i++) {
       final r = _reports[i];
       if (r.ownerId != user.id) continue;
-      _reports[i] = Report(
-        id: r.id,
-        ownerId: r.ownerId,
-        ownerName: user.displayName,
-        photos: r.photos,
-        category: r.category,
-        locationText: r.locationText,
-        coordinates: r.coordinates,
-        streetOrArea: r.streetOrArea,
-        description: r.description,
-        status: r.status,
-        submittedAt: r.submittedAt,
-        history: r.history,
-        ai: r.ai,
-        hidden: r.hidden,
-        version: r.version,
-        duplicateOf: r.duplicateOf,
-        duplicateCount: r.duplicateCount,
-        linked: r.linked,
-      );
+      _reports[i] = r.withOwnerName(user.displayName);
     }
   }
 
