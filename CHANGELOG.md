@@ -7,6 +7,7 @@ Versioning will follow [Semantic Versioning](https://semver.org/) once releases 
 ## [Unreleased]
 
 ### Fixed
+- Withdrawing too late (2026-12-29, C-09, AC-20.3): when the review started in the meantime, the app now says so, instead of "You are not allowed to do this".
 - Duplicate reports (2026-12-27, D-162 to D-166): withdrawing a report that others joined no longer hides their problem; a report is no longer joined to a finished problem or one of another category; "Herzl" no longer matches "Herzliya", and road words are ignored in three languages; an old "same problem" answer is dropped when the category or street changes; Submit no longer stays blocked after signing out.
 - Demo server (2026-12-27): a request that is too large gets its refusal instead of a broken connection on Windows.
 - Photos (2026-12-27, NFR-V1, D-168): PNG and WebP photos lose their hidden data (position, phone model) too, unreadable ones are refused, JPEG photos keep their rotation, and a PNG chosen on a phone is no longer refused.
@@ -15,6 +16,7 @@ Versioning will follow [Semantic Versioning](https://semver.org/) once releases 
 - Photo chooser (2026-12-07): the sample photos no longer overflow on iPhones (yellow-black "bottom overflowed" stripes); the sheet fits any screen and scrolls on short ones. The glass sheen no longer draws a box around the label of Material buttons (Save, Cancel).
 
 ### Added
+- Edit a report (2026-12-29, C-09, FR-39, D-171, D-172): while a report is Submitted, its owner can correct photos, category, location, street and description with "Edit report". The history shows what changed, with the old and the new values. Replaced photos are deleted from the server. An edit that comes after the review started is refused with the reason.
 - Real device position (2026-12-27, C-05, FR-14, D-169): "Use current location" asks the phone, with the new package `geolocator` 14.2.0 and location permission on Android and iPhone. New demo control in Settings for a place in Tiberias. Not tried on a real phone yet.
 - Progress of a joined report (2026-12-27, FR-55, D-167): My Reports and Report Details show the status of the original, and the "Updated" marker appears when it changes.
 - AI provider comparison (2026-12-27, D-170): `docs/architecture/adr/0003-ai-provider.md` and `docs/process/AI-EVALUATION-PLAN.md`. No provider is chosen, and the AI is still simulated.

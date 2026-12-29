@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-07
 
-**Status**: Draft
+**Status**: Implemented 2026-12-29 (see the feature PRD, section Implementation)
 
 **Input**: User description: "C-09 Edit or withdraw a report while it is Submitted, for FixMyCity (Should). Source of truth: PRD v1.2 FR-39, FR-40 and the owned acceptance criteria AC-20.1 to AC-20.4 (D-137)."
 
@@ -38,7 +38,9 @@ move a report to In Review while the edit form is open and then save; clear the 
 - Withdrawn is final and the report leaves City Reports (FR-49, FR-67).
 - The owner's own Withdraw adds no "Updated" marker (D-142, owned by C-10).
 - Replacing the first photo of a Submitted report clears a pending priority suggestion for the old photo (AC-28.6, owned by C-27).
-- What is kept of a replaced photo is open in PRD v1.2 (OQ-18); it must be decided before C-09 is planned, and does not change the acceptance criteria above.
+- A photo that the owner replaces or removes is deleted; the history only says that the photos changed (D-171, answers OQ-18 for C-09).
+- When an edit turns a report into another problem, reports that were joined to it, or that it had joined, are separated from it (D-172).
+- Editing starts no AI analysis and no duplicate question (D-172).
 
 ## Requirements *(mandatory)*
 
