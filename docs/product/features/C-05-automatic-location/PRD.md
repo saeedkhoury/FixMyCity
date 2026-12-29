@@ -9,9 +9,10 @@
 | Referenced, owned elsewhere | FR-15 manual location (C-06); FR-68 public street or area and the address lookup (C-13); FR-17 location required (C-03); FR-21 adjusting the position on a map (C-07, Should); FR-22 duplicate check that needs coordinates (C-12, Should); FR-76 City Reports map (C-31, Should) |
 | Screens and wireframes | SCR-06 New Report, Location section (WF-03, WF-04) |
 | Lead | Fdl Abo Shaheen (Resident side: creating a report, location) — PRD Section 1 |
+| Responsible student | **Fdl Abo Shaheen** — specification and development (second submission, 2026-12-29). |
 | Specification | [`specs/C-05-automatic-location/spec.md`](../../../../specs/C-05-automatic-location/spec.md) — governs implementation |
 | Source of truth | [PRD v1.2](../../PRD.md) and the [decision register](../../DECISION-REGISTER.md); this document restates them for one feature and adds nothing new |
-| Status | Built in the MVP (2026-12-27), waiting for a test on real phones |
+| Status | Implemented with stated gaps (2026-12-27): AC-07.5 in part, and not tried on a real phone yet — see [Implementation](#implementation-2026-12-27) |
 
 ## Problem
 
@@ -144,8 +145,8 @@ refusal (FR-14).
 
 | # | Milestone | Outcome | Status | Plan |
 |---|---|---|---|---|
-| 1 | Position attached | With location allowed, New Report shows that a position was obtained and the report carries it | pending | — |
-| 2 | Time limit and fallback | After 10 seconds without a position, or on refusal, manual entry is offered without changing the rest of the form | pending | — |
+| 1 | Position attached | With location allowed, New Report shows that a position was obtained and the report carries it | done | — |
+| 2 | Time limit and fallback | After 10 seconds without a position, or on refusal, manual entry is offered without changing the rest of the form | done | — |
 
 ## Implementation (2026-12-27)
 
@@ -160,6 +161,17 @@ refusal (FR-14).
 - Settings → Demo controls → "Use a demo position in Tiberias" answers with a fixed place. Switch it on
   before a demonstration held outside Tiberias, because reports are accepted only there.
 - In a browser the position works only on `localhost` or a secure (https) address.
+- A position that is a little wrong can be corrected with the pin on the map (C-07). The report stores
+  whether the device found the position or the Resident chose it.
+
+| Criterion | Result |
+|---|---|
+| AC-07.2 | Passes with a simulated phone that never answers, and on an Android emulator whose GPS gave no position (2026-12-29): the app said so and offered the other ways |
+| AC-07.5 | **In part:** the form shows that a position was obtained; the street is typed by the Resident, because no address lookup is chosen (OQ-04) |
+
+**Try it:** Settings → Demo controls → "Use a demo position in Tiberias" → New → Use current location.
+On a phone, leave that control off to use the real position; outside Tiberias the app explains that the
+place is not served.
 
 ## Open questions
 
@@ -193,4 +205,4 @@ refusal (FR-14).
 | Open questions | OQ-04, OQ-10, OQ-23; 1 open team question without a PRD number (listed under Open questions) |
 
 ---
-*Status: DRAFT — requirements only. Technical plan pending (`/speckit-plan` after stage 2).*
+*Status: implemented on 2026-12-27 with the gaps stated above.*
