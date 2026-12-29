@@ -268,6 +268,7 @@ Prioritised with MoSCoW. See [PRD Section 7](docs/product/PRD.md#7-product-scope
 - [x] PRD submission on Moodle
 - [x] Feature PRDs and specifications for all 32 features and X-01
 - [x] Sprint 01 MVP: accounts (simulated), guest access, report creation, operator workflow, status history, City Reports, simulated AI category suggestion, three languages with right-to-left
+- [x] Second submission: edit or withdraw a report, map pin, real device position
 - [ ] Choose the AI provider and libraries; connect Firebase (ADR-0001)
 - [ ] Real AI evaluation, accessibility verification, native-speaker translation review
 - [ ] End-to-end testing on Android and iOS: **MVP complete**

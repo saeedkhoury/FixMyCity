@@ -36,13 +36,14 @@
 
 ## Backlog
 ### Now
+- [ ] Second submission, due 2026-12-30: C-09, C-07 and C-05 are built (2026-12-29) and C-09 and C-07 tried on the Android emulator; Saeed reviews (D-171 to D-174), phone test, Moodle
 - [ ] D-144 to D-161 and ADR-0002 were merged on 2026-12-24 as proposals; Saeed asked for an explicit yes on D-147 and D-161. Then set the statuses to VERIFIED and Accepted
 - [ ] Saeed reviews the pull requests of 2026-12-27 (D-162 to D-170, ADR-0003)
 - [ ] After approval: update the existing documents listed in C-33, C-34 and C-35 under "Existing documents that must change"
 - [ ] A native speaker checks the Arabic and Hebrew texts of C-33 and C-34
 - [ ] Team decisions raised by the PRs: MVP duplicate flow vs FR-22/FR-55 (C-12 #24, C-22 #29); MVP automatic priority vs FR-54 (C-21 #28); combined filters (C-16 #26); priority history entry (C-21); description-suggestion details (C-25 #30); NFR-U4 verification (C-32 #32)
 - [ ] Blocking team decisions: privacy rules for AI comparison of reports (OQ-18) before C-26; revising NFR-C4, NFR-V6, FR-72/DP-07, DP-06 and the Section 12 local-storage row before C-30
-- [ ] Acceptance criteria to write when scheduled: C-07, C-31, C-32 (Should); C-11, C-23, C-26 (needs OQ-18), C-30 (needs the no-drafts rules revised, see the blocking decision above)
+- [ ] Acceptance criteria to write when scheduled: C-31, C-32 (Should); C-11, C-23, C-26 (needs OQ-18), C-30 (needs the no-drafts rules revised, see the blocking decision above)
 ### Next
 - [ ] Combined PDF of all feature PRDs
 ### Later

@@ -563,7 +563,7 @@ Choices made while fixing the MVP. PRD v1.2 is not edited.
 | D-169 | Device position | The package `geolocator` 14.2.0 (MIT licence) asks for the position, only when the Resident presses the button. A phone uses its real position; a demo control in Settings answers with a place in Tiberias instead. With a real position the Resident types the street until an address lookup is chosen (OQ-04) | PROPOSED (drafted with Claude Code, 2026-12-27; approving the pull request confirms it) |
 | D-170 | How the AI provider is chosen | ADR-0003: no free plan that trains on photos; Claude Haiku 5.5 and GPT-6 Luna are tested first; Gemini only after the team answers the question about users under 18; the best result on the team's own 120 photos wins. OpenAI is added to the D-068 shortlist, as in PRD Section 11.3 | PROPOSED (drafted with Claude Code, 2026-12-27; approving the pull request confirms it) |
 
-## Second submission: editing (2026-12-29)
+## Second submission: editing, map pin (2026-12-29)
 
 PRD v1.2 is not edited.
 
@@ -571,3 +571,5 @@ PRD v1.2 is not edited.
 |---|---|---|---|
 | D-171 | A photo replaced while editing | It is deleted from the server, unless another report still shows it. The history only says that the photos changed. Answers OQ-18 for C-09; the rules for AI comparison (C-26) stay open | Decided by Fdl Abo Shaheen, 2026-12-29; PROPOSED until Saeed approves the pull request |
 | D-172 | Editing a report that others joined, and AI | When an edit gives a report another category or street, the reports joined to it go on without it, as in D-162; a joined report that becomes another problem leaves its group. A link that an Operator made between unlike reports stays. Editing starts no AI analysis and no duplicate question | PROPOSED (drafted with Claude Code, 2026-12-29; approving the pull request confirms it) |
+| D-173 | Map service | OpenStreetMap, for the CRM map and for the map pin: no key and no payment. Suitable for a demonstration only; a real roll-out needs its own or a paid map server (`MAP_TILES`). The app loads the map only on Set Location; OpenStreetMap then sees the network address and the part of the map that is looked at. Answers OQ-16 for C-07 | PROPOSED (drafted with Claude Code, 2026-12-29; approving the pull request confirms it) |
+| D-174 | Pin, street and border | A pin cannot be placed outside the served area. Moving it does not look up the street again (no address lookup yet, OQ-04): a street that was filled in stays and can be corrected. The report stores whether the device or the Resident set the position | PROPOSED (drafted with Claude Code, 2026-12-29; approving the pull request confirms it) |
