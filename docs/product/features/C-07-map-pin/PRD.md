@@ -5,7 +5,7 @@
 | Feature | C-07 — Adjust the location with a pin on a map |
 | Priority | Should (PRD v1.2 Section 7.3; only after the MVP works) |
 | Owned requirements | FR-21 |
-| Owned acceptance criteria (D-137) | C07-A1 to C07-A7 (7), written when the feature was scheduled (PRD Section 9); PROPOSED |
+| Owned acceptance criteria (D-137) | C07-A1 to C07-A7 (7), written when the feature was scheduled (PRD Section 9); approved by the team (2026-12-30) |
 | Referenced, owned elsewhere | FR-14 detected position (C-05); FR-15 typed location (C-06); FR-68 public street or area from a position (C-13); FR-76 City Reports map, sharing the map service (C-31) |
 | Screens and wireframes | SCR-08 Set Location — the map with a movable pin, dashed in WF-16 |
 | Lead | Fdl Abo Shaheen (Resident side: creating a report, location) — PRD Section 1 |
@@ -62,8 +62,8 @@ when a position was obtained, not again after a map adjustment (D-174); FR-76 (C
 when my detected position is wrong or missing.*
 
 PRD v1.2 has no story for FR-21 (PRD Section 9), so the story and the criteria below were written when
-the feature was scheduled (2026-12-29). They are PROPOSED until both team members agree; approving the
-pull request confirms them.
+the feature was scheduled (2026-12-29). Saeed Khoury confirmed them by approving
+the pull request (2026-12-30).
 
 | AC | Type | Given | When | Then | Owner |
 |---|:---:|---|---|---|---|
@@ -122,7 +122,7 @@ Owned by the cross-cutting document X-01 (D-139); listed here by reference.
 
 | # | Milestone | Outcome | Status | Plan |
 |---|---|---|---|---|
-| 0 | Acceptance criteria | The story and criteria for FR-21 are written | done, approval by pull request | — |
+| 0 | Acceptance criteria | The story and criteria for FR-21 are written | done, approved 2026-12-30 | — |
 | 1 | Map pin | The Resident adjusts the position on a map, with or without dragging | done | — |
 
 ## Implementation (2026-12-29)
@@ -156,8 +156,8 @@ the map → tap a place → Confirm. The form says "Position chosen on the map".
 
 ## Open questions
 
-- [ ] Does Saeed agree with the story, the criteria C07-A1 to C07-A7 and D-173 and D-174? Approving the
-  pull request confirms them.
+- [x] Does Saeed agree with the story, the criteria C07-A1 to C07-A7 and D-173 and D-174? **Yes**,
+  by approving the pull request (2026-12-30).
 - [x] OQ-16 — Which map service is used? **OpenStreetMap**, as in the CRM, for the demonstration
   (D-173). A real roll-out needs its own or a paid map server.
 - [x] Is the public street or area (FR-68) looked up again after the position is adjusted? **No**, there
@@ -181,7 +181,7 @@ the map → tap a place → Confirm. The form says "Position chosen on the map".
 | Acceptance criteria | C07-A1 to C07-A7 |
 | Screens / wireframes | SCR-08 / WF-16 |
 | Decisions | D-137 (criterion ownership), D-173 (map service), D-174 (street and border) |
-| Open questions | None; the proposals above wait for the team's agreement |
+| Open questions | OQ-16 (answered for C-07 by D-173); no address lookup is chosen yet (OQ-04) |
 
 ---
-*Status: implemented on 2026-12-29 with the limits stated above; the criteria wait for team approval.*
+*Status: implemented on 2026-12-29 with the limits stated above; the criteria were approved on 2026-12-30.*
