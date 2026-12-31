@@ -16,7 +16,7 @@ and a timestamped status history for every report.
 ![Platforms](https://img.shields.io/badge/platforms-Android%20%7C%20iOS-lightgrey)
 ![Languages](https://img.shields.io/badge/languages-English%20%7C%20Arabic%20%7C%20Hebrew-blueviolet)
 ![PRD](https://img.shields.io/badge/PRD-v1.2-success)
-![Status](https://img.shields.io/badge/status-Sprint%2001%20MVP-blue)
+![Status](https://img.shields.io/badge/status-second%20submission-blue)
 
 [**Product Requirements (PDF)**](docs/product/FixMyCity-PRD-v1.2.pdf) ·
 [PRD source](docs/product/PRD.md) ·
@@ -29,10 +29,10 @@ and a timestamped status history for every report.
 ---
 
 > [!NOTE]
-> **Project status: Sprint 01 MVP.** A working Flutter app (resident app and municipal CRM)
-> implements 15 features, each with its own feature PRD. It is a course demonstration: the
+> **Project status: second submission.** A working Flutter app (resident app and municipal CRM)
+> implements 18 features, three of them new since Sprint 01, each with its own feature PRD. It is a course demonstration: the
 > municipality is simulated, the data is synthetic, and sign-in and the AI are simulated.
-> See [What works now](#what-works-now-sprint-01) and [Getting started](#getting-started).
+> See [What works now](#what-works-now) and [Getting started](#getting-started).
 
 ## At a glance
 
@@ -47,7 +47,7 @@ and a timestamped status history for every report.
 
 ## Table of contents
 
-- [What works now (Sprint 01)](#what-works-now-sprint-01)
+- [What works now](#what-works-now)
 - [Why FixMyCity](#why-fixmycity)
 - [How it works](#how-it-works)
 - [Who can do what](#who-can-do-what)
@@ -63,10 +63,20 @@ and a timestamped status history for every report.
 - [Documentation](#documentation)
 - [Team](#team)
 
-## What works now (Sprint 01)
+## What works now
 
 Each feature has its own PRD with an **Implementation** section: what the app does, where the
 code is, which tests cover it, and the known gaps.
+
+### New in the second submission
+
+| ID | Feature | Responsible student | Status | Documents |
+|---|---|---|---|---|
+| C-09 | Edit or withdraw a report while it is Submitted | Fdl Abo Shaheen | Implemented | [PRD](docs/product/features/C-09-edit-withdraw/PRD.md) · [PDF](docs/product/features/C-09-edit-withdraw/PRD.pdf) |
+| C-07 | Choose the location with a pin on a map | Fdl Abo Shaheen | Implemented | [PRD](docs/product/features/C-07-map-pin/PRD.md) · [PDF](docs/product/features/C-07-map-pin/PRD.pdf) |
+| C-05 | Automatic location from the device | Fdl Abo Shaheen | Implemented with stated gaps | [PRD](docs/product/features/C-05-automatic-location/PRD.md) · [PDF](docs/product/features/C-05-automatic-location/PRD.pdf) |
+
+### Sprint 01
 
 | ID | Feature | Responsible student | Status | Documents |
 |---|---|---|---|---|
@@ -89,9 +99,8 @@ code is, which tests cover it, and the known gaps.
 Demo-only parts: sign-in, the AI and the address lookup are simulated (the device position is real);
 data is synthetic and kept in memory or by the local demo server, which accepts the account and
 role that the app sends without checking them (see C-29). The other features in
-[the feature index](docs/product/features/README.md) are not part of this submission; some of
-them (withdrawing a report, possible duplicates and linking them) already have demo
-functionality in the MVP. Details:
+[the feature index](docs/product/features/README.md) are not part of these submissions; some of
+them (possible duplicates and linking them) already have demo functionality in the MVP. Details:
 [MVP demo guide](docs/mvp/MVP-DEMO.md) · [CRM demo](docs/mvp/CRM-DEMO.md) ·
 [technical handoff](docs/mvp/TECHNICAL-HANDOFF.md).
 
@@ -346,6 +355,7 @@ FixMyCity/
 | [Design system](docs/design/DESIGN-SYSTEM.md) | Visual direction, motion, accessibility, RTL |
 | [Git workflow](docs/process/GIT-WORKFLOW.md) | Branching, reviews and CI for a two-person team |
 | [Sprint 01 submission](docs/course/SPRINT-01-SUBMISSION.md) | Features, responsible students and PDFs for the Sprint 01 submission |
+| [Second submission](docs/course/SUBMISSION-2026-12-30.md) | The three new features and their PDFs |
 | [AI usage log](docs/course/AI-USAGE-LOG.md) | Transparent record of AI assistance in this project |
 | [Handoff](HANDOFF.md) · [Changelog](CHANGELOG.md) | Current status and history |
 
@@ -353,7 +363,7 @@ FixMyCity/
 
 | Member | Responsibility |
 |---|---|
-| **Fdl Abo Shaheen** | Resident side: profile (C-02), creating a report (C-03), photos (C-04), manual location (C-06), My Reports (C-08), "Updated" markers (C-10), AI category suggestion (C-24), Liquid Glass style (C-32) |
+| **Fdl Abo Shaheen** | Resident side: profile (C-02), creating a report (C-03), photos (C-04), automatic location (C-05), manual location (C-06), map pin (C-07), My Reports (C-08), editing and withdrawing (C-09), "Updated" markers (C-10), AI category suggestion (C-24), Liquid Glass style (C-32) |
 | **Saeed Khoury** | Guest access and City Reports (C-13), Operator list (C-15), Operator detail (C-17), status updates (C-18), rejection reasons (C-19), languages and right-to-left (C-28), history and authorisation (C-29) |
 | **Both** | Testing and reviewing each other's pull requests |
 
