@@ -25,8 +25,12 @@ import '../widgets.dart';
 import 'duplicate_review_screen.dart';
 import 'new_report_parts.dart';
 
+/// The New Report form. With [editing] it corrects that report instead of
+/// sending a new one (FR-39).
 class NewReportScreen extends StatefulWidget {
-  const NewReportScreen({super.key});
+  const NewReportScreen({super.key, this.editing});
+
+  final Report? editing;
 
   @override
   State<NewReportScreen> createState() => _NewReportScreenState();
@@ -54,9 +58,16 @@ class _NewReportScreenState extends State<NewReportScreen> {
     final state = AppScope.read(context);
     _form = NewReportController(
       ai: state.ai,
-      aiAllowed: () => state.aiEnabled && state.aiExplanationAccepted,
+      // Editing never sends a photo to the AI: the category is chosen already.
+      aiAllowed: () =>
+          !_isEditing && state.aiEnabled && state.aiExplanationAccepted,
+      original: widget.editing,
     )..addListener(_syncStreet);
+    _street.text = _form.streetOrArea;
+    _description.text = _form.description;
   }
+
+  bool get _isEditing => widget.editing != null;
 
   void _syncStreet() {
     if (_street.text != _form.streetOrArea) _street.text = _form.streetOrArea;
@@ -76,7 +87,10 @@ class _NewReportScreenState extends State<NewReportScreen> {
     final photo = await pickReportPhoto(context);
     if (photo == null || !mounted) return;
     final isFirst = replaceIndex == 0 || _form.photos.isEmpty;
-    if (isFirst && state.aiEnabled && !state.aiExplanationAccepted) {
+    if (isFirst &&
+        !_isEditing &&
+        state.aiEnabled &&
+        !state.aiExplanationAccepted) {
       final accepted = await Navigator.of(context).push<bool>(
         MaterialPageRoute(builder: (_) => const AiExplanationScreen()),
       );
@@ -190,7 +204,7 @@ class _NewReportScreenState extends State<NewReportScreen> {
     final leave = await showDialog<bool>(
       context: context,
       builder: (dialog) => AlertDialog(
-        title: Text(s.t('new.leaveTitle')),
+        title: Text(s.t(_isEditing ? 'edit.leaveTitle' : 'new.leaveTitle')),
         content: Text(s.t('new.leaveBody')),
         actions: [
           TextButton(
@@ -238,9 +252,41 @@ class _NewReportScreenState extends State<NewReportScreen> {
     }
   }
 
+  /// FR-39: saves the corrections. Refused when the review started in the
+  /// meantime: the Resident is told and sees the report as it is now.
+  Future<void> _save(Report report) async {
+    if (_submitting || !_form.validate()) return;
+    final state = AppScope.read(context);
+    final user = state.user;
+    if (user == null) return;
+    if (!_form.hasUnsentContent) return _close(null);
+    setState(() => _submitting = true);
+    try {
+      await state.gateway.edit(user, report.id, _form.toDraft());
+      if (mounted) _close(state.strings.t('edit.saved'));
+    } on RepoException catch (e) {
+      final started = e.error == RepoError.invalidTransition;
+      unawaited(state.gateway.refresh());
+      if (!mounted) return;
+      if (started) return _close(state.strings.t('edit.tooLate'));
+      showMessage(context, state.strings.t('common.notAllowed'));
+    } on GatewayOfflineException {
+      // The server may have saved it; saving the same again is harmless.
+      if (mounted) showMessage(context, state.strings.t('edit.unconfirmed'));
+    } finally {
+      if (mounted) setState(() => _submitting = false);
+    }
+  }
+
+  void _close(String? message) {
+    if (message != null) showMessage(context, message);
+    Navigator.of(context).pop();
+  }
+
   @override
   Widget build(BuildContext context) {
     final s = AppScope.of(context).strings;
+    final editing = widget.editing;
     return ListenableBuilder(
       listenable: _form,
       builder: (context, _) => PopScope(
@@ -249,7 +295,7 @@ class _NewReportScreenState extends State<NewReportScreen> {
           if (!didPop) _confirmLeave();
         },
         child: PageShell(
-          title: s.t('new.title'),
+          title: s.t(_isEditing ? 'edit.title' : 'new.title'),
           children: [
             _photosSection(s),
             _categorySection(s),
@@ -258,11 +304,18 @@ class _NewReportScreenState extends State<NewReportScreen> {
             _descriptionSection(s),
             const SizedBox(height: 8),
             InfoBox(text: s.t('new.public'), icon: Icons.public),
-            PrimaryButton(
-              label: s.t('new.submit'),
-              icon: Icons.send,
-              onPressed: _submitting ? null : _submit,
-            ),
+            if (editing == null)
+              PrimaryButton(
+                label: s.t('new.submit'),
+                icon: Icons.send,
+                onPressed: _submitting ? null : _submit,
+              )
+            else
+              PrimaryButton(
+                label: s.t('edit.save'),
+                icon: Icons.check,
+                onPressed: _submitting ? null : () => _save(editing),
+              ),
           ],
         ),
       ),
@@ -319,7 +372,7 @@ class _NewReportScreenState extends State<NewReportScreen> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         SectionLabel(s.t('new.category')),
-        AiPanel(form: _form),
+        if (!_isEditing) AiPanel(form: _form),
         DropdownButtonFormField<ReportCategory>(
           key: ValueKey(_form.category),
           initialValue: _form.category,
