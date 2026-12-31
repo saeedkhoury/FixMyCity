@@ -24,7 +24,7 @@ were merged earlier (PRs #3 to #37). Backend decided: Firebase (ADR-0001). Pro-b
 | Feature PRDs | All 33 documents (C-01 to C-32, X-01) with spec-kit specs and checklists, reviewed by Codex and Claude to 100/100, approved by Fdl and merged into `main` (PRs #3 to #36). Index: `docs/product/features/README.md`. Seven features still need acceptance criteria written by the team when scheduled (C-07, C-11, C-23, C-26, C-30, C-31, C-32) |
 | Feature PRD PDFs | One `PRD.pdf` next to each `PRD.md` (33 files); [PR #37](https://github.com/saeedkhoury/FixMyCity/pull/37) approved by Fdl and merged 2026-12-12 |
 | Mockups | MK-01 to MK-17 in `docs/design/mockups/` ([PR #2](https://github.com/saeedkhoury/FixMyCity/pull/2), approved by Fdl, merged 2026-12-13); illustrative only, not part of the PRD — the wireframes stay the requirement |
-| Decision register | Up to D-170. VERIFIED up to D-143. PROPOSED: D-144 to D-161 (areas and operator admin; Saeed asked for an explicit yes on D-147 and D-161), D-162 to D-170 (2026-12-27) and D-171 to D-174 (2026-12-29, confirmed by approving the pull requests) |
+| Decision register | Up to D-174. VERIFIED: up to D-143, and D-171 to D-174 (approved with the pull requests, 2026-12-30). PROPOSED: D-144 to D-161 (areas and operator admin; Saeed asked for an explicit yes on D-147 and D-161) and D-162 to D-170 (2026-12-27) |
 | Backend | **Firebase** — Authentication, Firestore, Storage, Cloud Functions (ADR-0001, D-135). Blaze plan needed; the team creates the project and billing. Nothing created or configured |
 | AI provider / libraries | **Undecided** for the product (PRD OQ-05 to OQ-07, OQ-16; address lookup EXT-10). Comparison and test plan: `docs/architecture/adr/0003-ai-provider.md`, `docs/process/AI-EVALUATION-PLAN.md`. The MVP demo uses a simulated AI and OpenStreetMap tiles in the CRM |
 | Sprint 01 (Khalid Zoabi) | **Submitted 2026-12-15** before 23:59, as a zip containing the 15 PDFs and the text sheet. Saeed should check that Moodle shows "Submitted for grading", not "Draft". Content is the same as `docs/course/SPRINT-01-SUBMISSION.md`. Grade: not yet received |
@@ -43,7 +43,7 @@ were merged earlier (PRs #3 to #37). Backend decided: Firebase (ADR-0001). Pro-b
 1. Daily AI limit per account: 20 per day is provisional (NFR-S9, OQ-24).
 2. Professor's proposal approval; lecturer clarifications (course dates, technology restrictions): PRD OQ-19, OQ-21, OQ-22.
 3. AI provider, model and budget; libraries; map and address-lookup service (OQ-05 to OQ-07, OQ-16, EXT-10); Firebase region.
-4. Acceptance criteria for the seven features that have none in PRD v1.2 (C-07, C-11, C-23, C-26, C-30, C-31, C-32): to be written and approved by the team in their batch. C-07 was written on 2026-12-29 and waits for approval.
+4. Acceptance criteria for the seven features that have none in PRD v1.2 (C-07, C-11, C-23, C-26, C-30, C-31, C-32): to be written and approved by the team in their batch. C-07 was written on 2026-12-29 and approved on 2026-12-30.
 5. Deadline for the feature PRDs: not announced (TODO/Unconfirmed).
 6. CODEOWNERS template still inactive (usernames now known: `saeedkhoury`, `Fdlaboshaheen`).
 7. App identifier: still `com.example.fixmycity`; must change before Firebase setup.
@@ -53,8 +53,8 @@ were merged earlier (PRs #3 to #37). Backend decided: Firebase (ADR-0001). Pro-b
 Three features, all by Fdl Abo Shaheen: **C-09** edit or withdraw, **C-07** map pin, **C-05** automatic
 location. The text for Moodle is in `docs/course/SUBMISSION-2026-12-30.md`. Built and tested on
 2026-12-29. Fdl tried C-09, C-07 and the
-languages on the Android emulator (2026-12-30). Still to do: current location with a real position,
-a test on a real phone, upload. Saeed approved the three pull
+languages on the Android emulator (2026-12-30), and C-05 with the emulator's GPS set to Tiberias
+(2026-12-31). Still to do: a test on a real phone, upload. Saeed approved the three pull
 requests on 2026-12-30.
 
 ## Next steps

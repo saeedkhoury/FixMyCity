@@ -24,7 +24,7 @@ without dragging.
 **Independent Test**: Open Set Location, tap the map, confirm and submit; repeat with the buttons only;
 repeat without an internet connection.
 
-**Acceptance Scenarios** (written 2026-12-29, PROPOSED; PRD v1.2 has none for FR-21):
+**Acceptance Scenarios** (written 2026-12-29, approved 2026-12-30; PRD v1.2 has none for FR-21):
 
 1. **C07-A1** — **Given** Set Location is open, with or without a detected position, **When** The Resident taps a place on the map and confirms, **Then** The report carries that position, and the form says that it was chosen on the map
 2. **C07-A2** — **Given** A Resident cannot drag or cannot see the map well, **When** They use the buttons to put the pin on the map and to move it north, south, west or east, **Then** The position changes in the same way; no action needs a dragging gesture (NFR-A11)
