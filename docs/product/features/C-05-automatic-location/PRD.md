@@ -12,7 +12,7 @@
 | Responsible student | **Fdl Abo Shaheen** — specification and development (second submission, 2026-12-29). |
 | Specification | [`specs/C-05-automatic-location/spec.md`](../../../../specs/C-05-automatic-location/spec.md) — governs implementation |
 | Source of truth | [PRD v1.2](../../PRD.md) and the [decision register](../../DECISION-REGISTER.md); this document restates them for one feature and adds nothing new |
-| Status | Implemented with stated gaps (2026-12-27): AC-07.5 in part, and not tried on a real phone yet — see [Implementation](#implementation-2026-12-27) |
+| Status | Implemented with stated gaps (2026-12-27): AC-07.5 in part. Tried on the Android emulator (2026-12-31), not on a real phone yet — see [Implementation](#implementation-2026-12-27) |
 
 ## Problem
 
@@ -152,15 +152,18 @@ refusal (FR-14).
 
 | Requirement | Status | What the app does | Code | Tests |
 |---|---|---|---|---|
-| FR-14 | Done in code, **not tried on a phone yet** | "Use current location" asks for permission and for the position only when it is pressed, waits at most 10 seconds and attaches the position to the report | `lib/data/location_service.dart`, `lib/ui/screens/new_report_screen.dart` | `test/location_test.dart` (a simulated phone) |
+| FR-14 | Done; tried on the Android emulator, **not on a real phone yet** | "Use current location" asks for permission and for the position only when it is pressed, waits at most 10 seconds and attaches the position to the report | `lib/data/location_service.dart`, `lib/ui/screens/new_report_screen.dart` | `test/location_test.dart` (a simulated phone) |
 
 - A refusal, no position and a position outside the served area each have their own message in three
   languages, and typing the location always stays possible (AC-07.1, AC-07.2).
-- AC-07.5 is not met yet: no address lookup is chosen (OQ-04), so the Resident types the street.
+- AC-07.5 is met only in part: no address lookup is chosen (OQ-04), so the Resident types the street.
 - The 10 seconds start after the permission question is answered.
 - Settings → Demo controls → "Use a demo position in Tiberias" answers with a fixed place. Switch it on
   before a demonstration held outside Tiberias, because reports are accepted only there.
 - In a browser the position works only on `localhost` or a secure (https) address.
+- Fdl Abo Shaheen tried "Use current location" on the Android emulator (2026-12-31), with its GPS set to
+  Tiberias and the demo control off: the app showed "Current location detected" and the map opened with
+  the pin in Tiberias.
 - A position that is a little wrong can be corrected with the pin on the map (C-07). The report stores
   whether the device found the position or the Resident chose it.
 

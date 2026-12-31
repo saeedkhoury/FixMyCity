@@ -1,6 +1,6 @@
 # Second submission — FixMyCity
 
-Course: Developing Smart Mobile Apps with AI. Due 30 December 2026 at midnight, on Moodle (team submission).
+Course: Developing Smart Mobile Apps with AI. Due 31 December 2026 at midnight, on Moodle (team submission).
 
 ## Project and team
 
@@ -26,7 +26,8 @@ section that lists what the app does, where the code is, which tests cover it an
 
 - [ ] The pull requests are reviewed by Saeed and merged into `main`.
 - [ ] `flutter pub get`, `flutter analyze` and `flutter test` pass on `main`; the app runs.
-- [ ] The three features are tried on a real phone; the results are written in the PRDs.
+- [x] The three features are tried on the Android emulator (2026-12-30 and 2026-12-31); the results are written in the PRDs.
+- [ ] Optional: the three features are tried on a real phone.
 - [ ] The repository link opens in an Incognito window.
 - [ ] The three PDFs, the project name, the team, the repository link and the table above are on Moodle.
 

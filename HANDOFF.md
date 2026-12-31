@@ -53,8 +53,8 @@ were merged earlier (PRs #3 to #37). Backend decided: Firebase (ADR-0001). Pro-b
 Three features, all by Fdl Abo Shaheen: **C-09** edit or withdraw, **C-07** map pin, **C-05** automatic
 location. The text for Moodle is in `docs/course/SUBMISSION-2026-12-30.md`. Built and tested on
 2026-12-29. Fdl tried C-09, C-07 and the
-languages on the Android emulator (2026-12-30). Still to do: current location with a real position,
-a test on a real phone, upload. Saeed approved the three pull
+languages on the Android emulator (2026-12-30), and C-05 with the emulator's GPS set to Tiberias
+(2026-12-31). Still to do: a test on a real phone, upload. Saeed approved the three pull
 requests on 2026-12-30.
 
 ## Next steps
