@@ -358,6 +358,7 @@ IconData _activityIcon(HistoryEntry e) => switch (e.kind) {
   HistoryKind.shown => Icons.visibility_outlined,
   HistoryKind.linked => Icons.link,
   HistoryKind.unlinked => Icons.link_off,
+  HistoryKind.edited => Icons.edit_outlined,
 };
 
 /// "Report #FM-2 moved to In Progress, by Operator".
@@ -381,6 +382,7 @@ String describeActivity(Strings s, ActivityEvent e) {
       'to': reportLabel(e.entry.note ?? ''),
     }),
     HistoryKind.unlinked => s.t('crm.act.unlinked', {'id': id}),
+    HistoryKind.edited => s.t('crm.act.edited', {'id': id}),
   };
   return '$what · $who';
 }

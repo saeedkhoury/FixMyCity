@@ -66,6 +66,11 @@ Map<String, Object?> historyToJson(HistoryEntry h) => {
   'to': h.to?.name,
   'note': h.note,
   'reason': h.reason,
+  if (h.changes.isNotEmpty)
+    'changes': [
+      for (final c in h.changes)
+        {'field': c.field.name, 'from': c.from, 'to': c.to},
+    ],
 };
 
 HistoryEntry historyFromJson(Map<String, Object?> j) => HistoryEntry(
@@ -76,6 +81,16 @@ HistoryEntry historyFromJson(Map<String, Object?> j) => HistoryEntry(
   to: _enumOrNull(ReportStatus.values, j['to']),
   note: j['note'] as String?,
   reason: j['reason'] as String?,
+  changes: j['changes'] == null
+      ? const []
+      : [
+          for (final c in _list(j['changes']))
+            FieldChange(
+              _enum(EditField.values, c['field']),
+              from: c['from'] as String?,
+              to: c['to'] as String?,
+            ),
+        ],
 );
 
 List<Map<String, Object?>> _list(Object? value) =>
@@ -89,6 +104,7 @@ Map<String, Object?> reportToJson(Report r) => {
   'category': r.category.name,
   'locationText': r.locationText,
   'coordinates': r.coordinates,
+  'positionFromMap': r.positionFromMap,
   'streetOrArea': r.streetOrArea,
   'description': r.description,
   'status': r.status.name,
@@ -110,6 +126,7 @@ Report reportFromJson(Map<String, Object?> j) => Report(
   category: _enum(ReportCategory.values, j['category']),
   locationText: j['locationText'] as String?,
   coordinates: j['coordinates'] as String?,
+  positionFromMap: j['positionFromMap'] == true,
   streetOrArea: j['streetOrArea']! as String,
   description: (j['description'] as String?) ?? '',
   status: _enum(ReportStatus.values, j['status']),
@@ -149,6 +166,7 @@ Map<String, Object?> draftToJson(ReportDraft d) => {
   'category': d.category?.name,
   'locationText': d.locationText,
   'coordinates': d.coordinates,
+  'positionFromMap': d.positionFromMap,
   'streetOrArea': d.streetOrArea,
   'description': d.description,
   'ai': aiToJson(d.ai),
@@ -161,6 +179,7 @@ ReportDraft draftFromJson(Map<String, Object?> j) => ReportDraft(
   category: _enumOrNull(ReportCategory.values, j['category']),
   locationText: j['locationText'] as String?,
   coordinates: j['coordinates'] as String?,
+  positionFromMap: j['positionFromMap'] == true,
   streetOrArea: (j['streetOrArea'] as String?) ?? '',
   description: (j['description'] as String?) ?? '',
   ai: aiFromJson(j['ai']! as Map<String, Object?>),

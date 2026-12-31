@@ -30,7 +30,37 @@ enum UserRole { resident, operator }
 enum HistoryActor { resident, operator, service }
 
 /// What a history entry records.
-enum HistoryKind { created, statusChange, hidden, shown, linked, unlinked }
+enum HistoryKind {
+  created,
+  statusChange,
+  hidden,
+  shown,
+  linked,
+  unlinked,
+  edited,
+}
+
+/// What an owner can change in a Submitted report (FR-39). [location] is the
+/// typed text, [position] the coordinates.
+enum EditField {
+  photos,
+  category,
+  location,
+  position,
+  streetOrArea,
+  description,
+}
+
+/// One changed field of an edit, with its previous and new value. A category
+/// is stored by name; [EditField.photos] has no values, because a replaced
+/// photo is not kept.
+class FieldChange {
+  const FieldChange(this.field, {this.from, this.to});
+
+  final EditField field;
+  final String? from;
+  final String? to;
+}
 
 /// A report photo: either a synthetic sample (drawn, no image stored) or a
 /// real photo uploaded to the demo server, reachable at [url].
@@ -97,6 +127,7 @@ class HistoryEntry {
     this.to,
     this.note,
     this.reason,
+    this.changes = const [],
   });
 
   final HistoryKind kind;
@@ -106,6 +137,9 @@ class HistoryEntry {
   final ReportStatus? to;
   final String? note;
   final String? reason;
+
+  /// The changed fields of an [HistoryKind.edited] entry, else empty.
+  final List<FieldChange> changes;
 }
 
 /// What the AI suggested and what the Resident did with it (FR-32).
@@ -138,6 +172,7 @@ class Report {
     required this.history,
     required this.ai,
     this.coordinates,
+    this.positionFromMap = false,
     this.hidden = false,
     this.version = 1,
     this.duplicateOf,
@@ -151,9 +186,13 @@ class Report {
   final List<ReportPhoto> photos;
   final ReportCategory category;
 
-  /// Typed location, or null when only the detected position was used.
+  /// Typed location, or null when only a position was used.
   final String? locationText;
   final String? coordinates;
+
+  /// The owner chose [coordinates] on the map (FR-21), instead of the device
+  /// finding them (FR-14).
+  final bool positionFromMap;
   final String streetOrArea;
   final String description;
   final ReportStatus status;
@@ -192,49 +231,41 @@ class Report {
   final List<LinkedReport> linked;
 
   Report withLinks({required int count, required List<LinkedReport> linked}) =>
-      Report(
-        id: id,
-        ownerId: ownerId,
-        ownerName: ownerName,
-        photos: photos,
-        category: category,
-        locationText: locationText,
-        streetOrArea: streetOrArea,
-        description: description,
-        status: status,
-        submittedAt: submittedAt,
-        history: history,
-        ai: ai,
-        coordinates: coordinates,
-        hidden: hidden,
-        version: version,
-        duplicateOf: duplicateOf,
-        duplicateCount: count,
-        linked: List.unmodifiable(linked),
-      );
+      _copy(duplicateCount: count, linked: List.unmodifiable(linked));
 
   /// A copy joined to [originalId] (or standalone when null), with [entry]
   /// added to its history. Used when an Operator links or unlinks a report.
-  Report withDuplicateOf(String? originalId, HistoryEntry entry) => Report(
-    id: id,
-    ownerId: ownerId,
-    ownerName: ownerName,
-    photos: photos,
+  Report withDuplicateOf(String? originalId, HistoryEntry entry) => _copy(
+    duplicateOf: () => originalId,
+    history: [...history, entry],
+    version: version + 1,
+  );
+
+  /// A copy with the owner's new content and the [entry] that records it
+  /// (FR-39). Status, submission time and AI record stay as submitted.
+  Report withContent({
+    required List<ReportPhoto> photos,
+    required ReportCategory category,
+    required String? locationText,
+    required String? coordinates,
+    required bool positionFromMap,
+    required String streetOrArea,
+    required String description,
+    required HistoryEntry entry,
+  }) => _copy(
+    photos: List.unmodifiable(photos),
     category: category,
-    locationText: locationText,
-    coordinates: coordinates,
+    locationText: () => locationText,
+    coordinates: () => coordinates,
+    positionFromMap: positionFromMap,
     streetOrArea: streetOrArea,
     description: description,
-    status: status,
-    submittedAt: submittedAt,
     history: [...history, entry],
-    ai: ai,
-    hidden: hidden,
     version: version + 1,
-    duplicateOf: originalId,
-    duplicateCount: duplicateCount,
-    linked: linked,
   );
+
+  /// A copy with the reporter's new name; not a change of the report itself.
+  Report withOwnerName(String name) => _copy(ownerName: name);
 
   DateTime get lastChangedAt => history.last.at;
 
@@ -242,25 +273,51 @@ class Report {
     ReportStatus? status,
     List<HistoryEntry>? history,
     bool? hidden,
+  }) => _copy(
+    status: status,
+    history: history,
+    hidden: hidden,
+    version: version + 1,
+  );
+
+  /// The one place that lists every field. Fields that may become null are
+  /// given as functions, so "not given" and "null" stay different.
+  Report _copy({
+    String? ownerName,
+    List<ReportPhoto>? photos,
+    ReportCategory? category,
+    String? Function()? locationText,
+    String? Function()? coordinates,
+    bool? positionFromMap,
+    String? streetOrArea,
+    String? description,
+    ReportStatus? status,
+    List<HistoryEntry>? history,
+    bool? hidden,
+    int? version,
+    String? Function()? duplicateOf,
+    int? duplicateCount,
+    List<LinkedReport>? linked,
   }) => Report(
     id: id,
     ownerId: ownerId,
-    ownerName: ownerName,
-    photos: photos,
-    category: category,
-    locationText: locationText,
-    coordinates: coordinates,
-    streetOrArea: streetOrArea,
-    description: description,
+    ownerName: ownerName ?? this.ownerName,
+    photos: photos ?? this.photos,
+    category: category ?? this.category,
+    locationText: locationText == null ? this.locationText : locationText(),
+    coordinates: coordinates == null ? this.coordinates : coordinates(),
+    positionFromMap: positionFromMap ?? this.positionFromMap,
+    streetOrArea: streetOrArea ?? this.streetOrArea,
+    description: description ?? this.description,
     status: status ?? this.status,
     submittedAt: submittedAt,
     history: history ?? this.history,
     ai: ai,
     hidden: hidden ?? this.hidden,
-    version: version + 1,
-    duplicateOf: duplicateOf,
-    duplicateCount: duplicateCount,
-    linked: linked,
+    version: version ?? this.version,
+    duplicateOf: duplicateOf == null ? this.duplicateOf : duplicateOf(),
+    duplicateCount: duplicateCount ?? this.duplicateCount,
+    linked: linked ?? this.linked,
   );
 }
 
@@ -370,6 +427,7 @@ class ReportDraft {
     required this.streetOrArea,
     required this.description,
     required this.ai,
+    this.positionFromMap = false,
     this.duplicateOf,
   });
 
@@ -382,6 +440,10 @@ class ReportDraft {
   final ReportCategory? category;
   final String? locationText;
   final String? coordinates;
+
+  /// The Resident chose [coordinates] on the map (FR-21), instead of the
+  /// device finding them (FR-14).
+  final bool positionFromMap;
   final String streetOrArea;
   final String description;
   final AiRecord ai;

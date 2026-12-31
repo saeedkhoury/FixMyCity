@@ -153,6 +153,8 @@ class DemoServer {
         await _duplicates(request);
       case ('POST', ['reports', final id, 'status']):
         await _status(request, id);
+      case ('POST', ['reports', final id, 'edit']):
+        await _edit(request, id);
       case ('POST', ['reports', final id, 'withdraw']):
         await _withdraw(request, id);
       case ('POST', ['reports', final id, 'hidden']):
@@ -261,6 +263,35 @@ class DemoServer {
     _rev++;
     _log('Report $id is now ${to.name}.');
     _json(request.response, {'report': reportToJson(report)});
+  }
+
+  Future<void> _edit(HttpRequest request, String id) async {
+    final body = await _body(request);
+    final draft = draftFromJson(body['draft']! as Map<String, Object?>);
+    _checkPhotos(draft.photos);
+    final before = _repo.all.where((r) => r.id == id).firstOrNull;
+    final report = _repo.edit(_user(body), id, draft);
+    if (before != null && report.version != before.version) {
+      _deleteUnusedPhotos(before.photos);
+      _rev++;
+      _log('Report $id was edited by its owner.');
+    }
+    _json(request.response, {'report': reportToJson(report)});
+  }
+
+  /// A photo its owner replaced or removed is deleted, not kept (NFR-V1),
+  /// unless a report still shows it.
+  void _deleteUnusedPhotos(List<ReportPhoto> candidates) {
+    final used = {
+      for (final r in _repo.all)
+        for (final p in r.photos) p.url,
+    };
+    for (final p in candidates) {
+      final url = p.url;
+      if (url != null && !used.contains(url)) {
+        _photos.remove(url.split('/').last);
+      }
+    }
   }
 
   Future<void> _withdraw(HttpRequest request, String id) async {

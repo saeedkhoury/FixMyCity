@@ -24,6 +24,7 @@ class PageShell extends StatelessWidget {
     this.bottom,
     this.leading,
     this.centerTitle,
+    this.header,
   });
 
   final String title;
@@ -32,6 +33,9 @@ class PageShell extends StatelessWidget {
   final bool showBack;
   final Widget? bottom;
   final Widget? leading;
+
+  /// Stays above the scrolling content, for a map that has its own gestures.
+  final Widget? header;
 
   /// Defaults to centred titles on pushed screens, start-aligned on tabs.
   final bool? centerTitle;
@@ -51,11 +55,19 @@ class PageShell extends StatelessWidget {
       body: AppBackdrop(
         child: SafeArea(
           top: false,
-          child: ListView(
-            padding: const EdgeInsetsDirectional.fromSTEB(16, 12, 16, 32),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              for (final (i, c) in children.indexed)
-                EntranceFade(index: i, child: c),
+              ?header,
+              Expanded(
+                child: ListView(
+                  padding: const EdgeInsetsDirectional.fromSTEB(16, 12, 16, 32),
+                  children: [
+                    for (final (i, c) in children.indexed)
+                      EntranceFade(index: i, child: c),
+                  ],
+                ),
+              ),
             ],
           ),
         ),

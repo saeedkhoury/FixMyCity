@@ -175,6 +175,8 @@ Built in the FixMyCity Flutter app (`lib/`, pull request #38). The MVP uses synt
 **Changes after Sprint 01 (2026-12-27)**
 
 - The device position is real (D-169, C-05), so AC-07.1 can happen: a refusal is explained and typing the location stays possible. Tests: `test/location_test.dart`.
+- Set Location moved to `lib/ui/screens/set_location_screen.dart` and also shows a map (C-07, 2026-12-29).
+  Typing works as before; empty text is refused unless a pin is on the map. Tests: `test/map_pin_test.dart`.
 
 ## Open questions
 

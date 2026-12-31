@@ -13,6 +13,7 @@ import 'package:latlong2/latlong.dart';
 import '../domain/models.dart';
 import '../domain/service_area.dart';
 import '../state/app_state.dart';
+import '../ui/map_parts.dart';
 import '../ui/theme.dart';
 import '../ui/widgets.dart';
 import 'crm_data.dart';
@@ -21,16 +22,6 @@ import 'crm_widgets.dart';
 /// Marker or group closer than this many screen pixels are grouped.
 const double _groupPixels = 44;
 const double _markerSize = 34;
-
-/// Touch target of a marker or map button (48dp).
-const double _hitSize = 48;
-
-/// Public OpenStreetMap tiles. Fine for the demo and small pilots; a real
-/// roll-out should point this at a paid or self-hosted tile server.
-const String mapTileUrl = String.fromEnvironment(
-  'MAP_TILES',
-  defaultValue: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-);
 
 class CityMap extends StatefulWidget {
   const CityMap({
@@ -61,9 +52,6 @@ class _CityMapState extends State<CityMap> {
 
   /// The settlement of the signed-in Operator.
   ServiceArea get _area => areaOf(AppScope.of(context).user);
-
-  LatLngBounds _bounds(ServiceArea a) =>
-      LatLngBounds(LatLng(a.minLat, a.minLng), LatLng(a.maxLat, a.maxLng));
 
   /// Only reports with a real position inside the border are drawn.
   List<Report> get _placed =>
@@ -111,14 +99,14 @@ class _CityMapState extends State<CityMap> {
   }
 
   void _recentre() => _controller.fitCamera(
-    CameraFit.bounds(bounds: _bounds(_area), padding: const EdgeInsets.all(8)),
+    CameraFit.bounds(bounds: boundsOf(_area), padding: const EdgeInsets.all(8)),
   );
 
   @override
   Widget build(BuildContext context) {
     final s = AppScope.of(context).strings;
     final area = _area;
-    final bounds = _bounds(area);
+    final bounds = boundsOf(area);
     return ClipRRect(
       borderRadius: BorderRadius.circular(18),
       child: SizedBox(
@@ -152,14 +140,11 @@ class _CityMapState extends State<CityMap> {
                 },
               ),
               children: [
-                TileLayer(
-                  urlTemplate: mapTileUrl,
-                  userAgentPackageName: 'com.example.fixmycity',
-                ),
+                streetTiles(),
                 MarkerLayer(
                   markers: [for (final g in _groups(_zoom ?? 13)) _marker(g)],
                 ),
-                SimpleAttributionLayer.singleLink(text: '© OpenStreetMap'),
+                mapCredit(),
               ],
             ),
             PositionedDirectional(
@@ -168,19 +153,19 @@ class _CityMapState extends State<CityMap> {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  _MapButton(
+                  MapButton(
                     icon: Icons.add,
                     label: s.t('crm.zoomIn'),
                     onTap: () => _zoomBy(1),
                   ),
                   const SizedBox(height: 6),
-                  _MapButton(
+                  MapButton(
                     icon: Icons.remove,
                     label: s.t('crm.zoomOut'),
                     onTap: () => _zoomBy(-1),
                   ),
                   const SizedBox(height: 6),
-                  _MapButton(
+                  MapButton(
                     icon: Icons.my_location,
                     label: s.t('crm.recenter'),
                     onTap: _recentre,
@@ -239,7 +224,7 @@ class _CityMapState extends State<CityMap> {
     final point = _latLng(first);
     if (group.length > 1) {
       final diameter = 38.0 + math.min(group.length, 14) * 2;
-      final hit = math.max(diameter, _hitSize);
+      final hit = math.max(diameter, mapHitSize);
       return Marker(
         point: point,
         width: hit,
@@ -276,8 +261,8 @@ class _CityMapState extends State<CityMap> {
     final selected = first.id == widget.selectedId;
     return Marker(
       point: point,
-      width: _hitSize,
-      height: _hitSize * 2,
+      width: mapHitSize,
+      height: mapHitSize * 2,
       alignment: Alignment.topCenter,
       child: Semantics(
         button: true,
@@ -298,38 +283,6 @@ class _CityMapState extends State<CityMap> {
       ),
     );
   }
-}
-
-class _MapButton extends StatelessWidget {
-  const _MapButton({
-    required this.icon,
-    required this.label,
-    required this.onTap,
-  });
-
-  final IconData icon;
-  final String label;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) => Semantics(
-    button: true,
-    label: label,
-    child: Material(
-      color: Colors.white,
-      elevation: 2,
-      borderRadius: BorderRadius.circular(10),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(10),
-        onTap: onTap,
-        child: SizedBox(
-          width: _hitSize,
-          height: _hitSize,
-          child: Icon(icon, size: 20, color: Palette.text),
-        ),
-      ),
-    ),
-  );
 }
 
 /// The coloured status key shown on the map.

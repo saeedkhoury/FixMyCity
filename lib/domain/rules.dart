@@ -113,6 +113,47 @@ Set<DraftField> validateDraft(ReportDraft draft) {
   return missing;
 }
 
+/// The text without spaces around it, or null when nothing is left.
+String? cleanText(String? value) => hasText(value) ? value!.trim() : null;
+
+/// What an edit changes (FR-39): every field whose value in [after] differs
+/// from [before], with both values. Empty when nothing really changed.
+List<FieldChange> editedFields(Report before, ReportDraft after) {
+  final changes = <FieldChange>[];
+  final oldPhotos = [for (final p in before.photos) p.id];
+  final newPhotos = [for (final p in after.photos) p.id];
+  // The order counts: the first photo is the one people see first.
+  if (oldPhotos.join('|') != newPhotos.join('|')) {
+    changes.add(const FieldChange(EditField.photos));
+  }
+  void compare(EditField field, String? from, String? to) {
+    if (from != to) changes.add(FieldChange(field, from: from, to: to));
+  }
+
+  compare(EditField.category, before.category.name, after.category?.name);
+  compare(
+    EditField.location,
+    cleanText(before.locationText),
+    cleanText(after.locationText),
+  );
+  compare(EditField.position, before.coordinates, after.coordinates);
+  compare(
+    EditField.streetOrArea,
+    cleanText(before.streetOrArea),
+    cleanText(after.streetOrArea),
+  );
+  compare(
+    EditField.description,
+    cleanText(before.description),
+    cleanText(after.description),
+  );
+  return changes;
+}
+
+/// True when two reports can be about one problem: same category and street.
+bool isSameProblem(Report a, Report b) =>
+    a.category == b.category && isSameStreet(a.streetOrArea, b.streetOrArea);
+
 /// MVP: reports are accepted only inside the served settlement (Tiberias).
 /// A detected position that parses and lies outside it is refused; text
 /// without a readable position is left to the other location checks.
