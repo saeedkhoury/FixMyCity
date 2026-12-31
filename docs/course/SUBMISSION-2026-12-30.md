@@ -24,8 +24,8 @@ section that lists what the app does, where the code is, which tests cover it an
 
 ## Before submitting (checklist)
 
-- [ ] The pull requests are reviewed by Saeed and merged into `main`.
-- [ ] `flutter pub get`, `flutter analyze` and `flutter test` pass on `main`; the app runs.
+- [x] The pull requests are reviewed by Saeed and merged into `main`.
+- [x] `flutter pub get`, `flutter analyze` and `flutter test` pass on `main`; the app runs.
 - [x] The three features are tried on the Android emulator (2026-12-30 and 2026-12-31); the results are written in the PRDs.
 - [ ] Optional: the three features are tried on a real phone.
 - [ ] The repository link opens in an Incognito window.
