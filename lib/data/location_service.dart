@@ -8,6 +8,8 @@ import 'dart:async';
 
 import 'package:geolocator/geolocator.dart';
 
+import '../domain/service_area.dart';
+
 const Duration locationTimeLimit = Duration(seconds: 10); // FR-14
 
 /// Why there is no position; both end in manual entry (AC-07.1, AC-07.2).
@@ -41,10 +43,10 @@ class LocationOutcome {
   final String? street;
   final LocationProblem? problem;
 
-  /// As stored with the report. Five decimals are about one metre.
+  /// As stored with the report.
   String? get coordinates => latitude == null || longitude == null
       ? null
-      : '${latitude!.toStringAsFixed(5)}, ${longitude!.toStringAsFixed(5)}';
+      : formatPosition(latitude!, longitude!);
 }
 
 abstract class LocationService {

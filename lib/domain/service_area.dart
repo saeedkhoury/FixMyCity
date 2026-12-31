@@ -56,3 +56,18 @@ ServiceArea areaOf(AppUser? user) {
   }
   return tiberiasArea;
 }
+
+/// A position as stored with a report. Five decimals are about one metre.
+String formatPosition(double lat, double lng) =>
+    '${lat.toStringAsFixed(5)}, ${lng.toStringAsFixed(5)}';
+
+/// Reads a stored position; null when there is none or it is not valid.
+({double lat, double lng})? parsePosition(String? stored) {
+  final parts = (stored ?? '').split(',');
+  if (parts.length != 2) return null;
+  final lat = double.tryParse(parts[0].trim());
+  final lng = double.tryParse(parts[1].trim());
+  if (lat == null || lng == null) return null;
+  if (lat < -90 || lat > 90 || lng < -180 || lng > 180) return null;
+  return (lat: lat, lng: lng);
+}

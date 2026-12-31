@@ -1,13 +1,11 @@
 /// Pieces of the reporting flow: the AI panel on the form, SCR-07 AI
-/// Explanation (MK-15), SCR-08 Set Location (MK-16) and SCR-10 Report
-/// Submitted (MK-17).
+/// Explanation (MK-15) and SCR-10 Report Submitted (MK-17).
 library;
 
 import 'package:flutter/material.dart';
 
 import '../../data/report_repository.dart';
 import '../../domain/models.dart';
-import '../../domain/rules.dart';
 import '../../state/app_state.dart';
 import '../../state/new_report_controller.dart';
 import '../theme.dart';
@@ -354,67 +352,6 @@ class AiExplanationScreen extends StatelessWidget {
           ),
         ],
       ),
-    );
-  }
-}
-
-/// SCR-08: typed location; empty text is refused (FR-15).
-class SetLocationScreen extends StatefulWidget {
-  const SetLocationScreen({super.key, this.initial});
-  final String? initial;
-
-  @override
-  State<SetLocationScreen> createState() => _SetLocationScreenState();
-}
-
-class _SetLocationScreenState extends State<SetLocationScreen> {
-  late final _text = TextEditingController(text: widget.initial ?? '');
-  bool _empty = false;
-
-  @override
-  void dispose() {
-    _text.dispose();
-    super.dispose();
-  }
-
-  void _confirm() {
-    if (!hasText(_text.text)) {
-      setState(() => _empty = true);
-      return;
-    }
-    Navigator.pop(context, _text.text.trim());
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final s = AppScope.of(context).strings;
-    return PageShell(
-      title: s.t('loc.title'),
-      children: [
-        SectionLabel(s.t('new.location')),
-        Text(s.t('loc.guide'), style: Theme.of(context).textTheme.bodySmall),
-        const SizedBox(height: 10),
-        TextField(
-          controller: _text,
-          autofocus: true,
-          maxLength: maxLocationLength,
-          maxLines: 2,
-          minLines: 1,
-          onSubmitted: (_) => _confirm(),
-          decoration: InputDecoration(
-            prefixIcon: const Icon(Icons.place_outlined),
-            hintText: s.t('loc.hint'),
-          ),
-        ),
-        if (_empty) FieldError(s.t('loc.empty')),
-        const SizedBox(height: 20),
-        PrimaryButton(label: s.t('loc.confirm'), onPressed: _confirm),
-        const SizedBox(height: 10),
-        SecondaryButton(
-          label: s.t('common.cancel'),
-          onPressed: () => Navigator.pop(context),
-        ),
-      ],
     );
   }
 }

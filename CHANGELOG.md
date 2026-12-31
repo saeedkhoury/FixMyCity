@@ -17,6 +17,7 @@ Versioning will follow [Semantic Versioning](https://semver.org/) once releases 
 
 ### Added
 - Edit a report (2026-12-29, C-09, FR-39, D-171, D-172): while a report is Submitted, its owner can correct photos, category, location, street and description with "Edit report". The history shows what changed, with the old and the new values. Replaced photos are deleted from the server. An edit that comes after the review started is refused with the reason.
+- Pin on a map (2026-12-29, C-07, FR-21, D-173, D-174): "Choose on the map" on New Report opens a street map; tap to place the pin, or use the buttons, so nothing needs dragging. Typing the location stays on the same screen and is always possible. Operators see whether a position was detected or chosen on the map.
 - Real device position (2026-12-27, C-05, FR-14, D-169): "Use current location" asks the phone, with the new package `geolocator` 14.2.0 and location permission on Android and iPhone. New demo control in Settings for a place in Tiberias. Not tried on a real phone yet.
 - Progress of a joined report (2026-12-27, FR-55, D-167): My Reports and Report Details show the status of the original, and the "Updated" marker appears when it changes.
 - AI provider comparison (2026-12-27, D-170): `docs/architecture/adr/0003-ai-provider.md` and `docs/process/AI-EVALUATION-PLAN.md`. No provider is chosen, and the AI is still simulated.

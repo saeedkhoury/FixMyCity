@@ -4,6 +4,7 @@ library;
 
 import '../domain/models.dart';
 import '../domain/service_area.dart';
+import '../l10n/strings.dart';
 
 /// A point on the city map.
 class GeoPoint {
@@ -12,19 +13,17 @@ class GeoPoint {
   final double lng;
 }
 
-/// The report's detected position, or null when it has none (or an invalid
-/// one). Nothing is guessed: a report without GPS is not drawn on the map.
+/// The report's position, or null when it has none (or an invalid one).
+/// Nothing is guessed: a report without one is not drawn on the map.
 GeoPoint? reportPoint(Report r) {
-  final c = r.coordinates;
-  if (c == null) return null;
-  final parts = c.split(',');
-  if (parts.length != 2) return null;
-  final lat = double.tryParse(parts[0].trim());
-  final lng = double.tryParse(parts[1].trim());
-  if (lat == null || lng == null) return null;
-  if (lat < -90 || lat > 90 || lng < -180 || lng > 180) return null;
-  return GeoPoint(lat, lng);
+  final at = parsePosition(r.coordinates);
+  return at == null ? null : GeoPoint(at.lat, at.lng);
 }
+
+/// "Detected position: …" or "Position chosen on the map: …" for Operators.
+String positionLine(Strings s, Report r) =>
+    '${s.t(r.positionFromMap ? 'crm.pinned' : 'crm.detected')}: '
+    '${r.coordinates}';
 
 /// True when the report has a valid position inside the [area] border.
 bool isOnMap(Report r, [ServiceArea area = tiberiasArea]) {
