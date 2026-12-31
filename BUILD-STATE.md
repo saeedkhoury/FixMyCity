@@ -36,7 +36,7 @@
 
 ## Backlog
 ### Now
-- [ ] Second submission, due 2026-12-30: C-09, C-07 and C-05 are built (2026-12-29) and C-09 and C-07 tried on the Android emulator; Saeed reviews (D-171 to D-174), phone test, Moodle
+- [ ] Second submission, due 2026-12-31: C-09, C-07 and C-05 are built (2026-12-29) and C-09 and C-07 tried on the Android emulator; Saeed approved the pull requests on 2026-12-30 (D-171 to D-174); location test, Moodle
 - [ ] D-144 to D-161 and ADR-0002 were merged on 2026-12-24 as proposals; Saeed asked for an explicit yes on D-147 and D-161. Then set the statuses to VERIFIED and Accepted
 - [ ] Saeed reviews the pull requests of 2026-12-27 (D-162 to D-170, ADR-0003)
 - [ ] After approval: update the existing documents listed in C-33, C-34 and C-35 under "Existing documents that must change"
